@@ -134,16 +134,21 @@ public class WT100_ShipPlovisionCancel{
 		for(int i=0;i<ShipPlovisionRt.length;i++) {
 			for(int i01=0;i01<RtShipPlovisionCancel.length;i01++) {
 				String CST = (String)RtShipPlovisionCancel[i01][2];
-				CST = CST.toUpperCase();
 				switch(CST) {
-					case"STRING":
+					case"String":
 						RtWork [i][i01]	= "";
 						break;
-					case"INT":
+					case"int":
 						RtWork [i][i01]	= (int)0;
 						break;
-					case"FLOAT":
+					case"float":
 						RtWork [i][i01]	= (float)0;
+						break;
+					case"Date":
+						RtWork [i][i01]	= "";
+						break;
+					case"DateTime":
+						RtWork [i][i01]	= "";
 						break;
 					default:
 						RtWork [i][i01]	= "";

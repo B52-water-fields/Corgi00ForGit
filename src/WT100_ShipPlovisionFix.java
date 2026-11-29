@@ -135,16 +135,21 @@ public class WT100_ShipPlovisionFix{
 		for(int i=0;i<ShipPlovisionRt.length;i++) {
 			for(int i01=0;i01<RtShipPlovisionCancel.length;i01++) {
 				String CST = (String)RtShipPlovisionCancel[i01][2];
-				CST = CST.toUpperCase();
 				switch(CST) {
-					case"STRING":
+					case"String":
 						RtWork [i][i01]	= "";
 						break;
-					case"INT":
+					case"int":
 						RtWork [i][i01]	= (int)0;
 						break;
-					case"FLOAT":
+					case"float":
 						RtWork [i][i01]	= (float)0;
+						break;
+					case"Date":
+						RtWork [i][i01]	= "";
+						break;
+					case"DateTime":
+						RtWork [i][i01]	= "";
 						break;
 					default:
 						RtWork [i][i01]	= "";
@@ -269,7 +274,7 @@ public class WT100_ShipPlovisionFix{
 				SetUpdateDate[Counter]		= now_dtm;						//更新日
 				SetUpdateUser[Counter]		= "(" + A00000_Main.LoginUserId + ")" + A00000_Main.LoginUserName;	//更新者
 				SetUpdatePG[Counter]		= "WT100_ShipPlovisionFix";											//更新プログラム
-				SetWmsShipDate[Counter]		= now_Date;	//倉庫出荷日
+				SetWmsShipDate[Counter]		= now_dtm;	//倉庫出荷日
 				Counter = Counter+1;
 			}
 		}
