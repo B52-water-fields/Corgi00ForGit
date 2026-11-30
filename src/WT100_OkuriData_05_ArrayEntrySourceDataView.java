@@ -493,7 +493,7 @@ public class WT100_OkuriData_05_ArrayEntrySourceDataView{
 						if((""+SetObRt[i][WT100_OkuriData_06_ArrayEntrySetDataView.ColMsClGpCd]).equals((String)CautionMstRt[i01][M100_CautionMstRt.ColClGpCD])
 							||("").equals((String)CautionMstRt[i01][M100_CautionMstRt.ColClGpCD])
 							) {
-							switch((int)CautionMstRt[i][M100_CautionMstRt.ColCautionTiming]) {
+							switch((int)CautionMstRt[i01][M100_CautionMstRt.ColCautionTiming]) {
 								case 0:
 									SetObRt[i][WT100_OkuriData_06_ArrayEntrySetDataView.ColCom05]					= ""+SetObRt[i][WT100_OkuriData_06_ArrayEntrySetDataView.ColCom04]+"_"+(String)CautionMstRt[i01][M100_CautionMstRt.ColCaution];										//コメント04
 									break;

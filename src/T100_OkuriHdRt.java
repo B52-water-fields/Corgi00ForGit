@@ -1969,7 +1969,6 @@ public class T100_OkuriHdRt{
 			for(int i=0;i<SearchPlanDateEnd.size();i++){
 				if(0<i){sql = sql + " or ";}
 				sql = sql + " KT0010_OKURI_HD.PlanDate < ?";
-				System.out.println(SearchPlanDateEnd.get(i));
 			}
 			sql = sql + ")\n";
 		}

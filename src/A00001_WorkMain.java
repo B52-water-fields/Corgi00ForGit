@@ -38,13 +38,15 @@ public class A00001_WorkMain{
 		JButton Arrival = B100_FrameParts.BtnSet(							 20, 50,120,20,"入荷検品",11);
 		PN_AboutArrival.add(Arrival);
 		
+		//入荷実績検索
+		JButton ArrivalSearch = B100_FrameParts.BtnSet(					 20,125,120,20,"入荷実績検索",11);
+		PN_AboutArrival.add(ArrivalSearch);
+		
 		//強制入庫
-		JButton ArrivalForceEntry = B100_FrameParts.BtnSet(				 20,125,120,20,"強制入庫",11);
+		JButton ArrivalForceEntry = B100_FrameParts.BtnSet(				150, 25,120,20,"強制入庫",11);
 		PN_AboutArrival.add(ArrivalForceEntry);
 		
-		//入荷実績検索
-		JButton ArrivalSearch = B100_FrameParts.BtnSet(					150, 25,120,20,"入荷実績検索",11);
-		PN_AboutArrival.add(ArrivalSearch);
+		
 		
 		/*************************************/
 		/*************************************/
@@ -52,6 +54,10 @@ public class A00001_WorkMain{
 		JPanel PN_AboutDeliveryPlan 	= B100_FrameParts.JPanelSet(		410, 40,380,210,"SPPlan");
 		JLabel LB_AboutDeliveryPlan 	= B100_FrameParts.JLabelSet(		 10,  0,150,20,"出荷予定メニュー",11,0);
 		PN_AboutDeliveryPlan.add(LB_AboutDeliveryPlan);
+		
+		//出荷指示一括登録
+		JButton OkuriSomeEntry = B100_FrameParts.BtnSet(					 20, 25,120,20,"出荷指示一括登録",9);
+		PN_AboutDeliveryPlan.add(OkuriSomeEntry);
 		
 		/*************************************/
 		/*************************************/
@@ -83,12 +89,12 @@ public class A00001_WorkMain{
 		JButton OkuriHdSearch = B100_FrameParts.BtnSet(					 20, 25,120,20,"出荷指示検索",11);
 		PN_Ship.add(OkuriHdSearch);
 		
-		//出荷指示一括登録
-		JButton OkuriSomeEntry = B100_FrameParts.BtnSet(					 20, 50,120,20,"出荷指示一括登録",9);
-		PN_Ship.add(OkuriSomeEntry);
+		//在庫引当
+		JButton ShipPlovision = B100_FrameParts.BtnSet(					 20, 50,120,20,"在庫引当",11);
+		PN_Ship.add(ShipPlovision);
 		
 		//強制出荷
-		JButton ShipForceEntry = B100_FrameParts.BtnSet(					 20,125,120,20,"強制出庫",11);
+		JButton ShipForceEntry = B100_FrameParts.BtnSet(					150, 25,120,20,"強制出庫",11);
 		PN_Ship.add(ShipForceEntry);
 			
 		/*************************************/
@@ -234,6 +240,18 @@ public class A00001_WorkMain{
 				String TgtExpDate		= "";
 				String TgtActualDate	= "";
 				WT100_Ship_20_ForceEntry.ShipForceEntry(0,0,A00000_Main.ClWh,A00000_Main.ClCd,TgtLoc,TgtItemCd,TgtLot,TgtExpDate,TgtActualDate);
+			}
+		});
+		
+		//在庫引当
+		ShipPlovision.addActionListener(new AbstractAction(){
+			public void actionPerformed(ActionEvent e){
+				SetX=main_fm.getX();
+				SetY=main_fm.getY();
+
+				main_fm.setVisible(false);
+				main_fm.dispose();
+				WT100_ShipPlovisionKick.ShipPlovisionKick(0,0);
 			}
 		});
 
