@@ -12,6 +12,7 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
+import javax.swing.JTextArea;
 import javax.swing.table.DefaultTableColumnModel;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumn;
@@ -53,14 +54,19 @@ public class WT100_ShipPlovisionKick{
         JLabel LB_SearchPickupWhCd   = B100_FrameParts.JLabelSet(  0,100,100,20,(String)DefinitionRt[T100_OkuriHdRt.ColSearchPickupWhCd][5]			+":",11,1);
         JLabel LB_SearchWmsStatus    = B100_FrameParts.JLabelSet(  0,125,100,20,(String)DefinitionRt[T100_OkuriHdRt.ColSearchWmsStatus][5]			+":",10,1);
         JLabel LB_SearchPlanDate     = B100_FrameParts.JLabelSet(  0,150,100,20,(String)DefinitionRt[T100_OkuriHdRt.ColSearchPlanDateStr][5]		+":",11,1);
+        
+        JLabel LB_SearchOkuriNo     = B100_FrameParts.JLabelSet(  375, 25,150,20,(String)DefinitionRt[T100_OkuriHdRt.ColSearchOkuriNo][5]		+"複数指定↓",11,2);
 		
         final JComboBox TB_SearchInvoiceWHCD = B100_FrameParts.JComboBoxSet(  100, 25,240,20,B100_DefaultVariable.SearchWhList[0],11);
         final JComboBox TB_SearchClCd        = B100_FrameParts.JComboBoxSet(  100, 50,240,20,B100_DefaultVariable.SearchClList[0],11);
         final JComboBox TB_SearchClGpCD      = B100_FrameParts.JComboBoxSet(  100, 75,240,20,B100_DefaultVariable.SearchClGpList[0],11);
         final JComboBox TB_SearchPickupWhCd  = B100_FrameParts.JComboBoxSet(  100,100,240,20,B100_DefaultVariable.SearchWhList[0],11);
-        final JComboBox TB_SearchWmsStatus   = B100_FrameParts.JComboBoxSet(	100,125,100,20,B100_DefaultVariable.SearchWmsStatusList[0],11);
+        final JComboBox TB_SearchWmsStatus   = B100_FrameParts.JComboBoxSet(	100,125,240,20,B100_DefaultVariable.SearchWmsStatusList[0],11);
         final JFormattedTextField TB_SearchPlanDateStr   = B100_FrameParts.JFormattedTextFieldSet(100,150,70,20,"",11,0,"YYYY/MM/DD");
         final JFormattedTextField TB_SearchPlanDateEnd   = B100_FrameParts.JFormattedTextFieldSet(230,150,70,20,"",11,0,"YYYY/MM/DD");
+        
+        final JTextArea TB_SearchOkuriNo	= B100_FrameParts.JTextAreaSet(11);
+		JScrollPane SPSearchOkuriNo 	= B100_FrameParts.JScrollPaneSet(375,50,150,125,TB_SearchOkuriNo);
         
         JLabel LB2_SearchPlanDate   = B100_FrameParts.JLabelSet(210,150,20,20,B100_DefaultVariable.SearchFromTo,10,2);
         
@@ -129,6 +135,7 @@ public class WT100_ShipPlovisionKick{
         PN_Search.add(LB_SearchWmsStatus);
         PN_Search.add(LB_SearchPlanDate);
         PN_Search.add(LB2_SearchPlanDate);
+        PN_Search.add(LB_SearchOkuriNo);
 		
         PN_Search.add(TB_SearchInvoiceWHCD);
         PN_Search.add(TB_SearchClCd);
@@ -137,6 +144,7 @@ public class WT100_ShipPlovisionKick{
         PN_Search.add(TB_SearchWmsStatus);
         PN_Search.add(TB_SearchPlanDateStr);
         PN_Search.add(TB_SearchPlanDateEnd);
+        PN_Search.add(SPSearchOkuriNo);
         
         main_fm.add(PN_Search);
         
@@ -179,6 +187,13 @@ public class WT100_ShipPlovisionKick{
         JScrollPane scpn01 = B100_FrameParts.JScrollPaneSet(10,275,1160,350,tb01);
         main_fm.add(scpn01);
         
+        
+        //在庫引き当ボタン
+        JLabel LB_PlovisionKick 		= B100_FrameParts.JLabelSet(	1070,635,100,20,"チェック行を"	,10,2);
+  		JButton PlovisionKickBtn 		= B100_FrameParts.BtnSet(		1070,660,100,20,"在庫引当"		,11);
+  		main_fm.add(LB_PlovisionKick);
+  		main_fm.add(PlovisionKickBtn);
+        
 		RenewFg = true;
 		main_fm.setVisible(true);
 		
@@ -202,8 +217,10 @@ public class WT100_ShipPlovisionKick{
 					String GetSearchPlanDateStr		= TB_SearchPlanDateStr.getText();
 					String GetSearchPlanDateEnd		= TB_SearchPlanDateEnd.getText();
 					
+					String[] GetSearchOkuriNo		= TB_SearchOkuriNo.getText().split("\n");
 					
-					Object[][] OkuriHdRt	= OkuriHdRt(GetSearchInvoiceWHCD,GetSearchClCd,GetSearchClGpCD,GetSearchPickupWhCd,GetSearchWmsStatus,GetSearchPlanDateStr,GetSearchPlanDateEnd);
+					
+					Object[][] OkuriHdRt	= OkuriHdRt(GetSearchInvoiceWHCD,GetSearchClCd,GetSearchClGpCD,GetSearchPickupWhCd,GetSearchWmsStatus,GetSearchPlanDateStr,GetSearchPlanDateEnd,GetSearchOkuriNo);
 					
 					AllSelect.setSelected(true);
 					
@@ -215,6 +232,92 @@ public class WT100_ShipPlovisionKick{
 						}
 						MainFmTableModel.addRow(SetOb);
 					}
+					
+					if(0==OkuriHdRt.length) {
+			            B100_TableControl.AddSortOFF(tb01,MainFmTableModel);
+			        }else {
+			            B100_TableControl.AddSortON(tb01,MainFmTableModel);
+			        }
+					RenewFg = true;
+				}
+			}
+		});
+		
+		//在庫引き当ボタン押下時の挙動
+         PlovisionKickBtn.addActionListener(new AbstractAction(){
+			public void actionPerformed(ActionEvent e){
+				if(RenewFg) {
+					RenewFg = false;
+					String GetSearchInvoiceWHCD		= B100_DefaultVariable.SearchWhList[1][TB_SearchInvoiceWHCD.getSelectedIndex()];
+					String GetSearchClCd			= B100_DefaultVariable.SearchClList[1][TB_SearchClCd.getSelectedIndex()];
+					String GetSearchClGpCD			= B100_DefaultVariable.SearchClGpList[1][TB_SearchClGpCD.getSelectedIndex()];
+					String GetSearchPickupWhCd		= B100_DefaultVariable.SearchWhList[1][TB_SearchPickupWhCd.getSelectedIndex()];
+					String GetSearchWmsStatus		= B100_DefaultVariable.SearchWmsStatusList[1][TB_SearchWmsStatus.getSelectedIndex()];
+			        
+					String GetSearchPlanDateStr		= TB_SearchPlanDateStr.getText();
+					String GetSearchPlanDateEnd		= TB_SearchPlanDateEnd.getText();
+					
+					String[] GetSearchOkuriNo		= TB_SearchOkuriNo.getText().split("\n");
+					
+					
+					int RowCount = MainFmTableModel.getRowCount();
+			        ArrayList<String> TgtOkuriNO = new ArrayList<String>();
+			        for(int i=0;i<RowCount;i++) {
+			        	if((boolean)MainFmTableModel.getValueAt(i,0)) {
+			        		TgtOkuriNO.add(""+MainFmTableModel.getValueAt(i, 1+T100_OkuriHdRt.ColOkuriNo));
+			        	}
+			        }
+			        
+			        if(null!=TgtOkuriNO && 0<TgtOkuriNO.size()) {
+			        	WT100_ShipPlovision.ShipPlovision(GetSearchInvoiceWHCD,GetSearchClCd,TgtOkuriNO);
+			        }
+			        
+					//再検索
+			        for(int i=0;i<RowCount;i++) {
+			        	MainFmTableModel.removeRow(0);
+			        }
+					
+					Object[][] OkuriHdRt	= OkuriHdRt(GetSearchInvoiceWHCD,GetSearchClCd,GetSearchClGpCD,GetSearchPickupWhCd,GetSearchWmsStatus,GetSearchPlanDateStr,GetSearchPlanDateEnd,GetSearchOkuriNo);
+					
+					AllSelect.setSelected(true);
+					
+					for(int i=0;i<OkuriHdRt.length;i++) {
+						Object[] SetOb = new Object[1+OkuriHdRt[i].length];
+						SetOb[0] = true;
+						for(int i01=0;i01<OkuriHdRt[i].length;i01++) {
+							SetOb[1+i01]	= OkuriHdRt[i][i01];
+						}
+						MainFmTableModel.addRow(SetOb);
+					}
+					
+					if(0==OkuriHdRt.length) {
+			            B100_TableControl.AddSortOFF(tb01,MainFmTableModel);
+			        }else {
+			            B100_TableControl.AddSortON(tb01,MainFmTableModel);
+			        }
+					RenewFg = true;
+				}
+			}
+		});
+		
+		
+		
+		//全件選択操作時の挙動
+		AllSelect.addActionListener(new AbstractAction(){
+			public void actionPerformed(ActionEvent e){
+				if(RenewFg) {
+					RenewFg = false;
+					boolean SetBL = true;
+					if(AllSelect.isSelected()) {
+						SetBL = true;
+					}else {
+						SetBL = false;
+					}
+					int RowCount = MainFmTableModel.getRowCount();
+			        
+			        for(int i=0;i<RowCount;i++) {
+			        	MainFmTableModel.setValueAt(SetBL, i, 0);
+			        }
 					
 					RenewFg = true;
 				}
@@ -238,6 +341,7 @@ public class WT100_ShipPlovisionKick{
 			        
 			        TB_SearchPlanDateStr.setText("");
 			        TB_SearchPlanDateEnd.setText("");
+			        TB_SearchOkuriNo.setText("");
 			        
 			        int RowCount = MainFmTableModel.getRowCount();
 			        
@@ -272,8 +376,20 @@ public class WT100_ShipPlovisionKick{
 			String GetSearchWmsStatus,
 	        
 			String GetSearchPlanDateStr,
-			String GetSearchPlanDateEnd
+			String GetSearchPlanDateEnd,
+			String[] GetSearchOkuriNo
 			){
+		
+		if(null==GetSearchInvoiceWHCD	) {GetSearchInvoiceWHCD = "";}
+		if(null==GetSearchClCd 			) {GetSearchClCd 		= "";}
+		if(null==GetSearchClGpCD 		) {GetSearchClGpCD 		= "";}
+		if(null==GetSearchPickupWhCd 	) {GetSearchPickupWhCd 	= "";}
+		if(null==GetSearchWmsStatus 	) {GetSearchWmsStatus 	= "";}
+        
+		if(null==GetSearchPlanDateStr 	) {GetSearchPlanDateStr = "";}
+		if(null==GetSearchPlanDateEnd 	) {GetSearchPlanDateEnd = "";}
+		
+		if(null==GetSearchOkuriNo		) {GetSearchOkuriNo		= new String[0];}
 		
 		
 		GetSearchInvoiceWHCD 	= B100_TextControl.Trim(GetSearchInvoiceWHCD);
@@ -285,6 +401,9 @@ public class WT100_ShipPlovisionKick{
         GetSearchPlanDateStr 	= B100_TextControl.TextToDate(GetSearchPlanDateStr);
         GetSearchPlanDateEnd 	= B100_TextControl.TextToDate(GetSearchPlanDateEnd);
         
+        for(int i=0;i<GetSearchOkuriNo.length;i++) {
+        	if(null==GetSearchOkuriNo[i]		) {GetSearchOkuriNo[i]		= "";	GetSearchOkuriNo[i]		= B100_TextControl.Trim(GetSearchOkuriNo[i]);}
+        }
         
 		ArrayList<String> SearchInvoiceWHCD			= new ArrayList<String>();			//倉庫CD
 		ArrayList<String> SearchClGpCD				= new ArrayList<String>();			//荷主グループCD
@@ -405,7 +524,9 @@ public class WT100_ShipPlovisionKick{
 		if(!"".equals(GetSearchPlanDateStr	)){SearchPlanDateStr.add(GetSearchPlanDateStr);}
 		if(!"".equals(GetSearchPlanDateEnd	)){SearchPlanDateEnd.add(GetSearchPlanDateEnd);}
 		
-		
+		for(int i=0;i<GetSearchOkuriNo.length;i++) {
+        	if(!"".equals(GetSearchOkuriNo[i])) {SearchOkuriNo.add(GetSearchOkuriNo[i]);}
+        }
 		
 		Object[][] OkuriHdRt	= T100_OkuriHdRt.OkuriHdRt(
 					SearchInvoiceWHCD,			//倉庫CD

@@ -495,10 +495,10 @@ public class WT100_OkuriData_05_ArrayEntrySourceDataView{
 							) {
 							switch((int)CautionMstRt[i01][M100_CautionMstRt.ColCautionTiming]) {
 								case 0:
-									SetObRt[i][WT100_OkuriData_06_ArrayEntrySetDataView.ColCom05]					= ""+SetObRt[i][WT100_OkuriData_06_ArrayEntrySetDataView.ColCom04]+"_"+(String)CautionMstRt[i01][M100_CautionMstRt.ColCaution];										//コメント04
+									SetObRt[i][WT100_OkuriData_06_ArrayEntrySetDataView.ColCom05]					= ""+SetObRt[i][WT100_OkuriData_06_ArrayEntrySetDataView.ColCom05]+"_"+(String)CautionMstRt[i01][M100_CautionMstRt.ColCaution];										//コメント04
 									break;
 								case 1:
-									SetObRt[i][WT100_OkuriData_06_ArrayEntrySetDataView.ColCom04]					= ""+SetObRt[i][WT100_OkuriData_06_ArrayEntrySetDataView.ColCom05]+"_"+(String)CautionMstRt[i01][M100_CautionMstRt.ColCaution];										//コメント05
+									SetObRt[i][WT100_OkuriData_06_ArrayEntrySetDataView.ColCom04]					= ""+SetObRt[i][WT100_OkuriData_06_ArrayEntrySetDataView.ColCom04]+"_"+(String)CautionMstRt[i01][M100_CautionMstRt.ColCaution];										//コメント05
 									break;
 								default:
 									SetObRt[i][WT100_OkuriData_06_ArrayEntrySetDataView.ColCom04]					= ""+SetObRt[i][WT100_OkuriData_06_ArrayEntrySetDataView.ColCom04]+"_"+(String)CautionMstRt[i01][M100_CautionMstRt.ColCaution];										//コメント04

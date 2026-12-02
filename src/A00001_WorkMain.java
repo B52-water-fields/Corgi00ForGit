@@ -93,6 +93,10 @@ public class A00001_WorkMain{
 		JButton ShipPlovision = B100_FrameParts.BtnSet(					 20, 50,120,20,"在庫引当",11);
 		PN_Ship.add(ShipPlovision);
 		
+		//在庫引落
+		JButton ShipPlovisionFix = B100_FrameParts.BtnSet(					 20,175,120,20,"出荷確定",11);
+		PN_Ship.add(ShipPlovisionFix);
+		
 		//強制出荷
 		JButton ShipForceEntry = B100_FrameParts.BtnSet(					150, 25,120,20,"強制出庫",11);
 		PN_Ship.add(ShipForceEntry);
@@ -252,6 +256,18 @@ public class A00001_WorkMain{
 				main_fm.setVisible(false);
 				main_fm.dispose();
 				WT100_ShipPlovisionKick.ShipPlovisionKick(0,0);
+			}
+		});
+		
+		//在庫引落
+		ShipPlovisionFix.addActionListener(new AbstractAction(){
+			public void actionPerformed(ActionEvent e){
+				SetX=main_fm.getX();
+				SetY=main_fm.getY();
+
+				main_fm.setVisible(false);
+				main_fm.dispose();
+				WT100_ShipFixKick.ShipFixKick(0,0);
 			}
 		});
 
