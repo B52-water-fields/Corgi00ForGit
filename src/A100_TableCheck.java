@@ -1061,7 +1061,7 @@ public class A100_TableCheck{
 	
 	private static Object[][] KM0123_CourseMST_Definition(){
 		Object[][] Rt	={
-						  {"WhCd"					,"varchar"	,(int)20	,"KEY"	,(boolean)false	,""			,"出発倉庫コード"}
+						  {"WhCd"					,"varchar"	,(int)20	,"KEY"	,(boolean)false	,""			,"出荷倉庫コード"}
 						 ,{"CourseGpCd"				,"varchar"	,(int)20	,"KEY"	,(boolean)false	,""			,"コースグループコード"}
 						 ,{"CourseCd"				,"varchar"	,(int)20	,"KEY"	,(boolean)false	,""			,"コースCd"}
 						 ,{"CourseName"				,"varchar"	,(int)100	,""		,(boolean)true	,"NULL"		,"コース名"}

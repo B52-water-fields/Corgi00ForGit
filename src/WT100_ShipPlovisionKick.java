@@ -295,6 +295,7 @@ public class WT100_ShipPlovisionKick{
 			        }else {
 			            B100_TableControl.AddSortON(tb01,MainFmTableModel);
 			        }
+					
 					RenewFg = true;
 				}
 			}
