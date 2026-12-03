@@ -45,9 +45,9 @@ public class M100_CourseDeliveryMSTRt{
 				+"max(KM0122_CourseGlpMST.CourseGpName) as CourseGpName,\n"
 				+"(KM0124_CourseDeliveryMST.CourseCd) as CourseCd,\n"
 				+"max(KM0123_CourseMST.CourseName) as CourseName,\n"
+				+"(KM0124_CourseDeliveryMST.DeliCd) as DeliCd,\n"
+				+"max(KM0040_DELIVERYMST.DEName01) as DeliName,\n"
 				/*
-				+"(KM0124_CourseDeliveryMST.DeliCd"					,ColDeliCd				,"String"		,"届先Cd"				,"Key"	}
-				+"max(KM0040_DELIVERYMST.DEName01) as DeliName"				,ColDeliName			,"String"		,"届先名"				,""		}
 				+"max(KM0124_CourseDeliveryMST.EntryDate"				,ColEntryDate			,"String"		,"登録日"				,""		}
 				+"max(KM0124_CourseDeliveryMST.UpdateDate"				,ColUpdateDate		,"String"		,"更新日"				,""		}
 				+"max(KM0124_CourseDeliveryMST.EntryUser"				,ColEntryUser			,"String"		,"登録者"				,""		}
