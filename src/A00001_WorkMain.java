@@ -1,5 +1,4 @@
 import java.awt.event.ActionEvent;
-import java.util.ArrayList;
 
 import javax.swing.AbstractAction;
 import javax.swing.JButton;
@@ -288,45 +287,7 @@ public class A00001_WorkMain{
 		//テスト用
 		TestBtn.addActionListener(new AbstractAction(){
 			public void actionPerformed(ActionEvent e) {
-				ArrayList<String>SearchWhCd					= new ArrayList<String>();
-				ArrayList<String>SearchWHName				= new ArrayList<String>();
-				ArrayList<String>SearchCourseGpCd			= new ArrayList<String>();
-				ArrayList<String>SearchCourseGpName			= new ArrayList<String>();
-				ArrayList<String>SearchCourseCd				= new ArrayList<String>();
-				ArrayList<String>SearchCourseName			= new ArrayList<String>();
-				ArrayList<String>SearchDriverWhCd			= new ArrayList<String>();
-				ArrayList<String>SearchDriverWhName			= new ArrayList<String>();
-				ArrayList<String>SearchDriverCompanyCd		= new ArrayList<String>();
-				ArrayList<String>SearchDriverCompanyName	= new ArrayList<String>();
-				ArrayList<String>SearchDriverCd				= new ArrayList<String>();
-				ArrayList<String>SearchDriverName			= new ArrayList<String>();
-				ArrayList<Integer>SearchSetBinNo			= new ArrayList<Integer>();
-				ArrayList<String>SearchEntryDateStr			= new ArrayList<String>();
-				ArrayList<String>SearchEntryDateEnd			= new ArrayList<String>();
-				ArrayList<String>SearchUpdateDateStr		= new ArrayList<String>();
-				ArrayList<String>SearchUpdateDateEnd		= new ArrayList<String>();
-				boolean AllSearch	= false;
-				
-				Object[][] CourseMSTRt	= M100_CourseMSTRt.CourseMSTRt(
-						SearchWhCd
-						,SearchWHName
-						,SearchCourseGpCd
-						,SearchCourseGpName
-						,SearchCourseCd
-						,SearchCourseName
-						,SearchDriverWhCd
-						,SearchDriverWhName
-						,SearchDriverCompanyCd
-						,SearchDriverCompanyName
-						,SearchDriverCd
-						,SearchDriverName
-						,SearchSetBinNo
-						,SearchEntryDateStr
-						,SearchEntryDateEnd
-						,SearchUpdateDateStr
-						,SearchUpdateDateEnd
-						,AllSearch);
-			
+				System.out.println("TEST");
 			}
 		});
 	}
