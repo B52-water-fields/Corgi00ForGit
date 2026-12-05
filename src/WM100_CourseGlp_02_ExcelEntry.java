@@ -128,7 +128,7 @@ public class WM100_CourseGlp_02_ExcelEntry{
 		TableColumn column = null;
 		
 		column = columnModel01.getColumn( 0);	column.setPreferredWidth( 30*A00000_Main.Mul/A00000_Main.Div);
-		for(int i=1;i<NeedCol.length;i++) {
+		for(int i=0;i<NeedCol.length;i++) {
 			if(0==(int)NeedCol[i][1]) {
 				column = columnModel01.getColumn(i+1);	column.setPreferredWidth(100*A00000_Main.Mul/A00000_Main.Div);	column.setCellRenderer(B100_FrameParts.rightCellRenderer());	
 			}else {
@@ -218,7 +218,7 @@ public class WM100_CourseGlp_02_ExcelEntry{
 
 				main_fm.setVisible(false);
 				main_fm.dispose();
-				WM100_DeliveryComversionMst_00_Serarch.DeliveryComversionMstSerarch(0, 0);
+				WM100_CourseGlp_00_Search.CourseGlpSearch(0, 0);
 			}else {
 				main_fm.setVisible(true);
 			}
