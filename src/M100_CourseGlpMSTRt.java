@@ -28,14 +28,14 @@ public class M100_CourseGlpMSTRt{
 			,AllSearch
 			);
 			
-	String GetWhCd			= CourseGlpMSTRt[i][M100_CourseGlpMSTRt.ColWhCd];
-	String GetWHName		= CourseGlpMSTRt[i][M100_CourseGlpMSTRt.ColWHName];
-	String GetCourseGpCd	= CourseGlpMSTRt[i][M100_CourseGlpMSTRt.ColCourseGpCd];
-	String GetCourseGpName	= CourseGlpMSTRt[i][M100_CourseGlpMSTRt.ColCourseGpName];
-	String GetEntryDate		= CourseGlpMSTRt[i][M100_CourseGlpMSTRt.ColEntryDate];
-	String GetUpdateDate	= CourseGlpMSTRt[i][M100_CourseGlpMSTRt.ColUpdateDate];
-	String GetEntryUser		= CourseGlpMSTRt[i][M100_CourseGlpMSTRt.ColEntryUser];
-	String GetUpdateUser	= CourseGlpMSTRt[i][M100_CourseGlpMSTRt.ColUpdateUser];
+	String GetWhCd			= (String)CourseGlpMSTRt[i][M100_CourseGlpMSTRt.ColWhCd];
+	String GetWHName		= (String)CourseGlpMSTRt[i][M100_CourseGlpMSTRt.ColWHName];
+	String GetCourseGpCd	= (String)CourseGlpMSTRt[i][M100_CourseGlpMSTRt.ColCourseGpCd];
+	String GetCourseGpName	= (String)CourseGlpMSTRt[i][M100_CourseGlpMSTRt.ColCourseGpName];
+	String GetEntryDate		= (String)CourseGlpMSTRt[i][M100_CourseGlpMSTRt.ColEntryDate];
+	String GetUpdateDate	= (String)CourseGlpMSTRt[i][M100_CourseGlpMSTRt.ColUpdateDate];
+	String GetEntryUser		= (String)CourseGlpMSTRt[i][M100_CourseGlpMSTRt.ColEntryUser];
+	String GetUpdateUser	= (String)CourseGlpMSTRt[i][M100_CourseGlpMSTRt.ColUpdateUser];
 	
 	*/
 	
@@ -300,6 +300,8 @@ public class M100_CourseGlpMSTRt{
 		}
 		
 		sql = sql + " order by KM0122_CourseGlpMST.WhCd,KM0122_CourseGlpMST.CourseGpCd \n";
+		
+		//System.out.println(sql);
 		
 		if(SearchKick) {
 			A100_DbConnect.DB_CONN("NYANKO");

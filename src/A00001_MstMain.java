@@ -68,6 +68,10 @@ public class A00001_MstMain{
 		JButton WankoParameterMst 	= B100_FrameParts.BtnSet(		580,200,130,20,"荷主パラメータ",11);
 		PN_AboutClient.add(WankoParameterMst);
 		
+		//配車コースグループ
+		JButton NyankoCourseGlp 	= B100_FrameParts.BtnSet(		 20, 25,130,20,"コースグループ",11);
+		PN_AboutHaisya.add(NyankoCourseGlp);
+		
 
 		//倉庫・事業所
 		JButton WhMst 				= B100_FrameParts.BtnSet(		 20, 25,130,20,"倉庫・事業所",11);
@@ -214,6 +218,18 @@ public class A00001_MstMain{
 				main_fm.setVisible(false);
 				main_fm.dispose();
 				WM100_ParameterMstWanko_00_Seach.ParameterMstWankoSeach(0,0);
+			}
+		});
+		
+		//配車コースグループ
+		NyankoCourseGlp.addActionListener(new AbstractAction(){
+			public void actionPerformed(ActionEvent e){
+				SetX=main_fm.getX();
+				SetY=main_fm.getY();
+
+				main_fm.setVisible(false);
+				main_fm.dispose();
+				WM100_CourseGlp_00_Search.CourseGlpSearch(0,0);
 			}
 		});
 		

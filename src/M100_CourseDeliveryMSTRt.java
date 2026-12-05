@@ -1,28 +1,31 @@
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.util.ArrayList;
 
 public class M100_CourseDeliveryMSTRt{
 	
-	static final int ColWhCd					=  0;
-	static final int ColWHName					=  1;
-	static final int ColCourseGpCd			=  2;
-	static final int ColCourseGpName			=  3;
-	static final int ColCourseCd				=  4;
-	static final int ColCourseName			=  5;
-	static final int ColDeliCd					=  6;
-	static final int ColDeliName				=  7;
-	static final int ColDriverWhCd			=  8;
-	static final int ColDriverWhName			=  9;
-	static final int ColDriverCompanyCd		= 10;
-	static final int ColDriverCompanyName	= 11;
-	static final int ColDriverCd				= 12;
-	static final int ColDriverName			= 13;
-	static final int ColSetBinNo				= 14;
-	static final int ColOnePitOneDeliveryFg	= 15;
-	static final int ColEntryDate				= 16;
-	static final int ColUpdateDate			= 17;
-	static final int ColEntryUser				= 18;
-	static final int ColUpdateUser			= 19;
-	static final int ColCourseOrder			= 20;
+	static final int ColWhCd							=  0;
+	static final int ColWHName							=  1;
+	static final int ColCourseGpCd					=  2;
+	static final int ColCourseGpName					=  3;
+	static final int ColCourseCd						=  4;
+	static final int ColCourseName					=  5;
+	static final int ColDeliCd							=  6;
+	static final int ColDeliName						=  7;
+	static final int ColDriverWhCd					=  8;
+	static final int ColDriverWhName					=  9;
+	static final int ColDriverCompanyCd				= 10;
+	static final int ColDriverCompanyName			= 11;
+	static final int ColDriverCd						= 12;
+	static final int ColDriverName					= 13;
+	static final int ColSetBinNo						= 14;
+	static final int ColOnePitOneDeliveryFg			= 15;
+	static final int ColEntryDate						= 16;
+	static final int ColUpdateDate					= 17;
+	static final int ColEntryUser						= 18;
+	static final int ColUpdateUser					= 19;
+	static final int ColCourseOrder					= 20;
 	
 	static final int ColSearchWhCd					=  0;
 	static final int ColSearchWHName					=  1;
@@ -579,13 +582,176 @@ public class M100_CourseDeliveryMSTRt{
 			sql = sql +")\n";
 		}
 		
-		
-		
 		sql = sql+"group by KM0124_CourseDeliveryMST.WhCd,KM0124_CourseDeliveryMST.CourseGpCd,KM0124_CourseDeliveryMST.CourseCd,KM0124_CourseDeliveryMST.CourseOrder,KM0124_CourseDeliveryMST.DeliCd \n";
 		sql = sql+"order by KM0124_CourseDeliveryMST.WhCd,KM0124_CourseDeliveryMST.CourseGpCd,KM0124_CourseDeliveryMST.CourseCd,KM0124_CourseDeliveryMST.CourseOrder,KM0124_CourseDeliveryMST.DeliCd \n";
 		
-		System.out.println(sql);
-		
+		//System.out.println(sql);
+		if(SearchKick) {
+			A100_DbConnect.DB_CONN("NYANKO");
+			
+			ResultSet rset01 = null;
+			PreparedStatement stmt01 = null;
+			try {
+				stmt01 = A100_DbConnect.conn.prepareStatement(sql);
+				int StmtCount = 0;
+
+				if(null !=SearchWhCd && SearchWhCd.size()>0) {
+					for(int i=0;i<SearchWhCd.size();i++) {
+						StmtCount = StmtCount+1;
+						stmt01.setString(StmtCount, ""+SearchWhCd.get(i)+"");
+					}
+				}
+				if(null !=SearchWHName && SearchWHName.size()>0) {
+					for(int i=0;i<SearchWHName.size();i++) {
+						StmtCount = StmtCount+1;
+						stmt01.setString(StmtCount, "%"+SearchWHName.get(i)+"%");
+					}
+				}
+				if(null !=SearchCourseGpCd && SearchCourseGpCd.size()>0) {
+					for(int i=0;i<SearchCourseGpCd.size();i++) {
+						StmtCount = StmtCount+1;
+						stmt01.setString(StmtCount, ""+SearchCourseGpCd.get(i)+"");
+					}
+				}
+				if(null !=SearchCourseGpName && SearchCourseGpName.size()>0) {
+					for(int i=0;i<SearchCourseGpName.size();i++) {
+						StmtCount = StmtCount+1;
+						stmt01.setString(StmtCount, "%"+SearchCourseGpName.get(i)+"%");
+					}
+				}
+				if(null !=SearchCourseCd && SearchCourseCd.size()>0) {
+					for(int i=0;i<SearchCourseCd.size();i++) {
+						StmtCount = StmtCount+1;
+						stmt01.setString(StmtCount, ""+SearchCourseCd.get(i)+"");
+					}
+				}
+				if(null !=SearchCourseName && SearchCourseName.size()>0) {
+					for(int i=0;i<SearchCourseName.size();i++) {
+						StmtCount = StmtCount+1;
+						stmt01.setString(StmtCount, "%"+SearchCourseName.get(i)+"%");
+					}
+				}
+				if(null !=SearchDeliCd && SearchDeliCd.size()>0) {
+					for(int i=0;i<SearchDeliCd.size();i++) {
+						StmtCount = StmtCount+1;
+						stmt01.setString(StmtCount, ""+SearchDeliCd.get(i)+"");
+					}
+				}
+				if(null !=SearchDeliName && SearchDeliName.size()>0) {
+					for(int i=0;i<SearchDeliName.size();i++) {
+						StmtCount = StmtCount+1;
+						stmt01.setString(StmtCount, "%"+SearchDeliName.get(i)+"%");
+						StmtCount = StmtCount+1;
+						stmt01.setString(StmtCount, "%"+SearchDeliName.get(i)+"%");
+						StmtCount = StmtCount+1;
+						stmt01.setString(StmtCount, "%"+SearchDeliName.get(i)+"%");
+					}
+				}
+				if(null !=SearchCourseOrderMin && SearchCourseOrderMin.size()>0) {
+					for(int i=0;i<SearchCourseOrderMin.size();i++) {
+						StmtCount = StmtCount+1;
+						stmt01.setString(StmtCount, ""+SearchCourseOrderMin.get(i)+"");
+					}
+				}
+				if(null !=SearchCourseOrderMax && SearchCourseOrderMax.size()>0) {
+					for(int i=0;i<SearchCourseOrderMax.size();i++) {
+						StmtCount = StmtCount+1;
+						stmt01.setString(StmtCount, ""+SearchCourseOrderMax.get(i)+"");
+					}
+				}
+				if(null !=SearchDriverWhCd && SearchDriverWhCd.size()>0) {
+					for(int i=0;i<SearchDriverWhCd.size();i++) {
+						StmtCount = StmtCount+1;
+						stmt01.setString(StmtCount, ""+SearchDriverWhCd.get(i)+"");
+					}
+				}
+				if(null !=SearchDriverWhName && SearchDriverWhName.size()>0) {
+					for(int i=0;i<SearchDriverWhName.size();i++) {
+						StmtCount = StmtCount+1;
+						stmt01.setString(StmtCount, "%"+SearchDriverWhName.get(i)+"%");
+					}
+				}
+				if(null !=SearchDriverCompanyCd && SearchDriverCompanyCd.size()>0) {
+					for(int i=0;i<SearchDriverCompanyCd.size();i++) {
+						StmtCount = StmtCount+1;
+						stmt01.setString(StmtCount, ""+SearchDriverCompanyCd.get(i)+"");
+					}
+				}
+				if(null !=SearchDriverCompanyName && SearchDriverCompanyName.size()>0) {
+					for(int i=0;i<SearchDriverCompanyName.size();i++) {
+						StmtCount = StmtCount+1;
+						stmt01.setString(StmtCount, "%"+SearchDriverCompanyName.get(i)+"%");
+						StmtCount = StmtCount+1;
+						stmt01.setString(StmtCount, "%"+SearchDriverCompanyName.get(i)+"%");
+						StmtCount = StmtCount+1;
+						stmt01.setString(StmtCount, "%"+SearchDriverCompanyName.get(i)+"%");
+					}
+				}
+				if(null !=SearchDriverCd && SearchDriverCd.size()>0) {
+					for(int i=0;i<SearchDriverCd.size();i++) {
+						StmtCount = StmtCount+1;
+						stmt01.setString(StmtCount, ""+SearchDriverCd.get(i)+"");
+					}
+				}
+				if(null !=SearchDriverName && SearchDriverName.size()>0) {
+					for(int i=0;i<SearchDriverName.size();i++) {
+						StmtCount = StmtCount+1;
+						stmt01.setString(StmtCount, "%"+SearchDriverName.get(i)+"%");
+						StmtCount = StmtCount+1;
+						stmt01.setString(StmtCount, "%"+SearchDriverName.get(i)+"%");
+						StmtCount = StmtCount+1;
+						stmt01.setString(StmtCount, "%"+SearchDriverName.get(i)+"%");
+					}
+				}
+				if(null !=SearchSetBinNo && SearchSetBinNo.size()>0) {
+					for(int i=0;i<SearchSetBinNo.size();i++) {
+						StmtCount = StmtCount+1;
+						stmt01.setString(StmtCount, ""+SearchSetBinNo.get(i)+"");
+					}
+				}
+				if(null !=SearchEntryDateStr && SearchEntryDateStr.size()>0) {
+					for(int i=0;i<SearchEntryDateStr.size();i++) {
+						StmtCount = StmtCount+1;
+						stmt01.setString(StmtCount, ""+SearchEntryDateStr.get(i)+"");
+					}
+				}
+				if(null !=SearchEntryDateEnd && SearchEntryDateEnd.size()>0) {
+					for(int i=0;i<SearchEntryDateEnd.size();i++) {
+						StmtCount = StmtCount+1;
+						stmt01.setString(StmtCount, ""+SearchEntryDateEnd.get(i)+"");
+					}
+				}
+				if(null !=SearchUpdateDateStr && SearchUpdateDateStr.size()>0) {
+					for(int i=0;i<SearchUpdateDateStr.size();i++) {
+						StmtCount = StmtCount+1;
+						stmt01.setString(StmtCount, ""+SearchUpdateDateStr.get(i)+"");
+					}
+				}
+				if(null !=SearchUpdateDateEnd && SearchUpdateDateEnd.size()>0) {
+					for(int i=0;i<SearchUpdateDateEnd.size();i++) {
+						StmtCount = StmtCount+1;
+						stmt01.setString(StmtCount, ""+SearchUpdateDateEnd.get(i)+"");
+					}
+				}
+				
+				rset01 = stmt01.executeQuery();
+				
+				rt = B100_RtObjectCreate.B100_RtObjectCreate(rset01,RtCourseDeliveryMSTRt());
+				
+				if(rset01!=null){rset01.close();}
+				if(stmt01!=null){stmt01.close();}
+			}catch (SQLException e) {
+				e.printStackTrace();
+			}finally{
+				try {
+					if(rset01!=null){rset01.close();}
+					if(stmt01!=null){stmt01.close();}
+				} catch (SQLException e) {
+					e.printStackTrace();
+				}
+			}
+			A100_DbConnect.close();
+		}
 		return rt;
 	}
 }
