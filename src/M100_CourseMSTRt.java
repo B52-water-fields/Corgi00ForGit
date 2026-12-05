@@ -370,7 +370,7 @@ public class M100_CourseMSTRt{
 				+ " on(KM0123_CourseMST.WhCd = KM0122_CourseGlpMST.WhCd"
 				+ " and KM0123_CourseMST.CourseGpCd = KM0122_CourseGlpMST.CourseGpCd)\n"
 				+ " left outer join "+A00000_Main.MySqlDefaultSchemaNYANKO+".KM0010_WHMST as DWH"
-				+ " on(KM0123_CourseMST.WhCd = "+"DWH.WHCD)\n"
+				+ " on(KM0123_CourseMST.DriverWhCd = "+"DWH.WHCD)\n"
 				+ " left outer join "+A00000_Main.MySqlDefaultSchemaNYANKO+".KM0070_SHIPPINGCOMPANYMST"
 				+ " on(KM0123_CourseMST.DriverCompanyCd = KM0070_SHIPPINGCOMPANYMST.ShippingCompanyCd)\n"
 				+ " left outer join "+A00000_Main.MySqlDefaultSchemaNYANKO+".KM0020_USERMST"
