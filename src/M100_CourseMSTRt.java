@@ -62,7 +62,7 @@ public class M100_CourseMSTRt{
 	String GetUpdateDate			= (String)CourseMSTRt[i][M100_CourseMSTRt.ColUpdateDate];
 	String GetEntryUser				= (String)CourseMSTRt[i][M100_CourseMSTRt.ColEntryUser];
 	String GetUpdateUser			= (String)CourseMSTRt[i][M100_CourseMSTRt.ColUpdateUser];
-	String GetOnePitOneDeliveryFg	= (String)CourseMSTRt[i][M100_CourseMSTRt.ColOnePitOneDeliveryFg];
+	int GetOnePitOneDeliveryFg		= (String)CourseMSTRt[i][M100_CourseMSTRt.ColOnePitOneDeliveryFg];
 	
 	*/
 	static final int ColWhCd					=  0;

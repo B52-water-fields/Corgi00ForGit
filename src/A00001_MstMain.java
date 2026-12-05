@@ -72,6 +72,10 @@ public class A00001_MstMain{
 		JButton NyankoCourseGlp 	= B100_FrameParts.BtnSet(		 20, 25,130,20,"コースグループ",11);
 		PN_AboutHaisya.add(NyankoCourseGlp);
 		
+		//配車コースグループ
+		JButton NyankoCourse 		= B100_FrameParts.BtnSet(		160, 25,130,20,"配車コース",11);
+		PN_AboutHaisya.add(NyankoCourse);
+		
 
 		//倉庫・事業所
 		JButton WhMst 				= B100_FrameParts.BtnSet(		 20, 25,130,20,"倉庫・事業所",11);
@@ -230,6 +234,18 @@ public class A00001_MstMain{
 				main_fm.setVisible(false);
 				main_fm.dispose();
 				WM100_CourseGlp_00_Search.CourseGlpSearch(0,0);
+			}
+		});
+		
+		//配車コースグループ
+		NyankoCourse.addActionListener(new AbstractAction(){
+			public void actionPerformed(ActionEvent e){
+				SetX=main_fm.getX();
+				SetY=main_fm.getY();
+
+				main_fm.setVisible(false);
+				main_fm.dispose();
+				WM100_Course_00_Search.CourseSearch(0,0);
 			}
 		});
 		
