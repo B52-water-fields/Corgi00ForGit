@@ -588,13 +588,13 @@ public class T100_ArrivalMsRt{
 				+"(WW0012ArrivalHd.UpdateUser)		as	UpdateUser,\n"		//更新者
 				
 				//明細WW0013ArrivalMs由来
-				+"(WW0013ArrivalMs.MsNo)				as	MsNo,\n"			//明細番号
+				+"(WW0013ArrivalMs.MsNo)				as	MsNo,\n"		//明細番号
 				+"(WW0013ArrivalMs.MsSeq)			as	MsSeq,\n"			//明細Seq番号
 				+"(WW0013ArrivalMs.ItemCd)			as	ItemCd,\n"			//商品コード
-				+"(WW0013ArrivalMs.ClItemCd)			as	ClItemCd,\n"		//荷主商品コード
+				+"(WW0013ArrivalMs.ClItemCd)			as	ClItemCd,\n"	//荷主商品コード
 				+"(WW0013ArrivalMs.JanCd)			as	JanCd,\n"			//JanCd(バラ)
-				+"(WW0013ArrivalMs.ItemMdNo)			as	ItemMdNo,\n"		//商品型番
-				+"(WW0013ArrivalMs.ItemName)			as	ItemName,\n"		//商品名
+				+"(WW0013ArrivalMs.ItemMdNo)			as	ItemMdNo,\n"	//商品型番
+				+"(WW0013ArrivalMs.ItemName)			as	ItemName,\n"	//商品名
 				+"(WW0013ArrivalMs.Lot)				as	Lot,\n"				//ロット
 				+"(WW0013ArrivalMs.ExpDate)			as	ExpDate,\n"			//消費期限
 				+"(WW0013ArrivalMs.PlanQty)			as	PlanQty,\n"			//予定数量

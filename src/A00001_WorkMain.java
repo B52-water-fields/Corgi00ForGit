@@ -287,7 +287,8 @@ public class A00001_WorkMain{
 		//テスト用
 		TestBtn.addActionListener(new AbstractAction(){
 			public void actionPerformed(ActionEvent e) {
-				System.out.println("TEST");
+				Tools100_WarehouseHistory.WarehouseHistory(null, null, "2026/12/07", "2026/12/07", "Lot");
+				Tools100_WarehouseHistory.WarehouseHistory(null, null, "2026/12/07", "2026/12/07", "Item");
 			}
 		});
 	}
