@@ -311,7 +311,16 @@ public class WT100_WarehouseHistorySearch{
 			public void actionPerformed(ActionEvent e){
 				if(RenewFg) {
 					RenewFg = false;
-					B100_TableControl.TableOutPutCsv("出力先選択","在庫履歴結果",tb01);
+					String StrDate = "";
+					String EndDate = "";
+					int RowCount = MainFmTableModel.getRowCount();
+					for(int i=0;i<RowCount;i++) {
+						StrDate=""+MainFmTableModel.getValueAt(i, Tools100_WarehouseHistory.ColMinTgtDate+1);
+						EndDate=""+MainFmTableModel.getValueAt(i, Tools100_WarehouseHistory.ColMaxTgtDate+1);
+					}
+					StrDate = StrDate.replace("/", "");
+					EndDate = EndDate.replace("/", "");
+					B100_TableControl.TableOutPutCsv("出力先選択","在庫履歴結果"+StrDate+"～"+EndDate,tb01);
 					RenewFg = true;
 				}
 			}
@@ -322,7 +331,16 @@ public class WT100_WarehouseHistorySearch{
 			public void actionPerformed(ActionEvent e){
 				if(RenewFg) {
 					RenewFg = false;
-					B100_TableControl.TableOutPutExcel("出力先選択","在庫履歴結果",tb01);
+					String StrDate = "";
+					String EndDate = "";
+					int RowCount = MainFmTableModel.getRowCount();
+					for(int i=0;i<RowCount;i++) {
+						StrDate=""+MainFmTableModel.getValueAt(i, Tools100_WarehouseHistory.ColMinTgtDate+1);
+						EndDate=""+MainFmTableModel.getValueAt(i, Tools100_WarehouseHistory.ColMaxTgtDate+1);
+					}
+					StrDate = StrDate.replace("/", "");
+					EndDate = EndDate.replace("/", "");
+					B100_TableControl.TableOutPutExcel("出力先選択","在庫履歴結果"+StrDate+"～"+EndDate,tb01);
 					RenewFg = true;
 				}
 			}
