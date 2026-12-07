@@ -17,6 +17,17 @@ public class Tools100_WarehouseHistory{
 	static final int ColEndToNowShipTotalQty			= 10;
 	static final int ColEndToNowAdjustTotalQty		= 11;
 	static final int ColNowQty							= 12;
+	static final int ColMinTgtDate					= 13;
+	static final int ColMaxTgtDate					= 14;
+	
+	static final int ColSearchClWh			= 0;
+	static final int ColSearchClCd			= 1;
+	static final int ColSearchTgtDateStr		= 2;
+	static final int ColSearchTgtDateEnd		= 3;
+	static final int ColSearchSumMode			= 4;
+	static final int ColSearchTgtItemCd		= 5;
+	
+	static final String[][] SumMode	= {{"商品単位","商品・ロット・賞味期限単位"},{"Item","Lot"},{"商品単位","商品・ロット・賞味期限単位"}};
 	
 	public static Object[][] RtWarehouseHistory(){
 		Object[][] Rt = {
@@ -33,15 +44,33 @@ public class Tools100_WarehouseHistory{
 				,{"EndToNowShipTotalQty"	,ColEndToNowShipTotalQty		,"int"		,"終了～現在出荷数"	,""		}
 				,{"EndToNowAdjustTotalQty"	,ColEndToNowAdjustTotalQty	,"int"		,"終了～現在調整数"	,""		}
 				,{"NowQty"					,ColNowQty						,"int"		,"現在在庫数"		,""		}
+				,{"TgtDateMin"				,ColMinTgtDate				,"Date"		,"対象日最小"		,""		}
+				,{"TgtDateMax"				,ColMaxTgtDate				,"Date"		,"対象日最大"		,""		}
 				};
 		Rt = B100_LanguageControl.RtControl(Rt);
 		return Rt;
 	}
 	
-	public static Object[][] WarehouseHistory(String ClWh,String ClCd,String TgtDateStr,String TgtDateEnd,String SumMode){
+	public static Object[][] DefinitionRt(){
+		Object[][] Definition = {
+					 {"String"		,null	,"Exact"		,ColSearchClWh			,B100_DefaultVariable.SearchWhList	,"担当倉庫"					,""		}
+					,{"String"		,null	,"Exact"		,ColSearchClCd			,B100_DefaultVariable.SearchClList	,"荷主CD"					,""		}
+					,{"Date"		,null	,"RangeStr"		,ColSearchTgtDateStr		,""										,"検索範囲"					,"開始"	}
+					,{"Date"		,null	,"RangeEnd"		,ColSearchTgtDateEnd		,""										,"検索範囲"					,"終了"	}
+					,{"String"		,null	,"Exact"		,ColSearchSumMode			,Tools100_WarehouseHistory.SumMode		,"集計区分"					,""		}
+					,{"String"		,null	,"Exact"		,ColSearchTgtItemCd			,""									,"対象商品"					,""		}
+					};		
+		
+		Definition = B100_LanguageControl.DefinitionControl(Definition);
+		
+		return Definition;
+	}
+	
+	public static Object[][] WarehouseHistory(String ClWh,String ClCd,String TgtDateStr,String TgtDateEnd,String SumMode,String TgtItemCd){
 		if(null==SumMode||"".equals(SumMode)) {SumMode	= "Lot";} 
 		
 		if(!"LOT".equals(SumMode.toUpperCase())) {SumMode	= "Item";}else {SumMode	= "Lot";}
+		if(null==TgtItemCd) {TgtItemCd="";}
 		
 		if(null==ClWh||"".equals(ClWh)) {ClWh	= A00000_Main.ClWh;}
 		if(null==ClCd||"".equals(ClCd)) {ClCd	= A00000_Main.ClCd;}
@@ -54,17 +83,20 @@ public class Tools100_WarehouseHistory{
 		if("".equals(TgtDateEnd)) {TgtDateEnd = now_Date;}
 		
 		//現在の在庫取得
-		Object[][] StockRt 								= StockRt(ClWh,ClCd,SumMode);
+		Object[][] StockRt 								= StockRt(ClWh,ClCd,SumMode,TgtItemCd);
 		//開始から現在までの実績取得
-		Object[][] FromDateToNowDate_AdjustRt			= AdjustRt(ClWh,ClCd,TgtDateStr,now_Date,SumMode);
-		Object[][] FromDateToNowDate_ArrivalMsRt		= ArrivalMsRt(ClWh,ClCd,TgtDateStr,now_Date,SumMode);
-		Object[][] FromDateToNowDate_ShipPlovisionRt	= ShipPlovisionRt(ClWh,ClCd,TgtDateStr,now_Date,SumMode);
+		Object[][] FromDateToNowDate_AdjustRt			= AdjustRt(ClWh,ClCd,TgtDateStr,now_Date,SumMode,TgtItemCd);
+		Object[][] FromDateToNowDate_ArrivalMsRt		= ArrivalMsRt(ClWh,ClCd,TgtDateStr,now_Date,SumMode,TgtItemCd);
+		Object[][] FromDateToNowDate_ShipPlovisionRt	= ShipPlovisionRt(ClWh,ClCd,TgtDateStr,now_Date,SumMode,TgtItemCd);
 		
 		ArrayList<String> ItemCdList	= new ArrayList<String>();
 		ArrayList<String> ItemNameList	= new ArrayList<String>();
 		ArrayList<String> ExpDateList	= new ArrayList<String>();
 		ArrayList<String> LotList		= new ArrayList<String>();
 		ArrayList<Integer> NowQtyList	= new ArrayList<Integer>();
+		String MinTgtDate	= TgtDateEnd;
+		String MaxTgtDate	= TgtDateStr;
+		boolean DateCheckFg	= false;
 		
 		for(int i=0;i<StockRt.length;i++) {
 			boolean UnHitFg = true;
@@ -171,6 +203,12 @@ public class Tools100_WarehouseHistory{
 					case ColNowQty:
 						Rt[i][i01]	= NowQtyList.get(i);
 						break;
+					case ColMinTgtDate:
+						Rt[i][i01]	= "";
+						break;
+					case ColMaxTgtDate:
+						Rt[i][i01]	= "";
+						break;
 					default:
 						Rt[i][i01]	= (int)0;
 						break;
@@ -179,16 +217,16 @@ public class Tools100_WarehouseHistory{
 		}
 		//最終日1日進めて現在までの入出荷調整実績取得
 		String CheckDate = B100_DateTimeControl.dtmString2(B100_DateTimeControl.ndate_after(B100_DateTimeControl.dtmTimestamp2(TgtDateEnd)[0], 1))[0];
-		Object[][] EndToNowDate_AdjustRt			= AdjustRt(ClWh,ClCd,CheckDate,now_Date,SumMode);
-		Object[][] EndToNowDate_ArrivalMsRt			= ArrivalMsRt(ClWh,ClCd,CheckDate,now_Date,SumMode);
-		Object[][] EndToNowDate_ShipPlovisionRt		= ShipPlovisionRt(ClWh,ClCd,CheckDate,now_Date,SumMode);
+		Object[][] EndToNowDate_AdjustRt			= AdjustRt(ClWh,ClCd,CheckDate,now_Date,SumMode,TgtItemCd);
+		Object[][] EndToNowDate_ArrivalMsRt			= ArrivalMsRt(ClWh,ClCd,CheckDate,now_Date,SumMode,TgtItemCd);
+		Object[][] EndToNowDate_ShipPlovisionRt		= ShipPlovisionRt(ClWh,ClCd,CheckDate,now_Date,SumMode,TgtItemCd);
 		
 		for(int i=0;i<EndToNowDate_AdjustRt.length;i++) {
 			for(int i01=0;i01<Rt.length;i01++) {
 				if(
 					((String)Rt[i01][ColItemCd]).equals((String)EndToNowDate_AdjustRt[i][ColAdjustRtItemCd])		//商品コード
-					&&((String)Rt[i01][ColLot]).equals((String)EndToNowDate_AdjustRt[i][ColAdjustRtLot])		//ロット
-					&&((String)Rt[i01][ColExpDate]).equals((String)EndToNowDate_AdjustRt[i][ColAdjustRtExpDate])		//消費期限
+					&&((String)Rt[i01][ColLot]).equals((String)EndToNowDate_AdjustRt[i][ColAdjustRtLot])				//ロット
+					&&((String)Rt[i01][ColExpDate]).equals((String)EndToNowDate_AdjustRt[i][ColAdjustRtExpDate])	//消費期限
 					) {
 					Rt[i01][ColEndToNowAdjustTotalQty]	= (int)EndToNowDate_AdjustRt[i][ColAdjustRtAdjustQty];	//終了～現在調整数
 					i01=Rt.length+1;
@@ -213,22 +251,30 @@ public class Tools100_WarehouseHistory{
 		for(int i=0;i<EndToNowDate_ShipPlovisionRt.length;i++) {
 			for(int i01=0;i01<Rt.length;i01++) {
 				if(
-					((String)Rt[i01][ColItemCd]).equals((String)EndToNowDate_ShipPlovisionRt[i][ColShipPlovisionRtShipItemCd])			//商品コード
+					((String)Rt[i01][ColItemCd]).equals((String)EndToNowDate_ShipPlovisionRt[i][ColShipPlovisionRtShipItemCd])		//商品コード
 					&&((String)Rt[i01][ColLot]).equals((String)EndToNowDate_ShipPlovisionRt[i][ColShipPlovisionRtShipLot])				//ロット
-					&&((String)Rt[i01][ColExpDate]).equals((String)EndToNowDate_ShipPlovisionRt[i][ColShipPlovisionRtShipExpdate])		//消費期限
+					&&((String)Rt[i01][ColExpDate]).equals((String)EndToNowDate_ShipPlovisionRt[i][ColShipPlovisionRtShipExpdate])	//消費期限
 					) {
-					Rt[i01][ColEndToNowShipTotalQty]	= (int)EndToNowDate_ShipPlovisionRt[i][ColShipPlovisionRtShipQty];		//終了～現在出荷数
+					Rt[i01][ColEndToNowShipTotalQty]	= (int)EndToNowDate_ShipPlovisionRt[i][ColShipPlovisionRtShipQty];				//終了～現在出荷数
 					i01=Rt.length+1;
 				}
 			}
 		}
 		
 		//開始～終了までの入出荷調整実績取得
-		Object[][] FromTo_AdjustRt			= AdjustRt(ClWh,ClCd,TgtDateStr,TgtDateEnd,SumMode);
-		Object[][] FromTo_ArrivalMsRt			= ArrivalMsRt(ClWh,ClCd,TgtDateStr,TgtDateEnd,SumMode);
-		Object[][] FromTo_ShipPlovisionRt		= ShipPlovisionRt(ClWh,ClCd,TgtDateStr,TgtDateEnd,SumMode);
+		Object[][] FromTo_AdjustRt			= AdjustRt(ClWh,ClCd,TgtDateStr,TgtDateEnd,SumMode,TgtItemCd);
+		Object[][] FromTo_ArrivalMsRt			= ArrivalMsRt(ClWh,ClCd,TgtDateStr,TgtDateEnd,SumMode,TgtItemCd);
+		Object[][] FromTo_ShipPlovisionRt		= ShipPlovisionRt(ClWh,ClCd,TgtDateStr,TgtDateEnd,SumMode,TgtItemCd);
 		
 		for(int i=0;i<FromTo_AdjustRt.length;i++) {
+			DateCheckFg	= true;
+			if(0>B100_DateTimeControl.ddif(B100_DateTimeControl.dtmTimestamp2(MinTgtDate)[0], B100_DateTimeControl.dtmTimestamp2((String)FromTo_AdjustRt[i][ColAdjustRtMinTgtDate])[0])){
+				MinTgtDate = (String)FromTo_AdjustRt[i][ColAdjustRtMinTgtDate];
+			}
+			if(0<B100_DateTimeControl.ddif(B100_DateTimeControl.dtmTimestamp2(MaxTgtDate)[0], B100_DateTimeControl.dtmTimestamp2((String)FromTo_AdjustRt[i][ColAdjustRtMaxTgtDate])[0])){
+				MaxTgtDate = (String)FromTo_AdjustRt[i][ColAdjustRtMaxTgtDate];
+			}
+			
 			for(int i01=0;i01<Rt.length;i01++) {
 				if(
 					((String)Rt[i01][ColItemCd]).equals((String)FromTo_AdjustRt[i][ColAdjustRtItemCd])		//商品コード
@@ -238,11 +284,17 @@ public class Tools100_WarehouseHistory{
 					Rt[i01][ColAdjustTotalQty]	= (int)FromTo_AdjustRt[i][ColAdjustRtAdjustQty];			//期間中調整数
 					i01=Rt.length+1;
 				}
-				
 			}
 		}
 		
 		for(int i=0;i<FromTo_ArrivalMsRt.length;i++) {
+			DateCheckFg	= true;
+			if(0>B100_DateTimeControl.ddif(B100_DateTimeControl.dtmTimestamp2(MinTgtDate)[0], B100_DateTimeControl.dtmTimestamp2((String)FromTo_ArrivalMsRt[i][ColArrivalMsRtMinTgtDate])[0])){
+				MinTgtDate = (String)FromTo_ArrivalMsRt[i][ColArrivalMsRtMinTgtDate];
+			}
+			if(0<B100_DateTimeControl.ddif(B100_DateTimeControl.dtmTimestamp2(MaxTgtDate)[0], B100_DateTimeControl.dtmTimestamp2((String)FromTo_ArrivalMsRt[i][ColArrivalMsRtMaxTgtDate])[0])){
+				MaxTgtDate = (String)FromTo_ArrivalMsRt[i][ColArrivalMsRtMaxTgtDate];
+			}
 			for(int i01=0;i01<Rt.length;i01++) {
 				if(
 					((String)Rt[i01][ColItemCd]).equals((String)FromTo_ArrivalMsRt[i][ColArrivalMsRtItemCd])			//商品コード
@@ -256,35 +308,38 @@ public class Tools100_WarehouseHistory{
 		}
 		
 		for(int i=0;i<FromTo_ShipPlovisionRt.length;i++) {
+			DateCheckFg	= true;
+			if(0>B100_DateTimeControl.ddif(B100_DateTimeControl.dtmTimestamp2(MinTgtDate)[0], B100_DateTimeControl.dtmTimestamp2((String)FromTo_ShipPlovisionRt[i][ColShipPlovisionRtMinTgtDate])[0])){
+				MinTgtDate = (String)FromTo_ShipPlovisionRt[i][ColShipPlovisionRtMinTgtDate];
+			}
+			if(0<B100_DateTimeControl.ddif(B100_DateTimeControl.dtmTimestamp2(MaxTgtDate)[0], B100_DateTimeControl.dtmTimestamp2((String)FromTo_ShipPlovisionRt[i][ColShipPlovisionRtMaxTgtDate])[0])){
+				MaxTgtDate = (String)FromTo_ShipPlovisionRt[i][ColShipPlovisionRtMaxTgtDate];
+			}
 			for(int i01=0;i01<Rt.length;i01++) {
 				if(
 					((String)Rt[i01][ColItemCd]).equals((String)FromTo_ShipPlovisionRt[i][ColShipPlovisionRtShipItemCd])			//商品コード
 					&&((String)Rt[i01][ColLot]).equals((String)FromTo_ShipPlovisionRt[i][ColShipPlovisionRtShipLot])				//ロット
 					&&((String)Rt[i01][ColExpDate]).equals((String)FromTo_ShipPlovisionRt[i][ColShipPlovisionRtShipExpdate])		//消費期限
 					) {
-					Rt[i01][ColShipTotalQty]	= (int)FromTo_ShipPlovisionRt[i][ColShipPlovisionRtShipQty];			//期間中出荷数
+					Rt[i01][ColShipTotalQty]	= (int)FromTo_ShipPlovisionRt[i][ColShipPlovisionRtShipQty];						//期間中出荷数
 					i01=Rt.length+1;
 				}
 			}
 		}
 		
-		//現在在庫から終了時在庫、開始時在庫を計算して格納
+		//現在在庫から終了時在庫、開始時在庫を計算して格納 対象範囲日の最小最大格納
 		for(int i=0;i<Rt.length;i++) {
-			int EndStock = (int)Rt[i][ColNowQty]-(int)Rt[i][ColEndToNowArrivalTotalQty]+(int)Rt[i][ColEndToNowShipTotalQty]+(int)Rt[i][ColEndToNowAdjustTotalQty];
-			int StrStock = EndStock-(int)Rt[i][ColArrivalTotalQty]+(int)Rt[i][ColShipTotalQty]+(int)Rt[i][ColAdjustTotalQty];
+			if(DateCheckFg) {
+				Rt[i][ColMinTgtDate]	= MinTgtDate;
+				Rt[i][ColMaxTgtDate]	= MaxTgtDate;
+			}
+			
+			int EndStock = (int)Rt[i][ColNowQty]-(int)Rt[i][ColEndToNowArrivalTotalQty]+(int)Rt[i][ColEndToNowShipTotalQty]-(int)Rt[i][ColEndToNowAdjustTotalQty];
+			int StrStock = EndStock-(int)Rt[i][ColArrivalTotalQty]+(int)Rt[i][ColShipTotalQty]-(int)Rt[i][ColAdjustTotalQty];
 			
 			Rt[i][ColStrQty]	= StrStock;
 			Rt[i][ColEndQty]	= EndStock;
 		}
-		
-		for(int i=0;i<Rt.length;i++) {
-			String WST = "";
-			for(int i01=0;i01<Rt[i].length;i01++) {
-				WST=WST+Rt[i][i01]+":";
-			}
-			System.out.println(WST);
-		}
-		System.out.println("***********");
 		
 		return Rt;
 	}
@@ -352,7 +407,7 @@ public class Tools100_WarehouseHistory{
 	}
 	
 	//現在の在庫取得
-	private static Object[][] StockRt(String ClWh,String ClCd,String SumMode) {
+	private static Object[][] StockRt(String ClWh,String ClCd,String SumMode,String TgtItemCd) {
 		Object[][] RtStockRt	= RtStockRt();
 		
 		Object[][] Rt = new Object[0][RtStockRt.length];
@@ -411,6 +466,9 @@ public class Tools100_WarehouseHistory{
 				+ ")\n"
 				+ " where WW0015Stock.ClCd = ? \n"
 				+ " and WW0015Stock.WhCd = ? \n";
+		if(!"".equals(TgtItemCd)) {
+			sql = sql + " and WW0015Stock.ItemCd = ? \n";
+		}
 		
 		if("Lot".equals(SumMode)) {
 			sql = sql + " group by WW0015Stock.ClCd,WW0015Stock.WhCd,KM0030_CLIENTMST.ClGpCD,WW0015Stock.ItemCd,WW0015Stock.Expdate,WW0015Stock.Lot \n";
@@ -429,6 +487,9 @@ public class Tools100_WarehouseHistory{
 			stmt01 = A100_DbConnect.conn.prepareStatement(sql);
 			stmt01.setString(1, ""+ClCd+"");
 			stmt01.setString(2, ""+ClWh+"");
+			if(!"".equals(TgtItemCd)) {
+				stmt01.setString(3, ""+TgtItemCd+"");
+			}
 			rset01 = stmt01.executeQuery();
 			
 			Rt = B100_RtObjectCreate.B100_RtObjectCreate(rset01,RtStockRt);
@@ -484,6 +545,8 @@ public class Tools100_WarehouseHistory{
 	static final int ColAdjustRtExpDate		= 18;		//調整元賞味期限
 	static final int ColAdjustRtActualDate	= 19;		//調整元入荷日
 	static final int ColAdjustRtAdjustQty	= 20;		//調整数
+	static final int ColAdjustRtMinTgtDate	= 21;		//対象日最小
+	static final int ColAdjustRtMaxTgtDate	= 22;		//対象日最大
 	
 	private static Object[][] RtAdjustRt(){
 		Object[][] Rt = {
@@ -508,13 +571,15 @@ public class Tools100_WarehouseHistory{
 				,{"ExpDate"		,ColAdjustRtExpDate		,"Date"		,"調整元賞味期限"	,"key"	}
 				,{"ActualDate"	,ColAdjustRtActualDate	,"Date"		,"調整元入荷日"		,""		}
 				,{"AdjustQty"	,ColAdjustRtAdjustQty	,"int"		,"調整数"			,""		}
+				,{"TgtDateMin"	,ColAdjustRtMinTgtDate	,"Date"		,"対象日最小"		,""		}
+				,{"TgtDateMax"	,ColAdjustRtMaxTgtDate	,"Date"		,"対象日最大"		,""		}
 				};
 		
 		Rt = B100_LanguageControl.RtControl(Rt); 
 		return Rt;
 	}
 	
-	private static Object[][] AdjustRt(String ClWh,String ClCd,String TgtDateStr,String TgtDateEnd,String SumMode){
+	private static Object[][] AdjustRt(String ClWh,String ClCd,String TgtDateStr,String TgtDateEnd,String SumMode,String TgtItemCd){
 		//対象日終了一日進める
 		TgtDateEnd = B100_DateTimeControl.dtmString2(B100_DateTimeControl.ndate_after(B100_DateTimeControl.dtmTimestamp2(TgtDateEnd)[0], 1))[0];
 		
@@ -542,7 +607,9 @@ public class Tools100_WarehouseHistory{
 				+"max(WW0016StockAdjust.Lot)			as Lot              ,\n"	 	//調整元ロット
 				+"max(WW0016StockAdjust.ExpDate)		as ExpDate          ,\n"		//調整元賞味期限
 				+"max(WW0016StockAdjust.ActualDate)		as ActualDate       ,\n"		//調整元入荷日
-				+"sum(WW0016StockAdjust.AdjustQty)		as AdjustQty         \n"		//調整数
+				+"sum(WW0016StockAdjust.AdjustQty)		as AdjustQty        ,\n"		//調整数
+				+"min(WW0016StockAdjust.Adjustdate) 	as TgtDateMin 		,\n"		//対象日最小
+				+"max(WW0016StockAdjust.Adjustdate) 	as TgtDateMax		 \n"		//対象日最大
 				+ " from "+A00000_Main.MySqlDefaultSchemaWANKO+".WW0016StockAdjust \n"
 				+ " left outer join "+A00000_Main.MySqlDefaultSchemaNYANKO+".KM0030_CLIENTMST"
 				+ " on("
@@ -572,6 +639,11 @@ public class Tools100_WarehouseHistory{
 				+ " and WW0016StockAdjust.Adjustdate >= ?\n"
 				+ " and WW0016StockAdjust.Adjustdate < ?\n"
 				;
+		
+		if(!"".equals(TgtItemCd)) {
+			sql = sql + " and WW0016StockAdjust.ItemCd = ? \n";
+		}
+		
 		if("Lot".equals(SumMode)) {
 			sql = sql + " group by WW0016StockAdjust.ClCd,WW0016StockAdjust.WhCd,KM0030_CLIENTMST.ClGpCD,WW0016StockAdjust.ItemCd,WW0016StockAdjust.ExpDate,WW0016StockAdjust.Lot \n";
 			sql = sql + " order by WW0016StockAdjust.ClCd,WW0016StockAdjust.WhCd,KM0030_CLIENTMST.ClGpCD,WW0016StockAdjust.ItemCd,WW0016StockAdjust.ExpDate,WW0016StockAdjust.Lot \n";
@@ -590,6 +662,9 @@ public class Tools100_WarehouseHistory{
 			stmt01.setString(2, ""+ClWh+"");
 			stmt01.setString(3, ""+TgtDateStr+"");
 			stmt01.setString(4, ""+TgtDateEnd+"");
+			if(!"".equals(TgtItemCd)) {
+				stmt01.setString(5, ""+TgtItemCd+"");
+			}
 			rset01 = stmt01.executeQuery();
 			
 			Rt = B100_RtObjectCreate.B100_RtObjectCreate(rset01,RtAdjustRt);
@@ -638,13 +713,15 @@ public class Tools100_WarehouseHistory{
 	static final int ColArrivalMsRtExpDate		= 12;	//消費期限
 	static final int ColArrivalMsRtActualQty		= 13;	//実績数
 	static final int ColArrivalMsRtActualDate	= 14;	//入荷日
-	static final int ColArrivalMsRtUnitQty		= 15;	//カートン入数
+	static final int ColArrivalMsRtCtUnitQty		= 15;	//カートン入数
 	static final int ColArrivalMsRtCsUnitQty		= 16;	//ケース入数
 	static final int ColArrivalMsRtPlUnitQty		= 17;	//パレット入数
 	static final int ColArrivalMsRtUnitName		= 18;	//商品単位
 	static final int ColArrivalMsRtCtUnitName	= 19;	//カートン商品単位
 	static final int ColArrivalMsRtCsUnitName	= 20;	//ケース商品単位
 	static final int ColArrivalMsRtPlUnitName	= 21;	//パレット商品単位
+	static final int ColArrivalMsRtMinTgtDate	= 22;	//対象日最小
+	static final int ColArrivalMsRtMaxTgtDate	= 23;	//対象日最大
 	
 	private static Object[][] RtArrivalMsRt(){
 		Object[][] Rt = {
@@ -663,19 +740,21 @@ public class Tools100_WarehouseHistory{
 				,{"ExpDate"		,ColArrivalMsRtExpDate		,"Date"		,"消費期限"					,"key"	}
 				,{"ActualQty"	,ColArrivalMsRtActualQty		,"int"		,"実績数"					,""		}
 				,{"ActualDate"	,ColArrivalMsRtActualDate	,"Date"		,"入荷日"					,""		}
-				,{"UnitQty"		,ColArrivalMsRtUnitQty		,"int"		,"カートン入数"				,""		}
+				,{"CtUnitQty"	,ColArrivalMsRtCtUnitQty		,"int"		,"カートン入数"				,""		}
 				,{"CsUnitQty"	,ColArrivalMsRtCsUnitQty		,"int"		,"ケース入数"				,""		}
 				,{"PlUnitQty"	,ColArrivalMsRtPlUnitQty		,"int"		,"パレット入数"				,""		}
 				,{"UnitName"	,ColArrivalMsRtUnitName		,"String"	,"商品単位"					,""		}
 				,{"CtUnitName"	,ColArrivalMsRtCtUnitName	,"String"	,"カートン商品単位"			,""		}
 				,{"CsUnitName"	,ColArrivalMsRtCsUnitName	,"String"	,"ケース商品単位"			,""		}
 				,{"PlUnitName"	,ColArrivalMsRtPlUnitName	,"String"	,"パレット商品単位"			,""		}
+				,{"TgtDateMin"	,ColArrivalMsRtMinTgtDate	,"Date"		,"対象日最小"				,""		}
+				,{"TgtDateMax"	,ColArrivalMsRtMaxTgtDate	,"Date"		,"対象日最大"				,""		}
 				};
 		Rt = B100_LanguageControl.RtControl(Rt);
 		return Rt;
 	}
 	
-	private static Object[][] ArrivalMsRt(String ClWh,String ClCd,String TgtDateStr,String TgtDateEnd,String SumMode){
+	private static Object[][] ArrivalMsRt(String ClWh,String ClCd,String TgtDateStr,String TgtDateEnd,String SumMode,String TgtItemCd){
 		//対象日終了一日進める
 		TgtDateEnd = B100_DateTimeControl.dtmString2(B100_DateTimeControl.ndate_after(B100_DateTimeControl.dtmTimestamp2(TgtDateEnd)[0], 1))[0];
 		 Object[][] RtArrivalMsRt	= RtArrivalMsRt();
@@ -706,7 +785,9 @@ public class Tools100_WarehouseHistory{
 				+"max(KM0060_ITEMMST.UnitName)			as 	UnitName,\n"		//商品単位
 				+"max(KM0061_ITEMMSTSUB.CtUnitName)		as 	CtUnitName,\n"		//カートン商品単位
 				+"max(KM0061_ITEMMSTSUB.CsUnitName)		as 	CsUnitName,\n"		//ケース商品単位
-				+"max(KM0061_ITEMMSTSUB.PlUnitName)		as 	PlUnitName \n"		//パレット商品単位
+				+"max(KM0061_ITEMMSTSUB.PlUnitName)		as 	PlUnitName,\n"		//パレット商品単位
+				+"min(WW0012ArrivalHd.ActualDate) 		as TgtDateMin ,\n"		//対象日最小
+				+"max(WW0012ArrivalHd.ActualDate) 		as TgtDateMax  \n"		//対象日最大
 				
 				+ " from "+A00000_Main.MySqlDefaultSchemaWANKO+".WW0012ArrivalHd \n"
 				
@@ -748,6 +829,9 @@ public class Tools100_WarehouseHistory{
 				+" and WW0012ArrivalHd.ActualDate >= ? \n"
 				+" and WW0012ArrivalHd.ActualDate < ? \n"
 				;
+		if(!"".equals(TgtItemCd)) {
+			sql = sql + " and WW0013ArrivalMs.ItemCd = ? \n";
+		}
 		if("Lot".equals(SumMode)) {
 			sql = sql + " group by WW0012ArrivalHd.ClCd,WW0012ArrivalHd.ClWh,KM0030_CLIENTMST.ClGpCD,WW0013ArrivalMs.ItemCd,WW0013ArrivalMs.ExpDate,WW0013ArrivalMs.Lot \n";
 			sql = sql + " order by WW0012ArrivalHd.ClCd,WW0012ArrivalHd.ClWh,KM0030_CLIENTMST.ClGpCD,WW0013ArrivalMs.ItemCd,WW0013ArrivalMs.ExpDate,WW0013ArrivalMs.Lot \n";
@@ -765,6 +849,9 @@ public class Tools100_WarehouseHistory{
 			stmt01.setString(2, ""+ClWh+"");
 			stmt01.setString(3, ""+TgtDateStr+"");
 			stmt01.setString(4, ""+TgtDateEnd+"");
+			if(!"".equals(TgtItemCd)) {
+				stmt01.setString(5, ""+TgtItemCd+"");
+			}
 			rset01 = stmt01.executeQuery();
 			
 			Rt = B100_RtObjectCreate.B100_RtObjectCreate(rset01,RtArrivalMsRt);
@@ -815,6 +902,8 @@ public class Tools100_WarehouseHistory{
 	static final int ColShipPlovisionRtCtUnitName		= 14;	//カートン商品単位
 	static final int ColShipPlovisionRtCsUnitName		= 15;	//ケース商品単位
 	static final int ColShipPlovisionRtPlUnitName		= 16;	//パレット商品単位
+	static final int ColShipPlovisionRtMinTgtDate		= 17;	//対象日最小
+	static final int ColShipPlovisionRtMaxTgtDate		= 18;	//対象日最大
 	
 	private static Object[][] RtShipPlovisionRt(){
 		Object[][] Rt = {
@@ -835,6 +924,8 @@ public class Tools100_WarehouseHistory{
 				,{"CtUnitName"		,ColShipPlovisionRtCtUnitName		,"String"	,"カートン商品単位"		,""		}
 				,{"CsUnitName"		,ColShipPlovisionRtCsUnitName		,"String"	,"ケース商品単位"		,""		}
 				,{"PlUnitName"		,ColShipPlovisionRtPlUnitName		,"String"	,"パレット商品単位"		,""		}
+				,{"TgtDateMin"		,ColShipPlovisionRtMinTgtDate		,"Date"		,"対象日最小"			,""		}
+				,{"TgtDateMax"		,ColShipPlovisionRtMaxTgtDate		,"Date"		,"対象日最大"			,""		}
 				};
 		
 		Rt = B100_LanguageControl.RtControl(Rt);
@@ -842,7 +933,7 @@ public class Tools100_WarehouseHistory{
 	}
 	
 	
-	private static Object[][] ShipPlovisionRt(String ClWh,String ClCd,String TgtDateStr,String TgtDateEnd,String SumMode){
+	private static Object[][] ShipPlovisionRt(String ClWh,String ClCd,String TgtDateStr,String TgtDateEnd,String SumMode,String TgtItemCd){
 		//対象日終了一日進める
 		TgtDateEnd = B100_DateTimeControl.dtmString2(B100_DateTimeControl.ndate_after(B100_DateTimeControl.dtmTimestamp2(TgtDateEnd)[0], 1))[0];
 		Object[][] RtShipPlovisionRt	= RtShipPlovisionRt();
@@ -853,7 +944,7 @@ public class Tools100_WarehouseHistory{
 					+"(WW0020ShipPlovision.InvoiceWHCD) as InvoiceWHCD,\n"			//倉庫コード
 					+"(KM0030_CLIENTMST.ClGpCD)				as	ClGpCD,\n"			//ヘッダ荷主グループCD
 					+"max(KM0031_CLIENT_GROUP.CLGpName01)	as	CLGpName01,\n"		//ヘッダ荷主グループ標記名
-					+"max(WW0020ShipPlovision.ShipItemCd) as ShipItemCd,\n"			//商品コード
+					+"(WW0020ShipPlovision.ShipItemCd) as ShipItemCd,\n"			//商品コード
 					+"max(KM0060_ITEMMST.ItemName01)			as	ItemName,\n"	//商品名
 					+"max(WW0020ShipPlovision.ShipLot) as ShipLot,\n"				//ロット
 					+"max(WW0020ShipPlovision.ShipExpdate) as ShipExpdate,\n"		//消費期限
@@ -866,7 +957,9 @@ public class Tools100_WarehouseHistory{
 					+"max(KM0060_ITEMMST.JanCd) as JanCd,\n"						//JANCD
 					+"max(KM0061_ITEMMSTSUB.CtUnitName) as CtUnitName,\n"			//カートン商品単位
 					+"max(KM0061_ITEMMSTSUB.CsUnitName) as CsUnitName,\n"			//ケース商品単位
-					+"max(KM0061_ITEMMSTSUB.PlUnitName) as PlUnitName \n"			//パレット商品単位
+					+"max(KM0061_ITEMMSTSUB.PlUnitName) as PlUnitName,\n"			//パレット商品単位
+					+"min(KT0010_OKURI_HD.WmsShipDate)  as TgtDateMin ,\n"			//対象日最小
+					+"max(KT0010_OKURI_HD.WmsShipDate)  as TgtDateMax  \n"			//対象日最大
 					
 					+" from "+A00000_Main.MySqlDefaultSchemaWANKO+".WW0020ShipPlovision \n"
 					
@@ -905,6 +998,9 @@ public class Tools100_WarehouseHistory{
 					+" and KT0010_OKURI_HD.WmsShipDate >= ? \n"
 					+" and KT0010_OKURI_HD.WmsShipDate < ? \n"
 					;
+		if(!"".equals(TgtItemCd)) {
+			sql = sql + " and WW0020ShipPlovision.ShipItemCd = ? \n";
+		}
 		if("Lot".equals(SumMode)) {
 			sql = sql + " group by WW0020ShipPlovision.cl_cd,WW0020ShipPlovision.InvoiceWHCD,KM0030_CLIENTMST.ClGpCD,WW0020ShipPlovision.ShipItemCd,WW0020ShipPlovision.ShipExpdate,WW0020ShipPlovision.ShipLot \n";
 			sql = sql + " order by WW0020ShipPlovision.cl_cd,WW0020ShipPlovision.InvoiceWHCD,KM0030_CLIENTMST.ClGpCD,WW0020ShipPlovision.ShipItemCd,WW0020ShipPlovision.ShipExpdate,WW0020ShipPlovision.ShipLot \n";
@@ -923,6 +1019,9 @@ public class Tools100_WarehouseHistory{
 			stmt01.setString(2, ""+ClWh+"");
 			stmt01.setString(3, ""+TgtDateStr+"");
 			stmt01.setString(4, ""+TgtDateEnd+"");
+			if(!"".equals(TgtItemCd)) {
+				stmt01.setString(5, ""+TgtItemCd+"");
+			}
 			rset01 = stmt01.executeQuery();
 			
 			Rt = B100_RtObjectCreate.B100_RtObjectCreate(rset01,RtShipPlovisionRt);

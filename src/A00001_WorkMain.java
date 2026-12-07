@@ -107,6 +107,10 @@ public class A00001_WorkMain{
 		JPanel PN_Other 	= B100_FrameParts.JPanelSet(					410,480,380,210,"White");
 		JLabel LB_Other 	= B100_FrameParts.JLabelSet(					 10,  0,150,20,"その他メニュー",11,0);
 		PN_Other.add(LB_Other);
+		
+		//在庫履歴
+		JButton WarehouseHistory = B100_FrameParts.BtnSet(					 20, 25,120,20,"在庫履歴",11);
+		PN_Other.add(WarehouseHistory);
 
 		main_fm.add(PN_AboutArrival);
 		main_fm.add(PN_AboutDeliveryPlan);
@@ -270,6 +274,18 @@ public class A00001_WorkMain{
 				WT100_ShipFixKick.ShipFixKick(0,0);
 			}
 		});
+		
+		//在庫履歴
+		WarehouseHistory.addActionListener(new AbstractAction(){
+			public void actionPerformed(ActionEvent e){
+				SetX=main_fm.getX();
+				SetY=main_fm.getY();
+
+				main_fm.setVisible(false);
+				main_fm.dispose();
+				WT100_WarehouseHistorySearch.WarehouseHistorySearch(0,0);
+			}
+		});
 
 		//EXITボタン押下時の挙動
 		exit_btn.addActionListener(new AbstractAction(){
@@ -287,8 +303,7 @@ public class A00001_WorkMain{
 		//テスト用
 		TestBtn.addActionListener(new AbstractAction(){
 			public void actionPerformed(ActionEvent e) {
-				Tools100_WarehouseHistory.WarehouseHistory(null, null, "2026/12/07", "2026/12/07", "Lot");
-				Tools100_WarehouseHistory.WarehouseHistory(null, null, "2026/12/07", "2026/12/07", "Item");
+				System.out.println("TEST");
 			}
 		});
 	}
