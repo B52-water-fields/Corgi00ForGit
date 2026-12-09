@@ -1,5 +1,9 @@
+import java.awt.Desktop;
 import java.awt.Font;
 import java.awt.event.ActionEvent;
+import java.io.File;
+import java.io.IOException;
+import java.util.ArrayList;
 
 import javax.swing.AbstractAction;
 import javax.swing.JButton;
@@ -7,6 +11,7 @@ import javax.swing.JComboBox;
 import javax.swing.JFormattedTextField;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
@@ -189,6 +194,10 @@ public class WT100_WarehouseHistorySearch{
 		JButton ExcelBtn = B100_FrameParts.BtnSet(		130,740,100,20,"Excel出力",11);
 		main_fm.add(ExcelBtn);
 		
+		//履歴Excel出力ボタン
+		JButton MsExcelBtn = B100_FrameParts.BtnSet(	250,740,100,20,"履歴Excel出力",9);
+		main_fm.add(MsExcelBtn);
+		
 		RenewFg = true;
 		main_fm.setVisible(true);
 		
@@ -346,6 +355,93 @@ public class WT100_WarehouseHistorySearch{
 			}
 		});
 		
+		//履歴Excel出力ボタン押下時の挙動
+		MsExcelBtn.addActionListener(new AbstractAction(){
+			public void actionPerformed(ActionEvent e){
+				if(RenewFg) {
+					RenewFg = false;
+					String StrDate = "";
+					String EndDate = "";
+					ArrayList<String> TgtItem = new ArrayList<String>();
+					int RowCount = MainFmTableModel.getRowCount();
+					for(int i=0;i<RowCount;i++) {
+						StrDate=""+MainFmTableModel.getValueAt(i, Tools100_WarehouseHistory.ColMinTgtDate+1);
+						EndDate=""+MainFmTableModel.getValueAt(i, Tools100_WarehouseHistory.ColMaxTgtDate+1);
+						TgtItem.add(""+MainFmTableModel.getValueAt(i, Tools100_WarehouseHistory.ColItemCd+1));
+					}
+					
+					if("".equals(StrDate)||"".equals(EndDate)) {
+						JOptionPane.showMessageDialog(null, "出力対象範囲が取得できぬ");
+					}else {
+						String Selected = B100_FolderSelect.FolderSelect("出力先選択");
+						String NowDTM=B100_DateTimeControl.dtmString2(B100_DateTimeControl.dtm()[1])[1].replace(" ", "").replace("/", "").replace(":", "");
+						String FileName = NowDTM+"在庫履歴結果"+StrDate.replace("/", "")+"～"+EndDate.replace("/", "")+".xlsx";
+						String ArrivalSheet_name 		= "入荷実績";
+						String ShipPlovisionSheet_name 	= "出荷実績";
+						String AdjustSheet_name 		= "調整実績";
+						
+						String FP = Selected+"\\"+FileName;
+						
+						Object[][] ArrivalMsRt		= ArrivalMsRt(StrDate,EndDate,TgtItem);
+						Object[][] ShipPlovisionRt	= ShipPlovisionRt(StrDate,EndDate,TgtItem);
+						Object[][] AdjustRt			= AdjustRt(StrDate,EndDate,TgtItem);
+						
+						
+						Object[][] RtArrivalMsRt		= T100_ArrivalMsRt.RtArrivalMsRt();
+						Object[][] RtShipPlovisionRt	= T100_ShipPlovisionRt.RtShipPlovisionRt();
+						Object[][] RtAdjustRt			= T100_StockAdjustRt.RtAdjustRt();
+						
+						String[][] OutDataArrivalMsRt		= new String[1+ArrivalMsRt.length][RtArrivalMsRt.length];
+						String[][] OutDataShipPlovisionRt	= new String[1+ShipPlovisionRt.length][RtShipPlovisionRt.length];
+						String[][] OutDataAdjustRt			= new String[1+AdjustRt.length][RtAdjustRt.length];
+						
+						//ヘッダ部
+						for(int i=0;i<RtArrivalMsRt.length;i++){
+							OutDataArrivalMsRt[0][i]		= (String)RtArrivalMsRt[i][3];
+						}
+						for(int i=0;i<RtShipPlovisionRt.length;i++){
+							OutDataShipPlovisionRt[0][i]	= (String)RtShipPlovisionRt[i][3];
+						}
+						for(int i=0;i<RtAdjustRt.length;i++){
+							OutDataAdjustRt[0][i]			= (String)RtAdjustRt[i][3];
+						}
+						//データ部
+						for(int i=0;i<ArrivalMsRt.length;i++){
+							for(int i01=0;i01<ArrivalMsRt[i].length;i01++){
+								OutDataArrivalMsRt[i+1][i01]	= (""+ArrivalMsRt[i][i01]).replace(",", "").replace("\n", "")+"";;
+							}
+						}
+						for(int i=0;i<ShipPlovisionRt.length;i++){
+							for(int i01=0;i01<ShipPlovisionRt[i].length;i01++){
+								OutDataShipPlovisionRt[i+1][i01]	= (""+ShipPlovisionRt[i][i01]).replace(",", "").replace("\n", "")+"";;
+							}
+						}
+						for(int i=0;i<AdjustRt.length;i++){
+							for(int i01=0;i01<AdjustRt[i].length;i01++){
+								OutDataAdjustRt[i+1][i01]	= (""+AdjustRt[i][i01]).replace(",", "").replace("\n", "")+"";;
+							}
+						}
+						
+						B100_ExcelControl.EXCELL_DATA_SET(FP,ArrivalSheet_name		,OutDataArrivalMsRt 	,0,0);
+						B100_ExcelControl.EXCELL_DATA_SET(FP,ShipPlovisionSheet_name	,OutDataShipPlovisionRt ,0,0);
+						B100_ExcelControl.EXCELL_DATA_SET(FP,AdjustSheet_name			,OutDataAdjustRt 		,0,0);
+						
+						//ファイル開く
+						File file = new File(FP);
+						Desktop desktop = Desktop.getDesktop();
+						try {
+							desktop.open(file);
+						} catch (IOException e1) {
+							e1.printStackTrace();
+						}
+						
+					}
+					
+					RenewFg = true;
+				}
+			}
+		});
+		
 		//EXITボタン押下時の挙動
 		exit_btn.addActionListener(new AbstractAction(){
 			public void actionPerformed(ActionEvent e){
@@ -361,5 +457,291 @@ public class WT100_WarehouseHistorySearch{
 				A00001_WorkMain.WorkMain(0,0);
 			}
 		});
+	}
+	
+	private static Object[][] ArrivalMsRt(String StrDate,String EndDate,ArrayList<String> TgtItem){
+		ArrayList<String> SearchClWh			= new ArrayList<String>();		//担当倉庫
+		ArrayList<String> SearchClCd			= new ArrayList<String>();		//荷主CD
+		ArrayList<String> SearchClGpCD			= new ArrayList<String>();		//ヘッダ荷主グループCD
+		ArrayList<String> SearchArrNo			= new ArrayList<String>();		//入荷予定NO
+		ArrayList<Integer> SearchArrCountMin	= new ArrayList<Integer>();		//入荷予定枝番最小
+		ArrayList<Integer> SearchArrCountMax	= new ArrayList<Integer>();		//入荷予定枝番最大
+		ArrayList<String> SearchClArrNo			= new ArrayList<String>();		//荷主予定番号
+		ArrayList<String> SearchPlanDateMin		= new ArrayList<String>();		//入荷予定日最小
+		ArrayList<String> SearchPlanDateMax		= new ArrayList<String>();		//入荷予定日最大
+		ArrayList<String> SearchActualDateMin	= new ArrayList<String>();		//入荷実績日最小
+		ArrayList<String> SearchActualDateMax	= new ArrayList<String>();		//入荷実績日最大
+		ArrayList<String> SearchSpCd			= new ArrayList<String>();		//仕入先CD
+		ArrayList<String> SearchCom				= new ArrayList<String>();		//コメント
+		ArrayList<String> SearchEntryDateMin	= new ArrayList<String>();		//登録日最小
+		ArrayList<String> SearchEntryDateMax	= new ArrayList<String>();		//登録日最大
+		ArrayList<String> SearchUpdateDateMin	= new ArrayList<String>();		//更新日最小
+		ArrayList<String> SearchUpdateDateMax	= new ArrayList<String>();		//更新日最大
+		ArrayList<String> SearchEntryUser		= new ArrayList<String>();		//登録者
+		ArrayList<String> SearchUpdateUser		= new ArrayList<String>();		//更新者
+		
+		//明細WW0013ArrivalMs由来
+		ArrayList<String> SearchItemCd			= TgtItem;		//商品コード
+		ArrayList<String> SearchClItemCd		= new ArrayList<String>();		//荷主商品コード
+		ArrayList<String> SearchItemName		= new ArrayList<String>();		//商品名
+		ArrayList<String> SearchLot				= new ArrayList<String>();		//ロット
+		ArrayList<String> SearchExpDateMin		= new ArrayList<String>();		//消費期限最小
+		ArrayList<String> SearchExpDateMax		= new ArrayList<String>();		//消費期限最大
+		boolean AllSearch	= false;
+		
+		SearchActualDateMin.add(StrDate);
+		SearchActualDateMax.add(EndDate);
+		
+		Object[][] ArrivalMsRt	= T100_ArrivalMsRt.ArrivalMsRt(
+				SearchClWh,				//担当倉庫
+				SearchClCd,				//荷主CD
+				SearchClGpCD,			//ヘッダ荷主グループCD
+				SearchArrNo,			//入荷予定NO
+				SearchArrCountMin,		//入荷予定枝番最小
+				SearchArrCountMax,		//入荷予定枝番最大
+				SearchClArrNo,			//荷主予定番号
+				SearchPlanDateMin,		//入荷予定日最小
+				SearchPlanDateMax,		//入荷予定日最大
+				SearchActualDateMin,	//入荷実績日最小
+				SearchActualDateMax,	//入荷実績日最大
+				SearchSpCd,				//仕入先CD
+				SearchCom,				//コメント
+				SearchEntryDateMin,		//登録日最小
+				SearchEntryDateMax,		//登録日最大
+				SearchUpdateDateMin,	//更新日最小
+				SearchUpdateDateMax,	//更新日最大
+				SearchEntryUser,		//登録者
+				SearchUpdateUser,		//更新者
+				
+				//明細WW0013ArrivalMs由来
+				SearchItemCd,			//商品コード
+				SearchClItemCd,			//荷主商品コード
+				SearchItemName,			//商品名
+				SearchLot,				//ロット
+				SearchExpDateMin,		//消費期限最小
+				SearchExpDateMax,		//消費期限最大
+				AllSearch);
+		return ArrivalMsRt;
+	}
+	
+	private static Object[][] AdjustRt(String StrDate,String EndDate,ArrayList<String> TgtItem){
+		ArrayList<String>  SearchClCd				= new ArrayList<String>();
+		ArrayList<String>  SearchWhCd				= new ArrayList<String>();
+		ArrayList<String>  SearchClGpCD				= new ArrayList<String>();
+		ArrayList<String>  SearchAdjustNo			= new ArrayList<String>();
+		ArrayList<String>  SearchAdjustReasonCd		= new ArrayList<String>();
+		ArrayList<String>  SearchAdjustReasonName	= new ArrayList<String>();
+		ArrayList<String>  SearchAdjustdateMin		= new ArrayList<String>();
+		ArrayList<String>  SearchAdjustdateMax		= new ArrayList<String>();
+		ArrayList<String>  SearchLoc				= new ArrayList<String>();
+		ArrayList<Integer> SearchType				= new ArrayList<Integer>();
+		ArrayList<String>  SearchItemCd				= TgtItem;
+		ArrayList<String>  SearchItemName			= new ArrayList<String>();
+		ArrayList<String>  SearchLot				= new ArrayList<String>();
+		ArrayList<String>  SearchExpDateMin			= new ArrayList<String>();
+		ArrayList<String>  SearchExpDateMax			= new ArrayList<String>();
+		ArrayList<String>  SearchActualDateMin		= new ArrayList<String>();
+		ArrayList<String>  SearchActualDateMax		= new ArrayList<String>();
+		ArrayList<Integer> SearchAdjustQtyMin		= new ArrayList<Integer>();
+		ArrayList<Integer> SearchAdjustQtyMax		= new ArrayList<Integer>();
+		ArrayList<String>  SearchAdjustCom			= new ArrayList<String>();
+		boolean LocExactMatch 	= false;
+		boolean AllSearch 		= false;
+		
+		SearchAdjustdateMin.add(StrDate);
+		SearchAdjustdateMax.add(EndDate);
+		
+		Object[][] AdjustRt = T100_StockAdjustRt.AdjustRt(
+				SearchClCd,					//荷主コード
+				SearchWhCd,					//倉庫コード
+				SearchClGpCD,				//荷主グループCD
+				SearchAdjustNo,				//調整番号
+				SearchAdjustReasonCd,		//調整理由コード
+				SearchAdjustReasonName,		//調整理由名
+				SearchAdjustdateMin,		//調整日最小
+				SearchAdjustdateMax,		//調整日最大
+				SearchLoc,					//調整元ロケ
+				SearchType,					//ロケタイプ
+				SearchItemCd,				//調整元商品CD
+				SearchItemName,				//調整元商品名
+				SearchLot,	 				//調整元ロット
+				SearchExpDateMin,			//調整元賞味期限最小
+				SearchExpDateMax,			//調整元賞味期限最大
+				SearchActualDateMin,		//調整元入荷日最小
+				SearchActualDateMax,		//調整元入荷日最大
+				SearchAdjustQtyMin,			//調整数最小
+				SearchAdjustQtyMax,			//調整数最大
+				SearchAdjustCom,			//調整理由コメント
+				LocExactMatch,				//ロケーション完全一致
+				AllSearch);
+		
+		return AdjustRt;
+	}
+	
+	private static Object[][] ShipPlovisionRt(String StrDate,String EndDate,ArrayList<String> TgtItem){
+		ArrayList<String> Searchcl_cd				= new ArrayList<String>();			//荷主コード
+		ArrayList<String> SearchInvoiceWHCD			= new ArrayList<String>();			//倉庫コード
+		ArrayList<String> SearchOkuriNo				= new ArrayList<String>();			//送り状番号
+		ArrayList<Integer> SearchMsNoMin			= new ArrayList<Integer>();			//明細番号
+		ArrayList<Integer> SearchSeqMin				= new ArrayList<Integer>();			//引当枝番
+		ArrayList<Integer> SearchMsNoMax			= new ArrayList<Integer>();			//明細番号
+		ArrayList<Integer> SearchSeqMax				= new ArrayList<Integer>();			//引当枝番
+		ArrayList<String> SearchOrderItemCd			= new ArrayList<String>();			//商品コード
+		ArrayList<String> SearchOrderItemName		= new ArrayList<String>();			//商品表記名
+		ArrayList<String> SearchOrderLot			= new ArrayList<String>();			//受注ロット指定
+		ArrayList<String> SearchOrderExpDateStr		= new ArrayList<String>();			//受注賞味期限指定
+		ArrayList<String> SearchOrderExpDateEnd		= new ArrayList<String>();			//受注賞味期限指定
+		ArrayList<Integer> SearchOrderQtyMin		= new ArrayList<Integer>();			//受注個数
+		ArrayList<Integer> SearchOrderQtyMax		= new ArrayList<Integer>();			//受注個数
+		ArrayList<String> SearchShipWhCd			= new ArrayList<String>();			//出荷倉庫コード
+		ArrayList<String> SearchShipLoc				= new ArrayList<String>();			//ロケーション
+		ArrayList<String> SearchShipItemCd			= TgtItem;							//商品コード
+		ArrayList<String> SearchShipLot				= new ArrayList<String>();			//ロット
+		ArrayList<String> SearchShipExpdateStr		= new ArrayList<String>();			//消費期限
+		ArrayList<String> SearchShipActualDateStr	= new ArrayList<String>();			//入荷実績日
+		ArrayList<String> SearchShipExpdateEnd		= new ArrayList<String>();			//消費期限
+		ArrayList<String> SearchShipActualDateEnd	= new ArrayList<String>();			//入荷実績日
+		ArrayList<String> SearchShipQtyMin			= new ArrayList<String>();			//引当数量
+		ArrayList<String> SearchShipQtyMax			= new ArrayList<String>();			//引当数量
+		ArrayList<Integer> SearchFixFg				= new ArrayList<Integer>();			//引落済フラグ
+		ArrayList<Integer> SearchPackingType		= new ArrayList<Integer>();			//荷姿タイプ
+		ArrayList<Integer> SearchPackingQtyMin		= new ArrayList<Integer>();			//荷姿数量
+		ArrayList<Integer> SearchPackingQtyMax		= new ArrayList<Integer>();			//荷姿数量
+		ArrayList<Integer> SearchBRShipQtyMin		= new ArrayList<Integer>();			//バラ数量
+		ArrayList<Integer> SearchCTShipQtyMin		= new ArrayList<Integer>();			//カートン数量
+		ArrayList<Integer> SearchCSShipQtyMin		= new ArrayList<Integer>();			//ケース数量
+		ArrayList<Integer> SearchPLShipQtyMin		= new ArrayList<Integer>();			//パレット数量
+		ArrayList<Integer> SearchBRShipQtyMax		= new ArrayList<Integer>();			//バラ数量
+		ArrayList<Integer> SearchCTShipQtyMax		= new ArrayList<Integer>();			//カートン数量
+		ArrayList<Integer> SearchCSShipQtyMax		= new ArrayList<Integer>();			//ケース数量
+		ArrayList<Integer> SearchPLShipQtyMax		= new ArrayList<Integer>();			//パレット数量
+		ArrayList<String> SearchEntryDateStr		= new ArrayList<String>();			//登録日時
+		ArrayList<String> SearchUpdateDateStr		= new ArrayList<String>();			//更新日時
+		ArrayList<String> SearchEntryDateEnd		= new ArrayList<String>();			//登録日時
+		ArrayList<String> SearchUpdateDateEnd		= new ArrayList<String>();			//更新日時
+		ArrayList<String> SearchEntryUser			= new ArrayList<String>();			//登録者
+		ArrayList<String> SearchUpdateUser			= new ArrayList<String>();			//更新者
+			
+		ArrayList<String> SearchClDeliNo			= new ArrayList<String>();			//荷主管理番号
+		ArrayList<String> SearchPlanDateStr			= new ArrayList<String>();			//出荷予定日
+		ArrayList<String> SearchShipDateStr			= new ArrayList<String>();			//出荷実績日
+		ArrayList<String> SearchPlanDateEnd			= new ArrayList<String>();			//出荷予定日
+		ArrayList<String> SearchShipDateEnd			= new ArrayList<String>();			//出荷実績日
+			
+		ArrayList<String> SearchDeliCd				= new ArrayList<String>();			//荷届先コード
+		ArrayList<String> SearchClDeliCd			= new ArrayList<String>();			//荷主荷届先コード
+		ArrayList<String> SearchDeliDepartmentCd	= new ArrayList<String>();			//部署CD
+		ArrayList<String> SearchDeliName			= new ArrayList<String>();			//荷届先名
+		ArrayList<String> SearchDeliPost			= new ArrayList<String>();			//荷届先郵便番号
+		ArrayList<String> SearchDeliAdd				= new ArrayList<String>();			//荷届先住所
+		ArrayList<String> SearchDeliTel				= new ArrayList<String>();			//荷届先TEL
+		ArrayList<String> SearchDeliFax				= new ArrayList<String>();			//荷届先FAX
+		ArrayList<String> SearchDeliMail			= new ArrayList<String>();			//荷届先MAIL
+		ArrayList<String> SearchDeliMunicCd			= new ArrayList<String>();			//荷届先市区町村CD
+			 
+		ArrayList<String> SearchClGpCD				= new ArrayList<String>();			//荷主グループCD
+		ArrayList<String> SearchClCd				= new ArrayList<String>();			//荷主CD
+		ArrayList<String> SearchPickupWhCd			= new ArrayList<String>();			//集荷倉庫CD
+		ArrayList<String> SearchPurposeFG			= new ArrayList<String>();			//目的フラグ
+		ArrayList<String> SearchSPPlanDateStr		= new ArrayList<String>();			//着日指定
+		ArrayList<String> SearchSPDateStr			= new ArrayList<String>();			//着日実績
+		ArrayList<String> SearchSPPlanDateEnd		= new ArrayList<String>();			//着日指定
+		ArrayList<String> SearchSPDateEnd			= new ArrayList<String>();			//着日実績
+
+		ArrayList<String> SearchCategoryCd			= new ArrayList<String>();			//商品カテゴリCD
+		ArrayList<String> SearchCategoryName		= new ArrayList<String>();			//商品カテゴリ名
+		ArrayList<String> SearchItemColorCd			= new ArrayList<String>();			//商品カラーコード
+		ArrayList<String> SearchItemColorName		= new ArrayList<String>();			//商品カラー名
+		ArrayList<String> SearchItemSizeCd			= new ArrayList<String>();			//商品サイズコード
+		ArrayList<String> SearchItemSizeName		= new ArrayList<String>();			//商品サイズ名
+		ArrayList<String> SearchWmsShipDatStr		= new ArrayList<String>();			//倉庫出荷日開始
+		ArrayList<String> SearchWmsShipDatEnd		= new ArrayList<String>();			//倉庫出荷日終了
+		boolean AllSearch = false;
+		
+		SearchFixFg.add(1);
+		SearchWmsShipDatStr.add(StrDate);
+		SearchWmsShipDatEnd.add(EndDate);
+		
+		Object[][] ShipPlovisionRt	= T100_ShipPlovisionRt.ShipPlovisionRt(
+							 Searchcl_cd				//荷主コード
+							,SearchInvoiceWHCD			//倉庫コード
+							,SearchOkuriNo				//送り状番号
+							,SearchMsNoMin				//明細番号
+							,SearchSeqMin				//引当枝番
+							,SearchMsNoMax				//明細番号
+							,SearchSeqMax				//引当枝番
+							,SearchOrderItemCd			//商品コード
+							,SearchOrderItemName			//商品表記名
+							,SearchOrderLot				//受注ロット指定
+							,SearchOrderExpDateStr		//受注賞味期限指定
+							,SearchOrderExpDateEnd		//受注賞味期限指定
+							,SearchOrderQtyMin			//受注個数
+							,SearchOrderQtyMax			//受注個数
+							,SearchShipWhCd				//出荷倉庫コード
+							,SearchShipLoc				//ロケーション
+							,SearchShipItemCd			//商品コード
+							,SearchShipLot				//ロット
+							,SearchShipExpdateStr		//消費期限
+							,SearchShipActualDateStr	//入荷実績日
+							,SearchShipExpdateEnd		//消費期限
+							,SearchShipActualDateEnd	//入荷実績日
+							,SearchShipQtyMin			//引当数量
+							,SearchShipQtyMax			//引当数量
+							,SearchFixFg				//引落済フラグ
+							,SearchPackingType			//荷姿タイプ
+							,SearchPackingQtyMin		//荷姿数量
+							,SearchPackingQtyMax		//荷姿数量
+							,SearchBRShipQtyMin			//バラ数量
+							,SearchCTShipQtyMin			//カートン数量
+							,SearchCSShipQtyMin			//ケース数量
+							,SearchPLShipQtyMin			//パレット数量
+							,SearchBRShipQtyMax			//バラ数量
+							,SearchCTShipQtyMax			//カートン数量
+							,SearchCSShipQtyMax			//ケース数量
+							,SearchPLShipQtyMax			//パレット数量
+							,SearchEntryDateStr			//登録日時
+							,SearchUpdateDateStr		//更新日時
+							,SearchEntryDateEnd			//登録日時
+							,SearchUpdateDateEnd		//更新日時
+							,SearchEntryUser			//登録者
+							,SearchUpdateUser			//更新者
+								
+							,SearchClDeliNo				//荷主管理番号
+							,SearchPlanDateStr			//出荷予定日
+							,SearchShipDateStr			//出荷実績日
+							,SearchPlanDateEnd			//出荷予定日
+							,SearchShipDateEnd			//出荷実績日
+								
+							,SearchDeliCd				//荷届先コード
+							,SearchClDeliCd				//荷主荷届先コード
+							,SearchDeliDepartmentCd		//部署CD
+							,SearchDeliName				//荷届先名
+							,SearchDeliPost				//荷届先郵便番号
+							,SearchDeliAdd				//荷届先住所
+							,SearchDeliTel				//荷届先TEL
+							,SearchDeliFax				//荷届先FAX
+							,SearchDeliMail				//荷届先MAIL
+							,SearchDeliMunicCd			//荷届先市区町村CD
+								 
+							,SearchClGpCD				//荷主グループCD
+							,SearchClCd					//荷主CD
+							,SearchPickupWhCd			//集荷倉庫CD
+							,SearchPurposeFG			//目的フラグ
+							,SearchSPPlanDateStr		//着日指定
+							,SearchSPDateStr			//着日実績
+							,SearchSPPlanDateEnd		//着日指定
+							,SearchSPDateEnd			//着日実績
+
+							,SearchCategoryCd			//商品カテゴリCD
+							,SearchCategoryName			//商品カテゴリ名
+							,SearchItemColorCd			//商品カラーコード
+							,SearchItemColorName		//商品カラー名
+							,SearchItemSizeCd			//商品サイズコード
+							,SearchItemSizeName			//商品サイズ名
+							,SearchWmsShipDatStr		//倉庫出荷日開始
+							,SearchWmsShipDatEnd		//倉庫出荷日終了
+							,AllSearch
+							);
+		return ShipPlovisionRt;
 	}
 }

@@ -482,6 +482,8 @@ public class WT100_ShipPlovisionFix{
 		ArrayList<String> SearchItemColorName		= new ArrayList<String>();			//商品カラー名
 		ArrayList<String> SearchItemSizeCd			= new ArrayList<String>();			//商品サイズコード
 		ArrayList<String> SearchItemSizeName		= new ArrayList<String>();			//商品サイズ名
+		ArrayList<String> SearchWmsShipDatStr		= new ArrayList<String>();			//倉庫出荷日開始
+		ArrayList<String> SearchWmsShipDatEnd		= new ArrayList<String>();			//倉庫出荷日終了
 		boolean AllSearch = false;
 		
 		if(null!=SearchOkuriNo && 0<SearchOkuriNo.size()) {
@@ -566,6 +568,8 @@ public class WT100_ShipPlovisionFix{
 							,SearchItemColorName		//商品カラー名
 							,SearchItemSizeCd			//商品サイズコード
 							,SearchItemSizeName			//商品サイズ名
+							,SearchWmsShipDatStr		//倉庫出荷日開始
+							,SearchWmsShipDatEnd		//倉庫出荷日終了
 							,AllSearch
 							);
 		return ShipPlovisionRt;

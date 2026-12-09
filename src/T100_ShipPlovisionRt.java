@@ -81,6 +81,9 @@ public class T100_ShipPlovisionRt{
 	ArrayList<String> SearchItemColorName		= new ArrayList<String>();			//商品カラー名
 	ArrayList<String> SearchItemSizeCd			= new ArrayList<String>();			//商品サイズコード
 	ArrayList<String> SearchItemSizeName		= new ArrayList<String>();			//商品サイズ名
+	ArrayList<String> SearchWmsShipDatStr		= new ArrayList<String>();			//倉庫出荷日開始
+	ArrayList<String> SearchWmsShipDatEnd		= new ArrayList<String>();			//倉庫出荷日終了
+	
 	boolean AllSearch = false;
 	
 	Object[][] ShipPlovisionRt	= T100_ShipPlovisionRt.ShipPlovisionRt(
@@ -242,7 +245,7 @@ public class T100_ShipPlovisionRt{
 	String GetItemColorName		= (String)ShipPlovisionRt[i][T100_ShipPlovisionRt.ColItemColorName];	//商品カラー名
 	String GetItemSizeCd		= (String)ShipPlovisionRt[i][T100_ShipPlovisionRt.ColItemSizeCd];		//商品サイズコード
 	String GetItemSizeName		= (String)ShipPlovisionRt[i][T100_ShipPlovisionRt.ColItemSizeName];		//商品サイズ名
-						
+	String GetWmsShipDate		= (String)ShipPlovisionRt[i][T100_ShipPlovisionRt.ColWmsShipDate];		//倉庫出荷日
 	*/
 	
 	static final int Colcl_cd					=  0;
@@ -325,6 +328,7 @@ public class T100_ShipPlovisionRt{
 	static final int ColItemColorName			= 75;
 	static final int ColItemSizeCd			= 76;
 	static final int ColItemSizeName			= 77;
+	static final int ColWmsShipDate			= 78;
 	
 	static final int ColSearchcl_cd					=  0;
 	static final int ColSearchInvoiceWHCD			=  1;
@@ -403,6 +407,8 @@ public class T100_ShipPlovisionRt{
 	static final int ColSearchItemSizeCd				= 69;
 	static final int ColSearchItemSizeName			= 70;
 	
+	static final int ColSearchWmsShipDatStr			= 71;
+	static final int ColSearchWmsShipDatEnd			= 72;
 	
 	public static Object[][] RtShipPlovisionRt(){
 		Object[][] Rt = {
@@ -486,6 +492,7 @@ public class T100_ShipPlovisionRt{
 						,{"ItemColorName"		,ColItemColorName			,"String"	,"商品カラー名"			,""		,"Item Color Name"						,"商品颜色名称"			,"Tên màu hàng"}
 						,{"ItemSizeCd"			,ColItemSizeCd			,"String"	,"商品サイズコード"		,""		,"Item Size Code"						,"商品尺寸代码"			,"Mã kích thước hàng"}
 						,{"ItemSizeName"		,ColItemSizeName			,"String"	,"商品サイズ名"			,""		,"Item Size Name"						,"商品尺寸名称"			,"Tên kích thước hàng"}
+						,{"WmsShipDate"			,ColWmsShipDate			,"DateTime"	,"倉庫出荷日"			,""}
 						};
 		Rt = B100_LanguageControl.RtControl(Rt);
 		return Rt;
@@ -568,6 +575,8 @@ public class T100_ShipPlovisionRt{
 				,{"String"		,null,	"Partial"		,ColSearchItemColorName			,""											,"商品カラー名"			,""			,"Item Color Name"					,""			,"商品颜色名称"		,""			,"Tên màu hàng"							,""}
 				,{"String"		,null,	"Exact"			,ColSearchItemSizeCd				,""											,"商品サイズコード"		,""			,"Item Size Code"					,""			,"商品尺寸代码"		,""			,"Mã kích thước hàng"					,""}
 				,{"String"		,null,	"Partial"		,ColSearchItemSizeName			,""											,"商品サイズ名"			,""			,"Item Size Name"					,""			,"商品尺寸名称"		,""			,"Tên kích thước hàng"					,""}
+				,{"Date"		,null,	"RangeStr"		,ColSearchWmsShipDatStr			,""											,"倉庫出荷日"			,"開始"		}
+				,{"Date"		,null,	"RangeEnd"		,ColSearchWmsShipDatEnd			,""											,"倉庫出荷日"			,"終了"		}
 				};
 		Definition = B100_LanguageControl.DefinitionControl(Definition);
 		
@@ -650,6 +659,8 @@ public class T100_ShipPlovisionRt{
 			,ArrayList<String> SearchItemColorName			//商品カラー名
 			,ArrayList<String> SearchItemSizeCd				//商品サイズコード
 			,ArrayList<String> SearchItemSizeName			//商品サイズ名
+			,ArrayList<String> SearchWmsShipDatStr			//倉庫出荷日開始
+			,ArrayList<String> SearchWmsShipDatEnd			//倉庫出荷日終了
 			,boolean AllSearch
 			){
 		Object[][] Definition = T100_ShipPlovisionRt.DefinitionRt();
@@ -869,6 +880,12 @@ public class T100_ShipPlovisionRt{
 				case ColSearchItemSizeName:	
 					Definition[i][1]	= SearchItemSizeName;
 					break;
+				case ColSearchWmsShipDatStr:	
+					Definition[i][1]	= SearchWmsShipDatStr;
+					break;
+				case ColSearchWmsShipDatEnd:	
+					Definition[i][1]	= SearchWmsShipDatEnd;
+					break;
 				default:
 				 	break;
 			}
@@ -883,220 +900,226 @@ public class T100_ShipPlovisionRt{
 		for(int i=0;i<Definition.length;i++) {
 			switch((int)Definition[i][3]){
 			case ColSearchcl_cd:	
-				Searchcl_cd				= (ArrayList<String>)Definition[i][1];;
+				Searchcl_cd				= (ArrayList<String>)Definition[i][1];
 				break;
 			case ColSearchInvoiceWHCD:	
-				SearchInvoiceWHCD		= (ArrayList<String>)Definition[i][1];;
+				SearchInvoiceWHCD		= (ArrayList<String>)Definition[i][1];
 				break;
 			case ColSearchOkuriNo:	
-				SearchOkuriNo			= (ArrayList<String>)Definition[i][1];;
+				SearchOkuriNo			= (ArrayList<String>)Definition[i][1];
 				break;
 			case ColSearchMsNoMin:	
-				SearchMsNoMin			= (ArrayList<Integer>)Definition[i][1];;
+				SearchMsNoMin			= (ArrayList<Integer>)Definition[i][1];
 				break;
 			case ColSearchSeqMin:	
-				SearchSeqMin			= (ArrayList<Integer>)Definition[i][1];;
+				SearchSeqMin			= (ArrayList<Integer>)Definition[i][1];
 				break;
 			case ColSearchMsNoMax:	
-				SearchMsNoMax			= (ArrayList<Integer>)Definition[i][1];;
+				SearchMsNoMax			= (ArrayList<Integer>)Definition[i][1];
 				break;
 			case ColSearchSeqMax:	
-				SearchSeqMax			= (ArrayList<Integer>)Definition[i][1];;
+				SearchSeqMax			= (ArrayList<Integer>)Definition[i][1];
 				break;
 			case ColSearchOrderItemCd:	
-				SearchOrderItemCd		= (ArrayList<String>)Definition[i][1];;
+				SearchOrderItemCd		= (ArrayList<String>)Definition[i][1];
 				break;
 			case ColSearchOrderItemName:	
-				SearchOrderItemName		= (ArrayList<String>)Definition[i][1];;
+				SearchOrderItemName		= (ArrayList<String>)Definition[i][1];
 				break;
 			case ColSearchOrderLot:	
-				SearchOrderLot			= (ArrayList<String>)Definition[i][1];;
+				SearchOrderLot			= (ArrayList<String>)Definition[i][1];
 				break;
 			case ColSearchOrderExpDateStr:	
-				SearchOrderExpDateStr	= (ArrayList<String>)Definition[i][1];;
+				SearchOrderExpDateStr	= (ArrayList<String>)Definition[i][1];
 				break;
 			case ColSearchOrderExpDateEnd:	
-				SearchOrderExpDateEnd	= (ArrayList<String>)Definition[i][1];;
+				SearchOrderExpDateEnd	= (ArrayList<String>)Definition[i][1];
 				break;
 			case ColSearchOrderQtyMin:	
-				SearchOrderQtyMin		= (ArrayList<Integer>)Definition[i][1];;
+				SearchOrderQtyMin		= (ArrayList<Integer>)Definition[i][1];
 				break;
 			case ColSearchOrderQtyMax:	
-				SearchOrderQtyMax		= (ArrayList<Integer>)Definition[i][1];;
+				SearchOrderQtyMax		= (ArrayList<Integer>)Definition[i][1];
 				break;
 			case ColSearchShipWhCd:	
-				SearchShipWhCd			= (ArrayList<String>)Definition[i][1];;
+				SearchShipWhCd			= (ArrayList<String>)Definition[i][1];
 				break;
 			case ColSearchShipLoc:	
-				SearchShipLoc			= (ArrayList<String>)Definition[i][1];;
+				SearchShipLoc			= (ArrayList<String>)Definition[i][1];
 				break;
 			case ColSearchShipItemCd:	
-				SearchShipItemCd		= (ArrayList<String>)Definition[i][1];;
+				SearchShipItemCd		= (ArrayList<String>)Definition[i][1];
 				break;
 			case ColSearchShipLot:	
-				SearchShipLot			= (ArrayList<String>)Definition[i][1];;
+				SearchShipLot			= (ArrayList<String>)Definition[i][1];
 				break;
 			case ColSearchShipExpdateStr:	
-				SearchShipExpdateStr	= (ArrayList<String>)Definition[i][1];;
+				SearchShipExpdateStr	= (ArrayList<String>)Definition[i][1];
 				break;
 			case ColSearchShipActualDateStr:	
-				SearchShipActualDateStr	= (ArrayList<String>)Definition[i][1];;
+				SearchShipActualDateStr	= (ArrayList<String>)Definition[i][1];
 				break;
 			case ColSearchShipExpdateEnd:	
-				SearchShipExpdateEnd	= (ArrayList<String>)Definition[i][1];;
+				SearchShipExpdateEnd	= (ArrayList<String>)Definition[i][1];
 				break;
 			case ColSearchShipActualDateEnd:	
-				SearchShipActualDateEnd	= (ArrayList<String>)Definition[i][1];;
+				SearchShipActualDateEnd	= (ArrayList<String>)Definition[i][1];
 				break;
 			case ColSearchShipQtyMin:	
-				SearchShipQtyMin		= (ArrayList<String>)Definition[i][1];;
+				SearchShipQtyMin		= (ArrayList<String>)Definition[i][1];
 				break;
 			case ColSearchShipQtyMax:	
-				SearchShipQtyMax		= (ArrayList<String>)Definition[i][1];;
+				SearchShipQtyMax		= (ArrayList<String>)Definition[i][1];
 				break;
 			case ColSearchFixFg:	
-				SearchFixFg				= (ArrayList<Integer>)Definition[i][1];;
+				SearchFixFg				= (ArrayList<Integer>)Definition[i][1];
 				break;
 			case ColSearchPackingType:	
-				SearchPackingType		= (ArrayList<Integer>)Definition[i][1];;
+				SearchPackingType		= (ArrayList<Integer>)Definition[i][1];
 				break;
 			case ColSearchPackingQtyMin:	
-				SearchPackingQtyMin		= (ArrayList<Integer>)Definition[i][1];;
+				SearchPackingQtyMin		= (ArrayList<Integer>)Definition[i][1];
 				break;
 			case ColSearchPackingQtyMax:	
-				SearchPackingQtyMax		= (ArrayList<Integer>)Definition[i][1];;
+				SearchPackingQtyMax		= (ArrayList<Integer>)Definition[i][1];
 				break;
 			case ColSearchBRShipQtyMin:	
-				SearchBRShipQtyMin		= (ArrayList<Integer>)Definition[i][1];;
+				SearchBRShipQtyMin		= (ArrayList<Integer>)Definition[i][1];
 				break;
 			case ColSearchCTShipQtyMin:	
-				SearchCTShipQtyMin		= (ArrayList<Integer>)Definition[i][1];;
+				SearchCTShipQtyMin		= (ArrayList<Integer>)Definition[i][1];
 				break;
 			case ColSearchCSShipQtyMin:	
-				SearchCSShipQtyMin		= (ArrayList<Integer>)Definition[i][1];;
+				SearchCSShipQtyMin		= (ArrayList<Integer>)Definition[i][1];
 				break;
 			case ColSearchPLShipQtyMin:	
-				SearchPLShipQtyMin		= (ArrayList<Integer>)Definition[i][1];;
+				SearchPLShipQtyMin		= (ArrayList<Integer>)Definition[i][1];
 				break;
 			case ColSearchBRShipQtyMax:	
-				SearchBRShipQtyMax		= (ArrayList<Integer>)Definition[i][1];;
+				SearchBRShipQtyMax		= (ArrayList<Integer>)Definition[i][1];
 				break;
 			case ColSearchCTShipQtyMax:	
-				SearchCTShipQtyMax		= (ArrayList<Integer>)Definition[i][1];;
+				SearchCTShipQtyMax		= (ArrayList<Integer>)Definition[i][1];
 				break;
 			case ColSearchCSShipQtyMax:	
-				SearchCSShipQtyMax		= (ArrayList<Integer>)Definition[i][1];;
+				SearchCSShipQtyMax		= (ArrayList<Integer>)Definition[i][1];
 				break;
 			case ColSearchPLShipQtyMax:	
-				SearchPLShipQtyMax		= (ArrayList<Integer>)Definition[i][1];;
+				SearchPLShipQtyMax		= (ArrayList<Integer>)Definition[i][1];
 				break;
 			case ColSearchEntryDateStr:	
-				SearchEntryDateStr		= (ArrayList<String>)Definition[i][1];;
+				SearchEntryDateStr		= (ArrayList<String>)Definition[i][1];
 				break;
 			case ColSearchUpdateDateStr:	
-				SearchUpdateDateStr		= (ArrayList<String>)Definition[i][1];;
+				SearchUpdateDateStr		= (ArrayList<String>)Definition[i][1];
 				break;
 			case ColSearchEntryDateEnd:	
-				SearchEntryDateEnd		= (ArrayList<String>)Definition[i][1];;
+				SearchEntryDateEnd		= (ArrayList<String>)Definition[i][1];
 				break;
 			case ColSearchUpdateDateEnd:	
-				SearchUpdateDateEnd		= (ArrayList<String>)Definition[i][1];;
+				SearchUpdateDateEnd		= (ArrayList<String>)Definition[i][1];
 				break;
 			case ColSearchEntryUser:	
-				SearchEntryUser			= (ArrayList<String>)Definition[i][1];;
+				SearchEntryUser			= (ArrayList<String>)Definition[i][1];
 				break;
 			case ColSearchUpdateUser:	
-				SearchUpdateUser		= (ArrayList<String>)Definition[i][1];;
+				SearchUpdateUser		= (ArrayList<String>)Definition[i][1];
 				break;
 			case ColSearchClDeliNo:	
-				SearchClDeliNo			= (ArrayList<String>)Definition[i][1];;
+				SearchClDeliNo			= (ArrayList<String>)Definition[i][1];
 				break;
 			case ColSearchPlanDateStr:	
-				SearchPlanDateStr		= (ArrayList<String>)Definition[i][1];;
+				SearchPlanDateStr		= (ArrayList<String>)Definition[i][1];
 				break;
 			case ColSearchShipDateStr:	
-				SearchShipDateStr		= (ArrayList<String>)Definition[i][1];;
+				SearchShipDateStr		= (ArrayList<String>)Definition[i][1];
 				break;
 			case ColSearchPlanDateEnd:	
-				SearchPlanDateEnd		= (ArrayList<String>)Definition[i][1];;
+				SearchPlanDateEnd		= (ArrayList<String>)Definition[i][1];
 				break;
 			case ColSearchShipDateEnd:	
-				SearchShipDateEnd		= (ArrayList<String>)Definition[i][1];;
+				SearchShipDateEnd		= (ArrayList<String>)Definition[i][1];
 				break;
 			case ColSearchDeliCd:	
-				SearchDeliCd			= (ArrayList<String>)Definition[i][1];;
+				SearchDeliCd			= (ArrayList<String>)Definition[i][1];
 				break;
 			case ColSearchClDeliCd:	
-				SearchClDeliCd			= (ArrayList<String>)Definition[i][1];;
+				SearchClDeliCd			= (ArrayList<String>)Definition[i][1];
 				break;
 			case ColSearchDeliDepartmentCd:	
-				SearchDeliDepartmentCd	= (ArrayList<String>)Definition[i][1];;
+				SearchDeliDepartmentCd	= (ArrayList<String>)Definition[i][1];
 				break;
 			case ColSearchDeliName:	
-				SearchDeliName			= (ArrayList<String>)Definition[i][1];;
+				SearchDeliName			= (ArrayList<String>)Definition[i][1];
 				break;
 			case ColSearchDeliPost:	
-				SearchDeliPost			= (ArrayList<String>)Definition[i][1];;
+				SearchDeliPost			= (ArrayList<String>)Definition[i][1];
 				break;
 			case ColSearchDeliAdd:	
-				SearchDeliAdd			= (ArrayList<String>)Definition[i][1];;
+				SearchDeliAdd			= (ArrayList<String>)Definition[i][1];
 				break;
 			case ColSearchDeliTel:	
-				SearchDeliTel			= (ArrayList<String>)Definition[i][1];;
+				SearchDeliTel			= (ArrayList<String>)Definition[i][1];
 				break;
 			case ColSearchDeliFax:	
-				SearchDeliFax			= (ArrayList<String>)Definition[i][1];;
+				SearchDeliFax			= (ArrayList<String>)Definition[i][1];
 				break;
 			case ColSearchDeliMail:	
-				SearchDeliMail			= (ArrayList<String>)Definition[i][1];;
+				SearchDeliMail			= (ArrayList<String>)Definition[i][1];
 				break;
 			case ColSearchDeliMunicCd:	
-				SearchDeliMunicCd		= (ArrayList<String>)Definition[i][1];;
+				SearchDeliMunicCd		= (ArrayList<String>)Definition[i][1];
 				break;
 			case ColSearchClGpCD:	
-				SearchClGpCD			= (ArrayList<String>)Definition[i][1];;
+				SearchClGpCD			= (ArrayList<String>)Definition[i][1];
 				break;
 			case ColSearchClCd:	
-				SearchClCd				= (ArrayList<String>)Definition[i][1];;
+				SearchClCd				= (ArrayList<String>)Definition[i][1];
 				break;
 			case ColSearchPickupWhCd:	
-				SearchPickupWhCd		= (ArrayList<String>)Definition[i][1];;
+				SearchPickupWhCd		= (ArrayList<String>)Definition[i][1];
 				break;
 			case ColSearchPurposeFG:	
-				SearchPurposeFG			= (ArrayList<String>)Definition[i][1];;
+				SearchPurposeFG			= (ArrayList<String>)Definition[i][1];
 				break;
 			case ColSearchSPPlanDateStr:	
-				SearchSPPlanDateStr		= (ArrayList<String>)Definition[i][1];;
+				SearchSPPlanDateStr		= (ArrayList<String>)Definition[i][1];
 				break;
 			case ColSearchSPDateStr:	
-				SearchSPDateStr			= (ArrayList<String>)Definition[i][1];;
+				SearchSPDateStr			= (ArrayList<String>)Definition[i][1];
 				break;
 			case ColSearchSPPlanDateEnd:	
-				SearchSPPlanDateEnd		= (ArrayList<String>)Definition[i][1];;
+				SearchSPPlanDateEnd		= (ArrayList<String>)Definition[i][1];
 				break;
 			case ColSearchSPDateEnd:	
-				SearchSPDateEnd			= (ArrayList<String>)Definition[i][1];;
+				SearchSPDateEnd			= (ArrayList<String>)Definition[i][1];
 				break;
 			case ColSearchCategoryCd:	
-				SearchCategoryCd		= (ArrayList<String>)Definition[i][1];;
+				SearchCategoryCd		= (ArrayList<String>)Definition[i][1];
 				break;
 			case ColSearchCategoryName:	
-				SearchCategoryName		= (ArrayList<String>)Definition[i][1];;
+				SearchCategoryName		= (ArrayList<String>)Definition[i][1];
 				break;
 			case ColSearchItemColorCd:	
-				SearchItemColorCd		= (ArrayList<String>)Definition[i][1];;
+				SearchItemColorCd		= (ArrayList<String>)Definition[i][1];
 				break;
 			case ColSearchItemColorName:	
-				SearchItemColorName		= (ArrayList<String>)Definition[i][1];;
+				SearchItemColorName		= (ArrayList<String>)Definition[i][1];
 				break;
 			case ColSearchItemSizeCd:	
-				SearchItemSizeCd		= (ArrayList<String>)Definition[i][1];;
+				SearchItemSizeCd		= (ArrayList<String>)Definition[i][1];
 				break;
 			case ColSearchItemSizeName:	
-				SearchItemSizeName		= (ArrayList<String>)Definition[i][1];;
+				SearchItemSizeName		= (ArrayList<String>)Definition[i][1];
 				break;
-				default:
-				 	break;
+			case ColSearchWmsShipDatStr:	
+				SearchWmsShipDatStr		= (ArrayList<String>)Definition[i][1];
+				break;
+			case ColSearchWmsShipDatEnd:	
+				SearchWmsShipDatEnd		= (ArrayList<String>)Definition[i][1];
+				break;
+			default:
+				 break;
 			}
 		}
 		
@@ -1178,6 +1201,8 @@ public class T100_ShipPlovisionRt{
 									,SearchItemColorName		//商品カラー名
 									,SearchItemSizeCd			//商品サイズコード
 									,SearchItemSizeName			//商品サイズ名
+									,SearchWmsShipDatStr		//倉庫出荷日開始
+									,SearchWmsShipDatEnd		//倉庫出荷日終了
 									,AllSearch
 									);
 		
@@ -1260,6 +1285,8 @@ public class T100_ShipPlovisionRt{
 			,ArrayList<String> SearchItemColorName			//商品カラー名
 			,ArrayList<String> SearchItemSizeCd				//商品サイズコード
 			,ArrayList<String> SearchItemSizeName			//商品サイズ名
+			,ArrayList<String> SearchWmsShipDatStr			//倉庫出荷日開始
+			,ArrayList<String> SearchWmsShipDatEnd			//倉庫出荷日終了
 			,boolean AllSearch
 			){
 		Object[][] RtOkuriHdRt	= RtShipPlovisionRt();
@@ -1307,6 +1334,7 @@ public class T100_ShipPlovisionRt{
 					+"(KT0010_OKURI_HD.ClDeliNo) as ClDeliNo,\n"					//荷主管理番号
 					+"(KT0010_OKURI_HD.PlanDate) as PlanDate,\n"					//出荷予定日
 					+"(KT0010_OKURI_HD.ShipDate) as ShipDate,\n"					//出荷実績日
+					+"(KT0010_OKURI_HD.WmsShipDate) as WmsShipDate,\n"				//倉庫出荷日
 					+"(KT0010_OKURI_HD.DeliCd) as DeliCd,\n"						//荷届先コード
 					+"(KT0010_OKURI_HD.ClDeliCd) as ClDeliCd,\n"					//荷主荷届先コード
 					+"(KT0010_OKURI_HD.DeliDepartmentCd) as DeliDepartmentCd,\n"	//部署CD
@@ -2017,6 +2045,25 @@ public class T100_ShipPlovisionRt{
 			}
 			sql = sql + ")\n";
 		}
+		if(null!=SearchWmsShipDatStr && 0<SearchWmsShipDatStr.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<SearchWmsShipDatStr.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + " KT0010_OKURI_HD.WmsShipDate >= ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!=SearchWmsShipDatEnd && 0<SearchWmsShipDatEnd.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<SearchWmsShipDatEnd.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + " KT0010_OKURI_HD.WmsShipDate < ?";
+			}
+			sql = sql + ")\n";
+		}
+		
 		sql = sql + " order by WW0020ShipPlovision.InvoiceWHCD,WW0020ShipPlovision.cl_cd,WW0020ShipPlovision.OkuriNo,WW0020ShipPlovision.MsNo,WW0020ShipPlovision.Seq";
 		//System.out.println(sql);
 		if(SearchKick) {
@@ -2457,7 +2504,18 @@ public class T100_ShipPlovisionRt{
 						stmt01.setString(StmtCount, "%"+SearchItemSizeName.get(i)+"%");
 					}
 				}
-				
+				if(null!=SearchWmsShipDatStr && 0<SearchWmsShipDatStr.size()){
+					for(int i=0;i<SearchWmsShipDatStr.size();i++){
+						StmtCount = StmtCount+1;
+						stmt01.setString(StmtCount, ""+SearchWmsShipDatStr.get(i)+"");
+					}
+				}
+				if(null!=SearchWmsShipDatEnd && 0<SearchWmsShipDatEnd.size()){
+					for(int i=0;i<SearchWmsShipDatEnd.size();i++){
+						StmtCount = StmtCount+1;
+						stmt01.setString(StmtCount, ""+SearchWmsShipDatEnd.get(i)+"");
+					}
+				}
 				rset01 = stmt01.executeQuery();
 				
 				Rt = B100_RtObjectCreate.B100_RtObjectCreate(rset01,RtShipPlovisionRt());

@@ -78,6 +78,10 @@ public class A00001_WorkMain{
 		JButton StockMove = B100_FrameParts.BtnSet(						 20, 75,120,20,"在庫移動履歴",11);
 		PN_Stock.add(StockMove);
 		
+		//在庫棚卸
+		JButton StockInventory = B100_FrameParts.BtnSet(					150, 25,120,20,"在庫棚卸",11);
+		PN_Stock.add(StockInventory);
+		
 		/*************************************/
 		/*************************************/
 		//出荷パネル
@@ -207,6 +211,18 @@ public class A00001_WorkMain{
 				main_fm.setVisible(false);
 				main_fm.dispose();
 				WT100_StockMove_00_Search.StockMoveSearch(0, 0);
+			}
+		});
+		
+		//在庫棚卸
+		StockInventory.addActionListener(new AbstractAction(){
+			public void actionPerformed(ActionEvent e){
+				SetX=main_fm.getX();
+				SetY=main_fm.getY();
+
+				main_fm.setVisible(false);
+				main_fm.dispose();
+				WT100_Stock_30_Inventory.StockInventory(0, 0,null,"");
 			}
 		});
 		
