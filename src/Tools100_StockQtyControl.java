@@ -5,6 +5,7 @@ import java.util.ArrayList;
 
 public class Tools100_StockQtyControl{
 	//対象ロケ、変動させる数量を引き渡して在庫数の増減をする
+	//調整履歴は生成しないので別途作ること（移動とかでも増減するので作りません）
 	//コピペ用
 	/*
 	Object[][] SetData = new Object[1][Tools100_StockQtyControl.StockQtyControlDataLayout().length];
@@ -20,16 +21,16 @@ public class Tools100_StockQtyControl{
 	
 	Object[][] StockQtyControlErr = Tools100_StockQtyControl.StockQtyControl(SetData) ;
 	
-	String GetErrType				= (String)StockQtyControlRt[i][Tools100_StockQtyControl.RtColErrType];				//データ種別
-	String GetErrVol				= (String)StockQtyControlRt[i][Tools100_StockQtyControl.RtColErrVol];				//エラー事由値
-	int GetErrRow					= (int)StockQtyControlRt[i][Tools100_StockQtyControl.RtColErrRow];					//エラー行番号
-	int GetBeforeQty				= (int)StockQtyControlRt[i][Tools100_StockQtyControl.RtColBeforeQty];				//調整前総数
-	int GetBeforeShipPlanQty		= (int)StockQtyControlRt[i][Tools100_StockQtyControl.RtColBeforeShipPlanQty];		//調整前引当済数
-	int GetBeforePossibleQty		= (int)StockQtyControlRt[i][Tools100_StockQtyControl.RtColBeforePossibleQty];		//調整前出荷可能数
-	int GetAdjustQty				= (int)StockQtyControlRt[i][Tools100_StockQtyControl.RtColAdjustQty];				//調整数
-	int GetAfterQty					= (int)StockQtyControlRt[i][Tools100_StockQtyControl.RtColAfterQty];				//調整後総数
-	int GetAfterShipPlanQty			= (int)StockQtyControlRt[i][Tools100_StockQtyControl.RtColAfterShipPlanQty];		//調整後引当済数
-	int GetAfterPossibleQty			= (int)StockQtyControlRt[i][Tools100_StockQtyControl.RtColAfterPossibleQty];		//調整後出荷可能数
+	String GetErrType				= (String)StockQtyControlErr[i][Tools100_StockQtyControl.RtColErrType];				//データ種別
+	String GetErrVol				= (String)StockQtyControlErr[i][Tools100_StockQtyControl.RtColErrVol];				//エラー事由値
+	int GetErrRow					= (int)StockQtyControlErr[i][Tools100_StockQtyControl.RtColErrRow];					//エラー行番号
+	int GetBeforeQty				= (int)StockQtyControlErr[i][Tools100_StockQtyControl.RtColBeforeQty];				//調整前総数
+	int GetBeforeShipPlanQty		= (int)StockQtyControlErr[i][Tools100_StockQtyControl.RtColBeforeShipPlanQty];		//調整前引当済数
+	int GetBeforePossibleQty		= (int)StockQtyControlErr[i][Tools100_StockQtyControl.RtColBeforePossibleQty];		//調整前出荷可能数
+	int GetAdjustQty				= (int)StockQtyControlErr[i][Tools100_StockQtyControl.RtColAdjustQty];				//調整数
+	int GetAfterQty					= (int)StockQtyControlErr[i][Tools100_StockQtyControl.RtColAfterQty];				//調整後総数
+	int GetAfterShipPlanQty			= (int)StockQtyControlErr[i][Tools100_StockQtyControl.RtColAfterShipPlanQty];		//調整後引当済数
+	int GetAfterPossibleQty			= (int)StockQtyControlErr[i][Tools100_StockQtyControl.RtColAfterPossibleQty];		//調整後出荷可能数
 	
 	if("EntryData".GetErrType){
 		int EntryRow			= GetErrRow;

@@ -7,6 +7,7 @@ import java.util.ArrayList;
 
 import javax.swing.AbstractAction;
 import javax.swing.JButton;
+import javax.swing.JCheckBox;
 import javax.swing.JComboBox;
 import javax.swing.JFormattedTextField;
 import javax.swing.JFrame;
@@ -41,6 +42,7 @@ public class WT100_Stock_30_Inventory{
 	static final int ColMsg			= 11;	//調整コメント
 	static final int ColWhCd			= 12;	//倉庫コード
 	static final int ColClCd			= 13;	//荷主コード
+	static final int ColShipPlanQty	= 14;	//引当済総数
 	
 	static final int ColInventoryDataWhCd		=  0;	//倉庫コード
 	static final int ColInventoryDataClCd		=  1;	//荷主コード
@@ -51,6 +53,18 @@ public class WT100_Stock_30_Inventory{
 	static final int ColInventoryDataActualDate	=  6;	//入荷日
 	static final int ColInventoryDataAfterQty	=  7;	//調整後在庫
 	static final int ColInventoryDataMsg			=  8;	//調整コメント
+	
+	static final int ColMsEntryLoc			= 0;
+	static final int ColMsEntryLocName		= 1;
+	static final int ColMsEntryItemCd			= 2;
+	static final int ColMsEntryItemName		= 3;
+	static final int ColMsEntryLot			= 4;
+	static final int ColMsEntryExpDate		= 5;
+	static final int ColMsEntryActualDate	= 6;
+	static final int ColMsEntryBefoureQty	= 7;
+	static final int ColMsEntryAfterQty		= 8;
+	static final int ColMsEntryAdjustQty		= 9;
+	static final int ColMsEntryMsg			=10;
 	
 	static String InventoryTgtLoc;
 	static boolean InventoryStandby;
@@ -74,6 +88,7 @@ public class WT100_Stock_30_Inventory{
 						,{"Msg"			,ColMsg			,"String"	,"調整コメント"										,""		}
 						,{"WhCd"		,ColWhCd			,"String"	,(String)RtStockRt[T100_StockRt.ColWhCd][3]		,""		}
 						,{"ClCd"		,ColClCd			,"String"	,(String)RtStockRt[T100_StockRt.ColClCd][3]		,""		}
+						,{"ShipPlanQty"	,ColShipPlanQty	,"String"	,"引当済数"											,""		}
 						};
 		return Rt;
 	}
@@ -137,6 +152,10 @@ public class WT100_Stock_30_Inventory{
 		JButton SearchBtn 		= B100_FrameParts.BtnSet(				400, 75,100,20,"対象在庫検索",10);
 		PN_Search.add(SearchBtn);
 		
+		//棚卸情報明細行がない在庫ゼロ
+		JCheckBox NoMsStockZero	 = B100_FrameParts.JCheckBoxSet(550, 25, 600, 20, "対象データ行がない対象ロケ在庫は数量ゼロにする（チェックOFFで表示行のみ在庫更新）", 11);
+		PN_Search.add(NoMsStockZero);
+		
 		//棚卸後在庫更新ボタン
 		JLabel LB_AfterStockSetBtn		= B100_FrameParts.JLabelSet(	550, 50,300,20,"↓棚卸後在庫を現在値と一致又は数量ゼロに切り替えます"	,11,0);
 		JButton AfterStockSetBtn 		= B100_FrameParts.BtnSet(		550, 75,100,20,"棚卸後在庫更新",9);
@@ -198,6 +217,7 @@ public class WT100_Stock_30_Inventory{
 		column = columnModel01.getColumn(ColMsg);			column.setPreferredWidth(250*A00000_Main.Mul/A00000_Main.Div);	column.setCellRenderer(B100_FrameParts.leftCellRenderer());	//調整コメント
 		column = columnModel01.getColumn(ColWhCd);			column.setPreferredWidth(100*A00000_Main.Mul/A00000_Main.Div);	column.setCellRenderer(B100_FrameParts.leftCellRenderer());	//倉庫CD
 		column = columnModel01.getColumn(ColClCd);			column.setPreferredWidth(100*A00000_Main.Mul/A00000_Main.Div);	column.setCellRenderer(B100_FrameParts.leftCellRenderer());	//荷主CD
+		column = columnModel01.getColumn(ColShipPlanQty);	column.setPreferredWidth( 70*A00000_Main.Mul/A00000_Main.Div);	column.setCellRenderer(B100_FrameParts.rightCellRenderer());	//引当済数
 		
 		//スクロール用設定
 		JScrollPane scpn01 = B100_FrameParts.JScrollPaneSet(10,150,1160,400,tb01);
@@ -227,7 +247,7 @@ public class WT100_Stock_30_Inventory{
 		final JTextField TB_ItemCd					= B100_FrameParts.JTextFieldSet(				100, 50,100,20,""	,11,0);		//商品CD
 		final JTextField TB_ItemName				= B100_FrameParts.JTextFieldSet(				200, 50,250,20,""	,11,0);		//商品名
 		final JTextField TB_Lot						= B100_FrameParts.JTextFieldSet(				550, 25,100,20,""	,11,0);		//ロット
-		final JFormattedTextField TB_ExpDate		= B100_FrameParts.JFormattedTextFieldSet(	550, 50, 70,20,""	,11,0,"YYYY/MM/DD");		//賞味期限
+		final JFormattedTextField TB_ExpDate		= B100_FrameParts.JFormattedTextFieldSet(	550, 50, 70,20,B100_DefaultVariable.DefaultExpDate	,11,0,"YYYY/MM/DD");		//賞味期限
 		final JFormattedTextField TB_ActualDate		= B100_FrameParts.JFormattedTextFieldSet(	550, 75, 70,20,""	,11,0,"YYYY/MM/DD");		//入荷日
 		
 		final JFormattedTextField TB_BefoureQty		= B100_FrameParts.JFormattedTextFieldSet(	 70,100, 70,20,""	,12,1,"#,###");		//調整前在庫
@@ -235,10 +255,24 @@ public class WT100_Stock_30_Inventory{
 		final JFormattedTextField TB_AdjustQty		= B100_FrameParts.JFormattedTextFieldSet(	390,100, 70,20,""	,12,1,"#,###");		//棚卸調整数
 		final JTextField TB_Msg						= B100_FrameParts.JTextFieldSet(				550,100,300,20,""	,12,0);				//調整コメント
 		
-		TB_LocName.setEnabled(false);
-		TB_ItemName.setEnabled(false);
-		TB_BefoureQty.setEnabled(false);
-		TB_AdjustQty.setEnabled(false);
+		final Object[] MsEntrySet = new Object[11];
+		MsEntrySet[ColMsEntryLoc]			= TB_Loc;
+		MsEntrySet[ColMsEntryLocName]		= TB_LocName;
+		MsEntrySet[ColMsEntryItemCd]		= TB_ItemCd;
+		MsEntrySet[ColMsEntryItemName]	= TB_ItemName;
+		MsEntrySet[ColMsEntryLot]			= TB_Lot;
+		MsEntrySet[ColMsEntryExpDate]		= TB_ExpDate;
+		MsEntrySet[ColMsEntryActualDate]	= TB_ActualDate;
+		MsEntrySet[ColMsEntryBefoureQty]	= TB_BefoureQty;
+		MsEntrySet[ColMsEntryAfterQty]	= TB_AfterQty;
+		MsEntrySet[ColMsEntryAdjustQty]	= TB_AdjustQty;
+		MsEntrySet[ColMsEntryMsg]			= TB_Msg;
+		
+		MsEntryDefaultSet(MsEntrySet);
+		
+		//明細反映ボタン
+		JButton MsEntryBtn = B100_FrameParts.BtnSet(	900,100,100,20,"明細反映",11);
+		PN_Entry.add(MsEntryBtn);
 		
 		PN_Entry.add(LB_Loc);
 		PN_Entry.add(LB_ItemCd);
@@ -332,8 +366,444 @@ public class WT100_Stock_30_Inventory{
 			public void actionPerformed(ActionEvent e){
 				if(RenewFg) {
 					RenewFg = false;
-					JOptionPane.showMessageDialog(null, "これから登録する棚卸情報の保管先を指定してもらいます");
-					B100_TableControl.TableOutPutExcel("出力先選択","棚卸登録情報(対象ロケ:"+InventoryTgtLoc+")",tb01);
+					//現在在庫を再取得
+					String GetTgtWhCd	= B100_TextControl.Trim(B100_DefaultVariable.SearchWhList[1][TB_TgtWhCd.getSelectedIndex()]);
+					String GetTgtClCd	= B100_TextControl.Trim(B100_DefaultVariable.SearchClList[1][TB_TgtClCd.getSelectedIndex()]);
+					String GetTgtLoc	= B100_TextControl.Trim(TB_TgtLoc.getText());
+					
+					//現在の在庫を取得
+					Object[][] StockRt	= StockRt(GetTgtWhCd,GetTgtClCd,GetTgtLoc);
+					
+					String now_dtm = B100_DateTimeControl.dtmString2(B100_DateTimeControl.dtm()[1])[1];
+					boolean KickFg = true;
+					boolean ShipEntryUnFixErr = false;
+					boolean ShipPlanQtyErr = false;
+					boolean StockQtyErr = false;
+					
+					int RowCount = MainFmTableModel.getRowCount();
+					
+					ArrayList<Integer> StockUnHitRow = new ArrayList<Integer>();
+					
+					//明細メンテナンス中と思しきデータがあれば処理停止
+					String GetLoc			= B100_TextControl.Trim(TB_Loc.getText());
+					String GetLocName		= B100_TextControl.Trim(TB_LocName.getText());
+					String GetItemCd		= B100_TextControl.Trim(TB_ItemCd.getText());
+					String GetItemName		= B100_TextControl.Trim(TB_ItemName.getText());
+					String GetLot			= B100_TextControl.Trim(TB_Lot.getText());
+					String GetExpDate		= B100_TextControl.TextToDate(TB_ExpDate.getText());
+					String GetActualDate	= B100_TextControl.TextToDate(TB_ActualDate.getText());
+					
+					int GetBefoureQty		= B100_TextControl.TextToInt(TB_BefoureQty.getText());
+					int GetAfterQty			= B100_TextControl.TextToInt(TB_AfterQty.getText());
+					int GetAdjustQty		= 0;
+					String GetMsg			= B100_TextControl.Trim(TB_Msg.getText());
+					
+					if(!"".equals(GetLoc)||!"".equals(GetItemCd)) {
+						boolean UnHitFg = true;
+						for(int i=0;i<RowCount;i++) {
+							String CheckFg			= ""+MainFmTableModel.getValueAt(i,ColFg);				//Fg
+							String CheckLoc			= ""+MainFmTableModel.getValueAt(i,ColLoc);			//ロケ
+							String CheckLocName		= ""+MainFmTableModel.getValueAt(i,ColLocName);		//ロケ名
+							String CheckItemCd		= ""+MainFmTableModel.getValueAt(i,ColItemCd);			//商品CD
+							String CheckItemName	= ""+MainFmTableModel.getValueAt(i,ColItemName);		//商品名
+							String CheckLot			= ""+MainFmTableModel.getValueAt(i,ColLot);			//ロット
+							String CheckExpDate		= ""+MainFmTableModel.getValueAt(i,ColExpDate);		//賞味期限
+							String CheckActualDate	= ""+MainFmTableModel.getValueAt(i,ColActualDate);	//入荷日
+							int CheckBefoureQty	= B100_TextControl.TextToInt(""+MainFmTableModel.getValueAt(i,ColBefoureQty));	//調整前在庫
+							int CheckAfterQty	= B100_TextControl.TextToInt(""+MainFmTableModel.getValueAt(i,ColAfterQty));		//調整後在庫
+							int CheckAdjustQty	= B100_TextControl.TextToInt(""+MainFmTableModel.getValueAt(i,ColAdjustQty));	//棚卸調整数
+							String CheckMsg			= ""+MainFmTableModel.getValueAt(i,ColMsg);			//調整コメント
+							String CheckWhCd		= ""+MainFmTableModel.getValueAt(i,ColWhCd);			//倉庫コード
+							String CheckClCd		= ""+MainFmTableModel.getValueAt(i,ColClCd);			//荷主コード
+							
+							if(CheckLoc.equals(GetLoc)
+									&& CheckItemCd.equals(GetItemCd)
+									&& CheckLot.equals(GetLot)
+									&& CheckExpDate.equals(GetExpDate)
+									&& CheckActualDate.equals(GetActualDate)
+									) {
+								UnHitFg = false;
+								if(GetMsg.equals(CheckMsg)&&GetAfterQty==CheckAfterQty) {
+									
+								}else {
+									ShipEntryUnFixErr	= true;
+								}
+								i=RowCount+1;
+								
+							}
+						}
+						if(UnHitFg) {
+							ShipEntryUnFixErr	= true;
+						}
+					}
+					//表示行に無い在庫をゼロにする場合、1件でも引き当て中在庫が居れば処理止める
+					if(NoMsStockZero.isSelected()) {
+						for(int i=0;i<StockRt.length;i++) {
+							int GetShipPlanQty		= (int)StockRt[i][T100_StockRt.ColShipPlanQty];		//引当済総数
+							if(0!=GetShipPlanQty) {
+								KickFg = false;
+								ShipPlanQtyErr = true;
+							}	
+						}
+					}
+					for(int i=0;i<StockRt.length;i++) {
+						boolean UnHitFg = true;
+						
+						for(int i01=0;i01<RowCount;i01++) {
+							String CheckFg			= ""+MainFmTableModel.getValueAt(i01,ColFg);			//Fg
+							String CheckLoc			= ""+MainFmTableModel.getValueAt(i01,ColLoc);			//ロケ
+							String CheckLocName		= ""+MainFmTableModel.getValueAt(i01,ColLocName);		//ロケ名
+							String CheckItemCd		= ""+MainFmTableModel.getValueAt(i01,ColItemCd);		//商品CD
+							String CheckItemName	= ""+MainFmTableModel.getValueAt(i01,ColItemName);		//商品名
+							String CheckLot			= ""+MainFmTableModel.getValueAt(i01,ColLot);			//ロット
+							String CheckExpDate		= ""+MainFmTableModel.getValueAt(i01,ColExpDate);		//賞味期限
+							String CheckActualDate	= ""+MainFmTableModel.getValueAt(i01,ColActualDate);	//入荷日
+							int CheckBefoureQty	= B100_TextControl.TextToInt(""+MainFmTableModel.getValueAt(i01,ColBefoureQty));		//調整前在庫
+							int CheckAfterQty	= B100_TextControl.TextToInt(""+MainFmTableModel.getValueAt(i01,ColAfterQty));		//調整後在庫
+							int CheckAdjustQty	= B100_TextControl.TextToInt(""+MainFmTableModel.getValueAt(i01,ColAdjustQty));		//棚卸調整数
+							String CheckMsg			= ""+MainFmTableModel.getValueAt(i01,ColMsg);			//調整コメント
+							String CheckWhCd		= ""+MainFmTableModel.getValueAt(i01,ColWhCd);			//倉庫コード
+							String CheckClCd		= ""+MainFmTableModel.getValueAt(i01,ColClCd);			//荷主コード
+							if(CheckLoc.equals((String)StockRt[i][T100_StockRt.ColLoc])
+									&& CheckItemCd.equals( (String)StockRt[i][T100_StockRt.ColItemCd])
+									&& CheckLot.equals( (String)StockRt[i][T100_StockRt.ColLot])
+									&& CheckExpDate.equals((String)StockRt[i][T100_StockRt.ColExpdate])
+									&& CheckActualDate.equals((String)StockRt[i][T100_StockRt.ColActualDate])
+									
+								) {
+								
+								if(0!=(int)StockRt[i][T100_StockRt.ColShipPlanQty]) {
+									ShipPlanQtyErr = true;
+								}
+								if(CheckBefoureQty!=(int)StockRt[i][T100_StockRt.ColQty]) {
+									StockQtyErr	= true;
+								}
+								
+								UnHitFg = false;
+								i01=RowCount+1;
+							}
+						}
+						if(UnHitFg) {
+							StockUnHitRow.add(i);
+						}
+					}
+					//在庫⇒登録情報チェックしたので登録情報⇒在庫チェック
+					for(int i01=0;i01<RowCount;i01++) {
+						boolean UnHitFg = true;
+						String CheckFg			= ""+MainFmTableModel.getValueAt(i01,ColFg);			//Fg
+						String CheckLoc			= ""+MainFmTableModel.getValueAt(i01,ColLoc);			//ロケ
+						String CheckLocName		= ""+MainFmTableModel.getValueAt(i01,ColLocName);		//ロケ名
+						String CheckItemCd		= ""+MainFmTableModel.getValueAt(i01,ColItemCd);		//商品CD
+						String CheckItemName	= ""+MainFmTableModel.getValueAt(i01,ColItemName);		//商品名
+						String CheckLot			= ""+MainFmTableModel.getValueAt(i01,ColLot);			//ロット
+						String CheckExpDate		= ""+MainFmTableModel.getValueAt(i01,ColExpDate);		//賞味期限
+						String CheckActualDate	= ""+MainFmTableModel.getValueAt(i01,ColActualDate);	//入荷日
+						int CheckBefoureQty	= B100_TextControl.TextToInt(""+MainFmTableModel.getValueAt(i01,ColBefoureQty));		//調整前在庫
+						int CheckAfterQty	= B100_TextControl.TextToInt(""+MainFmTableModel.getValueAt(i01,ColAfterQty));		//調整後在庫
+						int CheckAdjustQty	= B100_TextControl.TextToInt(""+MainFmTableModel.getValueAt(i01,ColAdjustQty));		//棚卸調整数
+						String CheckMsg			= ""+MainFmTableModel.getValueAt(i01,ColMsg);			//調整コメント
+						String CheckWhCd		= ""+MainFmTableModel.getValueAt(i01,ColWhCd);			//倉庫コード
+						String CheckClCd		= ""+MainFmTableModel.getValueAt(i01,ColClCd);			//荷主コード
+						for(int i=0;i<StockRt.length;i++) {
+							if(CheckLoc.equals((String)StockRt[i][T100_StockRt.ColLoc])
+									&& CheckItemCd.equals( (String)StockRt[i][T100_StockRt.ColItemCd])
+									&& CheckLot.equals( (String)StockRt[i][T100_StockRt.ColLot])
+									&& CheckExpDate.equals((String)StockRt[i][T100_StockRt.ColExpdate])
+									&& CheckActualDate.equals((String)StockRt[i][T100_StockRt.ColActualDate])
+								) {
+								UnHitFg = false;
+								i=StockRt.length+1;
+							}
+						}
+						if(UnHitFg) {
+							if(0!=CheckBefoureQty) {
+								StockQtyErr	= true;
+							}
+						}
+					}
+					
+					if(ShipEntryUnFixErr||ShipPlanQtyErr||StockQtyErr) {
+						String Msg = "";
+						if(ShipEntryUnFixErr	) {Msg	= Msg+"棚卸情報入力中に見受けられますがええのん？ 一旦止めるね。\n";}
+						if(ShipPlanQtyErr		) {Msg	= Msg+"棚卸登録中に引当しました？ ということで登録は断る\n";}
+						if(StockQtyErr			) {Msg	= Msg+"棚卸登録に在庫情報が動いてるんだが！！ ということで登録は断る\n";}
+						JOptionPane.showMessageDialog(null, Msg);
+						KickFg = false;
+					}
+					if(KickFg) {
+						if(null!=StockUnHitRow && 0<StockUnHitRow.size() && NoMsStockZero.isSelected()) {
+							int option = JOptionPane.showConfirmDialog(null, "ここに表示されていない在庫をゼロにしようとしてるのだけど\n"
+																					+ "一回全部表示するので確認しませんか？\n"
+																					+ "深呼吸して確認した方がいいと思うの","更新確認", JOptionPane.YES_NO_OPTION,
+								      JOptionPane.WARNING_MESSAGE);
+							KickFg = false;
+							if (option == JOptionPane.YES_OPTION){
+								
+							}else {
+								KickFg = true;
+							}
+							
+							for(int i=0;i<StockUnHitRow.size();i++) {
+								Object[] setOb = new Object[RtStockInventory().length];
+								
+								setOb[ColFg]			= false;			//Fg
+								setOb[ColLoc] 			= (String)StockRt[StockUnHitRow.get(i)][T100_StockRt.ColLoc];			//ロケ
+								setOb[ColLocName] 		= (String)StockRt[StockUnHitRow.get(i)][T100_StockRt.ColLocName];		//ロケ名
+								setOb[ColItemCd] 		= (String)StockRt[StockUnHitRow.get(i)][T100_StockRt.ColItemCd];		//商品CD
+								setOb[ColItemName] 	= (String)StockRt[StockUnHitRow.get(i)][T100_StockRt.ColItemName01];	//商品名
+								setOb[ColLot] 			= (String)StockRt[StockUnHitRow.get(i)][T100_StockRt.ColLot];			//ロット
+								setOb[ColExpDate] 		= (String)StockRt[StockUnHitRow.get(i)][T100_StockRt.ColExpdate];		//賞味期限
+								setOb[ColActualDate] 	= (String)StockRt[StockUnHitRow.get(i)][T100_StockRt.ColActualDate];	//入荷日
+								setOb[ColBefoureQty] 	= (int)StockRt[StockUnHitRow.get(i)][T100_StockRt.ColQty];				//調整前在庫
+								setOb[ColAfterQty] 	= 0;					//調整後在庫
+								setOb[ColMsg] 			= "";					//調整コメント
+								setOb[ColWhCd] 		= GetTgtWhCd;			//倉庫コード
+								setOb[ColClCd] 		= GetTgtClCd;			//荷主コード
+								setOb[ColAdjustQty]	= -1*(int)StockRt[StockUnHitRow.get(i)][T100_StockRt.ColQty];			//棚卸調整数
+								setOb[ColShipPlanQty]	= (int)StockRt[StockUnHitRow.get(i)][T100_StockRt.ColShipPlanQty];	//棚引当済総数
+								
+								MainFmTableModel.addRow(setOb);
+							}
+						}
+					}
+					
+					if(KickFg) {
+						RowCount = MainFmTableModel.getRowCount();
+						int EntryCount = 0;
+						for(int i01=0;i01<RowCount;i01++) {
+							String CheckFg			= ""+MainFmTableModel.getValueAt(i01,ColFg);			//Fg
+							String CheckLoc			= ""+MainFmTableModel.getValueAt(i01,ColLoc);			//ロケ
+							String CheckLocName		= ""+MainFmTableModel.getValueAt(i01,ColLocName);		//ロケ名
+							String CheckItemCd		= ""+MainFmTableModel.getValueAt(i01,ColItemCd);		//商品CD
+							String CheckItemName	= ""+MainFmTableModel.getValueAt(i01,ColItemName);		//商品名
+							String CheckLot			= ""+MainFmTableModel.getValueAt(i01,ColLot);			//ロット
+							String CheckExpDate		= ""+MainFmTableModel.getValueAt(i01,ColExpDate);		//賞味期限
+							String CheckActualDate	= ""+MainFmTableModel.getValueAt(i01,ColActualDate);	//入荷日
+							int CheckBefoureQty	= B100_TextControl.TextToInt(""+MainFmTableModel.getValueAt(i01,ColBefoureQty));		//調整前在庫
+							int CheckAfterQty	= B100_TextControl.TextToInt(""+MainFmTableModel.getValueAt(i01,ColAfterQty));		//調整後在庫
+							int CheckAdjustQty	= B100_TextControl.TextToInt(""+MainFmTableModel.getValueAt(i01,ColAdjustQty));		//棚卸調整数
+							String CheckMsg			= ""+MainFmTableModel.getValueAt(i01,ColMsg);			//調整コメント
+							String CheckWhCd		= ""+MainFmTableModel.getValueAt(i01,ColWhCd);			//倉庫コード
+							String CheckClCd		= ""+MainFmTableModel.getValueAt(i01,ColClCd);			//荷主コード
+							
+							if(0!=CheckAdjustQty) {EntryCount = EntryCount+1;}
+						}
+						Object[][] SetData = new Object[EntryCount][Tools100_StockQtyControl.StockQtyControlDataLayout().length];
+						EntryCount = 0;
+						for(int i01=0;i01<RowCount;i01++) {
+							String CheckFg			= ""+MainFmTableModel.getValueAt(i01,ColFg);			//Fg
+							String CheckLoc			= ""+MainFmTableModel.getValueAt(i01,ColLoc);			//ロケ
+							String CheckLocName		= ""+MainFmTableModel.getValueAt(i01,ColLocName);		//ロケ名
+							String CheckItemCd		= ""+MainFmTableModel.getValueAt(i01,ColItemCd);		//商品CD
+							String CheckItemName	= ""+MainFmTableModel.getValueAt(i01,ColItemName);		//商品名
+							String CheckLot			= ""+MainFmTableModel.getValueAt(i01,ColLot);			//ロット
+							String CheckExpDate		= ""+MainFmTableModel.getValueAt(i01,ColExpDate);		//賞味期限
+							String CheckActualDate	= ""+MainFmTableModel.getValueAt(i01,ColActualDate);	//入荷日
+							int CheckBefoureQty	= B100_TextControl.TextToInt(""+MainFmTableModel.getValueAt(i01,ColBefoureQty));		//調整前在庫
+							int CheckAfterQty	= B100_TextControl.TextToInt(""+MainFmTableModel.getValueAt(i01,ColAfterQty));		//調整後在庫
+							int CheckAdjustQty	= B100_TextControl.TextToInt(""+MainFmTableModel.getValueAt(i01,ColAdjustQty));		//棚卸調整数
+							String CheckMsg			= ""+MainFmTableModel.getValueAt(i01,ColMsg);			//調整コメント
+							String CheckWhCd		= ""+MainFmTableModel.getValueAt(i01,ColWhCd);			//倉庫コード
+							String CheckClCd		= ""+MainFmTableModel.getValueAt(i01,ColClCd);			//荷主コード
+							
+							if(0!=CheckAdjustQty) {
+								SetData[EntryCount][Tools100_StockQtyControl.ColClCd] 			= CheckClCd;
+								SetData[EntryCount][Tools100_StockQtyControl.ColWhCd] 			= CheckWhCd;
+								SetData[EntryCount][Tools100_StockQtyControl.ColLoc]			= CheckLoc;
+								SetData[EntryCount][Tools100_StockQtyControl.ColItemCd]		= CheckItemCd;
+								SetData[EntryCount][Tools100_StockQtyControl.ColLot] 			= CheckLot;
+								SetData[EntryCount][Tools100_StockQtyControl.ColExpdate] 		= CheckExpDate;
+								SetData[EntryCount][Tools100_StockQtyControl.ColActualDate] 	= CheckActualDate;
+								SetData[EntryCount][Tools100_StockQtyControl.ColControlQty] 	= CheckAdjustQty;
+								EntryCount = EntryCount+1;
+							}
+						}
+						
+						Object[][] StockQtyControl = Tools100_StockQtyControl.StockQtyControl(SetData) ;
+						ArrayList<String> ErrMsg = new ArrayList<String>();
+						int FixAdjustCount = 0;
+						for(int i=0;i<StockQtyControl.length;i++) {
+							String GetAdjustErrType				= (String)StockQtyControl[i][Tools100_StockQtyControl.RtColErrType];				//データ種別
+							String GetAdjustErrVol				= (String)StockQtyControl[i][Tools100_StockQtyControl.RtColErrVol];				//エラー事由値
+							int GetAdjustErrRow					= (int)StockQtyControl[i][Tools100_StockQtyControl.RtColErrRow];					//エラー行番号
+							int GetAdjustBeforeQty				= (int)StockQtyControl[i][Tools100_StockQtyControl.RtColBeforeQty];				//調整前総数
+							int GetAdjustBeforeShipPlanQty		= (int)StockQtyControl[i][Tools100_StockQtyControl.RtColBeforeShipPlanQty];		//調整前引当済数
+							int GetAdjustBeforePossibleQty		= (int)StockQtyControl[i][Tools100_StockQtyControl.RtColBeforePossibleQty];		//調整前出荷可能数
+							int GetAdjustAdjustQty				= (int)StockQtyControl[i][Tools100_StockQtyControl.RtColAdjustQty];				//調整数
+							int GetAdjustAfterQty				= (int)StockQtyControl[i][Tools100_StockQtyControl.RtColAfterQty];				//調整後総数
+							int GetAdjustAfterShipPlanQty		= (int)StockQtyControl[i][Tools100_StockQtyControl.RtColAfterShipPlanQty];		//調整後引当済数
+							int GetAdjustAfterPossibleQty		= (int)StockQtyControl[i][Tools100_StockQtyControl.RtColAfterPossibleQty];		//調整後出荷可能数
+							
+							String Err = "以下の在庫を変更しようとしてなぜか失敗しました。絶妙なタイミングでなんかやらかしてます\n"
+									+"ロケ:"+SetData[GetAdjustErrRow][Tools100_StockQtyControl.ColLoc]+" 商品CD："+SetData[GetAdjustErrRow][Tools100_StockQtyControl.ColItemCd]+"\n"
+									+"ロット："+SetData[GetAdjustErrRow][Tools100_StockQtyControl.ColLot]+" 賞味期限："+SetData[GetAdjustErrRow][Tools100_StockQtyControl.ColExpdate]+"\n"
+									+" 入荷日："+SetData[GetAdjustErrRow][Tools100_StockQtyControl.ColActualDate]+" 調整数："+SetData[GetAdjustErrRow][Tools100_StockQtyControl.ColControlQty]+"\n";
+							
+							switch(GetAdjustErrType) {
+								case "NoLocErr"		:	//ロケーションマスタにないデータを投入した
+									Err = Err + "ロケーションマスタにないデータを投入したっす\n";
+									ErrMsg.add(Err);
+									break;
+								case "NoItemErr"	:	//商品マスタにないデータを投入した
+									Err = Err + "商品マスタにないデータを投入したっす\n";
+									ErrMsg.add(Err);
+									break;
+								case "OverQtyErr"	:	//マイナス在庫が発生するデータを投入した
+									Err = Err + "マイナス在庫発生するデータを投入したっす\n";
+									ErrMsg.add(Err);
+									break;
+								case "EntryData"	:	//登録成功
+									FixAdjustCount	= FixAdjustCount+1;
+									break;
+								default				:
+									break;
+							}
+						}
+						int[] AdjustNoRt	= Tools100_StockAdjustNoGet.AdjustNoRt(FixAdjustCount);
+						String[] EntryClCd				= new String[FixAdjustCount];	//荷主コード
+						String[] EntryWhCd				= new String[FixAdjustCount];	//倉庫コード
+						String[] EntryAdjustNo			= new String[FixAdjustCount];	//調整番号
+						String[] EntryAdjustReasonCd	= new String[FixAdjustCount];	//調整理由コード
+						String[] EntryAdjustReasonName	= new String[FixAdjustCount];	//調整理由名
+						String[] EntryAdjustdate		= new String[FixAdjustCount];	//調整日
+						String[] EntryLoc				= new String[FixAdjustCount];	//調整元ロケ
+						String[] EntryItemCd			= new String[FixAdjustCount];	//調整元商品CD
+						String[] EntryItemName			= new String[FixAdjustCount];	//調整元商品名
+						String[] EntryLot				= new String[FixAdjustCount];	//調整元ロット
+						String[] EntryExpDate			= new String[FixAdjustCount];	//調整元賞味期限
+						String[] EntryActualDate		= new String[FixAdjustCount];	//調整元入荷日
+						String[] EntryBeforeQty			= new String[FixAdjustCount];	//調整元在庫数
+						String[] EntryShipPlanQty		= new String[FixAdjustCount];	//調整元引当済数
+						String[] EntryPossibleQty		= new String[FixAdjustCount];	//調整元出荷可能数
+						String[] EntryAdjustQty			= new String[FixAdjustCount];	//調整数
+						String[] EntryAdjustCom01		= new String[FixAdjustCount];	//調整理由コメント01
+						String[] EntryAdjustCom02		= new String[FixAdjustCount];	//調整理由コメント02
+						String[] EntryAdjustCom03		= new String[FixAdjustCount];	//調整理由コメント03
+						String[] EntryAfterQty			= new String[FixAdjustCount];	//調整後在庫数
+						String[] EntryEntryDate			= new String[FixAdjustCount];	//登録日
+						String[] EntryUpdateDate		= new String[FixAdjustCount];	//更新日
+						String[] EntryEntryUser			= new String[FixAdjustCount];	//登録者
+						String[] EntryUpdateUser		= new String[FixAdjustCount];	//更新者
+						
+						String tgt_table = "WW0016StockAdjust";
+						String TgtDB = "WANKO";
+						int non_msg_fg = 1;
+						
+						
+						FixAdjustCount = 0;
+						
+						for(int i=0;i<StockQtyControl.length;i++) {
+							String GetAdjustErrType				= (String)StockQtyControl[i][Tools100_StockQtyControl.RtColErrType];				//データ種別
+							String GetAdjustErrVol				= (String)StockQtyControl[i][Tools100_StockQtyControl.RtColErrVol];				//エラー事由値
+							int GetAdjustErrRow					= (int)StockQtyControl[i][Tools100_StockQtyControl.RtColErrRow];					//エラー行番号
+							int GetAdjustBeforeQty				= (int)StockQtyControl[i][Tools100_StockQtyControl.RtColBeforeQty];				//調整前総数
+							int GetAdjustBeforeShipPlanQty		= (int)StockQtyControl[i][Tools100_StockQtyControl.RtColBeforeShipPlanQty];		//調整前引当済数
+							int GetAdjustBeforePossibleQty		= (int)StockQtyControl[i][Tools100_StockQtyControl.RtColBeforePossibleQty];		//調整前出荷可能数
+							int GetAdjustAdjustQty				= (int)StockQtyControl[i][Tools100_StockQtyControl.RtColAdjustQty];				//調整数
+							int GetAdjustAfterQty				= (int)StockQtyControl[i][Tools100_StockQtyControl.RtColAfterQty];				//調整後総数
+							int GetAdjustAfterShipPlanQty		= (int)StockQtyControl[i][Tools100_StockQtyControl.RtColAfterShipPlanQty];		//調整後引当済数
+							int GetAdjustAfterPossibleQty		= (int)StockQtyControl[i][Tools100_StockQtyControl.RtColAfterPossibleQty];		//調整後出荷可能数
+							
+							
+							switch(GetAdjustErrType) {
+								case "NoLocErr"		:	//ロケーションマスタにないデータを投入した
+									break;
+								case "NoItemErr"	:	//商品マスタにないデータを投入した
+									break;
+								case "OverQtyErr"	:	//マイナス在庫が発生するデータを投入した
+									break;
+								case "EntryData"	:	//登録成功
+									EntryClCd[FixAdjustCount]				=  ""+SetData[GetAdjustErrRow][Tools100_StockQtyControl.ColClCd];	//荷主コード
+									EntryWhCd[FixAdjustCount]				=  ""+SetData[GetAdjustErrRow][Tools100_StockQtyControl.ColWhCd];	//倉庫コード
+									EntryAdjustNo[FixAdjustCount]			=  ""+AdjustNoRt[FixAdjustCount];	//調整番号
+									EntryAdjustReasonCd[FixAdjustCount]		=  "StockInventory01";				//調整理由コード
+									EntryAdjustReasonName[FixAdjustCount]	=  "棚卸在庫調整";					//調整理由名
+									EntryAdjustdate[FixAdjustCount]			=  now_dtm;							//調整日
+									EntryLoc[FixAdjustCount]				=  ""+SetData[GetAdjustErrRow][Tools100_StockQtyControl.ColLoc];	//調整元ロケ
+									EntryItemCd[FixAdjustCount]				=  ""+SetData[GetAdjustErrRow][Tools100_StockQtyControl.ColItemCd];	//調整元商品CD
+									EntryItemName[FixAdjustCount]			=  "";	//調整元商品名
+									EntryLot[FixAdjustCount]				=  ""+SetData[GetAdjustErrRow][Tools100_StockQtyControl.ColLot];	//調整元ロット
+									EntryExpDate[FixAdjustCount]			=  ""+SetData[GetAdjustErrRow][Tools100_StockQtyControl.ColExpdate];	//調整元賞味期限
+									EntryActualDate[FixAdjustCount]			=  ""+SetData[GetAdjustErrRow][Tools100_StockQtyControl.ColActualDate];	//調整元入荷日
+									EntryBeforeQty[FixAdjustCount]			=  ""+ GetAdjustBeforeQty;	//調整元在庫数
+									EntryShipPlanQty[FixAdjustCount]		=  ""+GetAdjustBeforeShipPlanQty;	//調整元引当済数
+									EntryPossibleQty[FixAdjustCount]		=  ""+GetAdjustBeforePossibleQty;	//調整元出荷可能数
+									EntryAdjustQty[FixAdjustCount]			=  ""+ GetAdjustAdjustQty;	//調整数
+									EntryAdjustCom01[FixAdjustCount]		=  "";	//調整理由コメント01
+									EntryAdjustCom02[FixAdjustCount]		=  "";	//調整理由コメント02
+									EntryAdjustCom03[FixAdjustCount]		=  "";	//調整理由コメント03
+									EntryAfterQty[FixAdjustCount]			=  ""+GetAdjustAfterQty;	//調整後在庫数
+									EntryEntryDate[FixAdjustCount]			=  now_dtm;	//登録日
+									EntryUpdateDate[FixAdjustCount]			=  now_dtm;	//更新日
+									EntryEntryUser[FixAdjustCount]			=  "(" + A00000_Main.LoginUserId + ")" + A00000_Main.LoginUserName;	//登録者
+									EntryUpdateUser[FixAdjustCount]			=  "(" + A00000_Main.LoginUserId + ")" + A00000_Main.LoginUserName;	//更新者
+									for(int i01=0;i01<RowCount;i01++) {
+										String CheckFg			= ""+MainFmTableModel.getValueAt(i01,ColFg);			//Fg
+										String CheckLoc			= ""+MainFmTableModel.getValueAt(i01,ColLoc);			//ロケ
+										String CheckLocName		= ""+MainFmTableModel.getValueAt(i01,ColLocName);		//ロケ名
+										String CheckItemCd		= ""+MainFmTableModel.getValueAt(i01,ColItemCd);		//商品CD
+										String CheckItemName	= ""+MainFmTableModel.getValueAt(i01,ColItemName);		//商品名
+										String CheckLot			= ""+MainFmTableModel.getValueAt(i01,ColLot);			//ロット
+										String CheckExpDate		= ""+MainFmTableModel.getValueAt(i01,ColExpDate);		//賞味期限
+										String CheckActualDate	= ""+MainFmTableModel.getValueAt(i01,ColActualDate);	//入荷日
+										int CheckBefoureQty	= B100_TextControl.TextToInt(""+MainFmTableModel.getValueAt(i01,ColBefoureQty));		//調整前在庫
+										int CheckAfterQty	= B100_TextControl.TextToInt(""+MainFmTableModel.getValueAt(i01,ColAfterQty));		//調整後在庫
+										int CheckAdjustQty	= B100_TextControl.TextToInt(""+MainFmTableModel.getValueAt(i01,ColAdjustQty));		//棚卸調整数
+										String CheckMsg			= ""+MainFmTableModel.getValueAt(i01,ColMsg);			//調整コメント
+										String CheckWhCd		= ""+MainFmTableModel.getValueAt(i01,ColWhCd);			//倉庫コード
+										String CheckClCd		= ""+MainFmTableModel.getValueAt(i01,ColClCd);			//荷主コード
+										
+										if(CheckLoc.equals(EntryLoc[FixAdjustCount])
+												&&CheckItemCd.equals(EntryItemCd[FixAdjustCount])
+												&&CheckLot.equals(EntryLot[FixAdjustCount])
+												&&CheckExpDate.equals(EntryExpDate[FixAdjustCount])
+												&&CheckActualDate.equals(EntryActualDate[FixAdjustCount])
+												){
+											EntryItemName[FixAdjustCount]			=  CheckItemName;	//調整元商品名
+											EntryAdjustCom01[FixAdjustCount]		=  CheckMsg;		//調整理由コメント01
+										}
+									}
+									FixAdjustCount	= FixAdjustCount+1;
+									break;
+								default				:
+									break;
+							}
+						}
+						Object[][] AdjustSetData = {
+								 {"ClCd"				,"1"	,"0"	,"Key"	,EntryClCd				}	//荷主コード
+								,{"WhCd"				,"1"	,"0"	,"Key"	,EntryWhCd				}	//倉庫コード
+								,{"AdjustNo"			,"1"	,"0"	,"Key"	,EntryAdjustNo			}	//調整番号
+								,{"AdjustReasonCd"		,"1"	,"0"	,""		,EntryAdjustReasonCd	}	//調整理由コード
+								,{"AdjustReasonName"	,"1"	,"0"	,""		,EntryAdjustReasonName	}	//調整理由名
+								,{"Adjustdate"			,"1"	,"0"	,""		,EntryAdjustdate		}	//調整日
+								,{"Loc"					,"1"	,"0"	,""		,EntryLoc				}	//調整元ロケ
+								,{"ItemCd"				,"1"	,"0"	,""		,EntryItemCd			}	//調整元商品CD
+								,{"ItemName"			,"1"	,"0"	,""		,EntryItemName			}	//調整元商品名
+								,{"Lot"					,"1"	,"0"	,""		,EntryLot				}	//調整元ロット
+								,{"ExpDate"				,"1"	,"0"	,""		,EntryExpDate			}	//調整元賞味期限
+								,{"ActualDate"			,"1"	,"0"	,""		,EntryActualDate		}	//調整元入荷日
+								,{"BeforeQty"			,"1"	,"0"	,""		,EntryBeforeQty			}	//調整元在庫数
+								,{"ShipPlanQty"			,"1"	,"0"	,""		,EntryShipPlanQty		}	//調整元引当済数
+								,{"PossibleQty"			,"1"	,"0"	,""		,EntryPossibleQty		}	//調整元出荷可能数
+								,{"AdjustQty"			,"1"	,"0"	,""		,EntryAdjustQty			}	//調整数
+								,{"AdjustCom01"			,"1"	,"0"	,""		,EntryAdjustCom01		}	//調整理由コメント01
+								,{"AdjustCom02"			,"1"	,"0"	,""		,EntryAdjustCom02		}	//調整理由コメント02
+								,{"AdjustCom03"			,"1"	,"0"	,""		,EntryAdjustCom03		}	//調整理由コメント03
+								,{"AfterQty"			,"1"	,"0"	,""		,EntryAfterQty			}	//調整後在庫数
+								,{"EntryDate"			,"1"	,"0"	,""		,EntryEntryDate			}	//登録日
+								,{"UpdateDate"			,"1"	,"0"	,""		,EntryUpdateDate		}	//更新日
+								,{"EntryUser"			,"1"	,"0"	,""		,EntryEntryUser			}	//登録者
+								,{"UpdateUser"			,"1"	,"0"	,""		,EntryUpdateUser		}	//更新者
+								};
+						A100_InsertUpdateSQL.InsertUpdateSomeRecord(AdjustSetData, tgt_table, TgtDB, non_msg_fg);
+						
+						if(null!=ErrMsg && 0<ErrMsg.size()) {
+							ErrView(ErrMsg);
+						}
+						JOptionPane.showMessageDialog(null, "後でなんかあったとき困るので、登録した棚卸情報の保管先を指定してしやがれ");
+						B100_TableControl.TableOutPutExcel("出力先選択","棚卸登録情報(対象ロケ"+InventoryTgtLoc+")",tb01);
+						JOptionPane.showMessageDialog(null, "処理終了");
+					}
 					
 					RenewFg = true;
 				}
@@ -358,23 +828,134 @@ public class WT100_Stock_30_Inventory{
 			}
 		});
 		
+		//明細反映ボタン押下時の挙動
+		MsEntryBtn.addActionListener(new AbstractAction(){
+			public void actionPerformed(ActionEvent e){
+				if(RenewFg) {
+					RenewFg = false;
+					String GetLoc			= B100_TextControl.Trim(TB_Loc.getText());
+					String GetLocName		= B100_TextControl.Trim(TB_LocName.getText());
+					String GetItemCd		= B100_TextControl.Trim(TB_ItemCd.getText());
+					String GetItemName		= B100_TextControl.Trim(TB_ItemName.getText());
+					String GetLot			= B100_TextControl.Trim(TB_Lot.getText());
+					String GetExpDate		= B100_TextControl.TextToDate(TB_ExpDate.getText());
+					String GetActualDate	= B100_TextControl.TextToDate(TB_ActualDate.getText());
+					
+					int GetBefoureQty		= B100_TextControl.TextToInt(TB_BefoureQty.getText());
+					int GetAfterQty			= B100_TextControl.TextToInt(TB_AfterQty.getText());
+					int GetAdjustQty		= 0;
+					String GetMsg			= B100_TextControl.Trim(TB_Msg.getText());
+					
+					String GetTgtWhCd	= B100_TextControl.Trim(B100_DefaultVariable.SearchWhList[1][TB_TgtWhCd.getSelectedIndex()]);
+					String GetTgtClCd	= B100_TextControl.Trim(B100_DefaultVariable.SearchClList[1][TB_TgtClCd.getSelectedIndex()]);
+					String GetTgtLoc	= B100_TextControl.Trim(TB_TgtLoc.getText());
+					
+					boolean UnHitFg = true;
+					
+					GetAdjustQty			= GetAdjustQty - GetBefoureQty;
+					
+					int RowCount = MainFmTableModel.getRowCount();
+					int ColCount = MainFmTableModel.getColumnCount();
+					
+					for(int i=0;i<RowCount;i++) {
+						String CheckFg			= ""+MainFmTableModel.getValueAt(i,ColFg);				//Fg
+						String CheckLoc			= ""+MainFmTableModel.getValueAt(i,ColLoc);			//ロケ
+						String CheckLocName		= ""+MainFmTableModel.getValueAt(i,ColLocName);		//ロケ名
+						String CheckItemCd		= ""+MainFmTableModel.getValueAt(i,ColItemCd);			//商品CD
+						String CheckItemName	= ""+MainFmTableModel.getValueAt(i,ColItemName);		//商品名
+						String CheckLot			= ""+MainFmTableModel.getValueAt(i,ColLot);			//ロット
+						String CheckExpDate		= ""+MainFmTableModel.getValueAt(i,ColExpDate);		//賞味期限
+						String CheckActualDate	= ""+MainFmTableModel.getValueAt(i,ColActualDate);	//入荷日
+						int CheckBefoureQty	= B100_TextControl.TextToInt(""+MainFmTableModel.getValueAt(i,ColBefoureQty));	//調整前在庫
+						int CheckAfterQty	= B100_TextControl.TextToInt(""+MainFmTableModel.getValueAt(i,ColAfterQty));		//調整後在庫
+						int CheckAdjustQty	= B100_TextControl.TextToInt(""+MainFmTableModel.getValueAt(i,ColAdjustQty));	//棚卸調整数
+						String CheckMsg			= ""+MainFmTableModel.getValueAt(i,ColMsg);			//調整コメント
+						String CheckWhCd		= ""+MainFmTableModel.getValueAt(i,ColWhCd);			//倉庫コード
+						String CheckClCd		= ""+MainFmTableModel.getValueAt(i,ColClCd);			//荷主コード
+						
+						if(CheckLoc.equals(GetLoc)
+								&& CheckItemCd.equals(GetItemCd)
+								&& CheckLot.equals(GetLot)
+								&& CheckExpDate.equals(GetExpDate)
+								&& CheckActualDate.equals(GetActualDate)
+								) {
+							GetBefoureQty	= CheckBefoureQty;
+							GetAdjustQty	= GetAfterQty - GetBefoureQty;
+							
+							TB_BefoureQty.setText(""+GetBefoureQty);
+							TB_AdjustQty.setText(""+GetAdjustQty);
+							
+							MainFmTableModel.setValueAt(GetBefoureQty,i,ColBefoureQty);	//調整前在庫
+							MainFmTableModel.setValueAt(GetAfterQty,i,ColAfterQty);		//調整後在庫
+							MainFmTableModel.setValueAt(GetAdjustQty,i,ColAdjustQty);		//棚卸調整数
+							MainFmTableModel.setValueAt(GetMsg,i,ColMsg);					//調整コメント
+							
+							MainFmTableModel.setValueAt(true,i,ColFg);				//Fg
+							
+							UnHitFg = false;
+						}else {
+							MainFmTableModel.setValueAt(false,i,ColFg);				//Fg
+						}
+					}
+					if(UnHitFg) {
+						Object[][] CheckData = new Object[1][DefinitionRt().length];
+						CheckData[0][ColInventoryDataWhCd]			= GetTgtWhCd;		//倉庫コード
+						CheckData[0][ColInventoryDataClCd]			= GetTgtClCd;		//荷主コード
+						CheckData[0][ColInventoryDataLoc]			= GetLoc;			//ロケ
+						CheckData[0][ColInventoryDataItemCD]			= GetItemCd;		//商品CD
+						CheckData[0][ColInventoryDataLot]			= GetLot;			//ロット
+						CheckData[0][ColInventoryDataExpDate]		= GetExpDate;		//賞味期限
+						CheckData[0][ColInventoryDataActualDate]	= GetActualDate;	//入荷日
+						CheckData[0][ColInventoryDataAfterQty]		= GetAfterQty;		//調整後在庫
+						CheckData[0][ColInventoryDataMsg]			= GetMsg;			//調整コメント
+						
+						Object[][] GetDataCheck	= GetDataCheck(GetTgtWhCd,GetTgtClCd,CheckData,GetTgtLoc);
+						if(0<GetDataCheck.length) {
+							for(int i=0;i<GetDataCheck.length;i++) {
+								if(GetDataCheck[i][ColLoc].equals(GetLoc)							//ロケ
+										&& GetDataCheck[i][ColItemCd].equals(GetItemCd)			//商品CD
+										&& GetDataCheck[i][ColLot].equals(GetLot)					//ロット
+										&& GetDataCheck[i][ColExpDate].equals(GetExpDate)			//賞味期限
+										&& GetDataCheck[i][ColActualDate].equals(GetActualDate)	//入荷日
+										) {
+									GetDataCheck[i][ColFg]	= true;
+									MainFmTableModel.addRow(GetDataCheck[i]);
+									
+									if(0!=(int)GetDataCheck[i][ColShipPlanQty]) {
+										JOptionPane.showMessageDialog(null, "引当中在庫があるので棚卸による在庫更新はお断りします");
+										main_fm.setVisible(false);
+										main_fm.remove(InventoryKickBtn);
+										main_fm.setVisible(true);
+									}
+									
+									i=GetDataCheck.length+1;
+								}
+							}
+						}
+					}
+					int TgtRow = -1;
+					RowCount = MainFmTableModel.getRowCount();
+					for(int i=0;i<RowCount;i++) {
+						if((boolean)MainFmTableModel.getValueAt(i, 0)) {
+							TgtRow	= i;
+						}
+					}
+					RenewFg = true;
+					
+					if(0<=TgtRow) {
+						MainFmTableModel.setValueAt(true, TgtRow, 0);
+					}
+					
+				}
+			}
+		});
+		
 		//対象在庫検索ボタン押下時の挙動
 		SearchBtn.addActionListener(new AbstractAction(){
 			public void actionPerformed(ActionEvent e){
 				if(RenewFg) {
 					RenewFg = false;
-					TB_Loc.setText("");
-					TB_LocName.setText("");
-					TB_ItemCd.setText("");
-					TB_ItemName.setText("");
-					TB_Lot.setText("");
-					TB_ExpDate.setText("");
-					TB_ActualDate.setText("");
-					
-					TB_BefoureQty.setText("");
-					TB_AfterQty.setText("");
-					TB_AdjustQty.setText("");
-					TB_Msg.setText("");
+					MsEntryDefaultSet(MsEntrySet);
 					
 					int RowCount = MainFmTableModel.getRowCount();
 					int ColCount = MainFmTableModel.getColumnCount();
@@ -448,11 +1029,12 @@ public class WT100_Stock_30_Inventory{
 						setOb[ColExpDate] 		= GetExpdate;		//賞味期限
 						setOb[ColActualDate] 	= GetActualDate;	//入荷日
 						setOb[ColBefoureQty] 	= GetQty;			//調整前在庫
-						setOb[ColAfterQty] 	= 0;				//調整後在庫
+						setOb[ColAfterQty] 	= GetQty;			//調整後在庫
 						setOb[ColMsg] 			= "";				//調整コメント
 						setOb[ColWhCd] 		= GetWhCd;			//倉庫コード
 						setOb[ColClCd] 		= GetClCd;			//荷主コード
-						setOb[ColAdjustQty]	= -1*GetQty;		//棚卸調整数
+						setOb[ColAdjustQty]	= 0;				//棚卸調整数
+						setOb[ColShipPlanQty]	= GetShipPlanQty;	//棚引当済総数
 						
 						MainFmTableModel.addRow(setOb);
 						
@@ -468,12 +1050,13 @@ public class WT100_Stock_30_Inventory{
 					
 					if(CheckFg) {
 						InventoryStandby		= true;
-						AfterStockZeroSet	 	= false;
+						AfterStockZeroSet	 	= true;
 						main_fm.setVisible(false);
 						main_fm.add(InventoryKickBtn);
 						main_fm.setVisible(true);
 					}else {
 						InventoryStandby		= false;
+						AfterStockZeroSet	 	= true;
 						JOptionPane.showMessageDialog(null, "引当中在庫があるので棚卸による在庫更新はお断りします");
 						main_fm.setVisible(false);
 						main_fm.remove(InventoryKickBtn);
@@ -519,31 +1102,12 @@ public class WT100_Stock_30_Inventory{
 			public void tableChanged(TableModelEvent e){
 				if(RenewFg) {
 					RenewFg = false;
-					TB_Loc.setText("");
-					TB_LocName.setText("");
-					TB_ItemCd.setText("");
-					TB_ItemName.setText("");
-					TB_Lot.setText("");
-					TB_ExpDate.setText("");
-					TB_ActualDate.setText("");
+					MsEntryDefaultSet(MsEntrySet);
 					
-					TB_BefoureQty.setText("");
-					TB_AfterQty.setText("");
-					TB_AdjustQty.setText("");
-					TB_Msg.setText("");
-					
-					TB_Loc.setEnabled(true);
-					TB_LocName.setEnabled(false);
-					TB_ItemCd.setEnabled(true);
-					TB_ItemName.setEnabled(false);
-					TB_Lot.setEnabled(true);
-					TB_ExpDate.setEnabled(true);
-					TB_ActualDate.setEnabled(true);
-					
-					TB_BefoureQty.setEnabled(false);
-					TB_AfterQty.setEnabled(true);
-					TB_AdjustQty.setEnabled(false);
-					TB_Msg.setEnabled(true);
+					if(B100_DefaultVariable.ActualDateUnControl) {
+						TB_ActualDate.setText(B100_DefaultVariable.DefaultActualDate);
+						TB_ActualDate.setEnabled(false);
+					}
 					
 					int row_count = tb01.getRowCount();
 					Boolean setBL=Boolean.valueOf(false);
@@ -567,31 +1131,20 @@ public class WT100_Stock_30_Inventory{
 								String GetWhCd			= B100_TextControl.Trim(""+MainFmTableModel.getValueAt(i,ColWhCd));					//倉庫コード
 								String GetClCd			= B100_TextControl.Trim(""+MainFmTableModel.getValueAt(i,ColClCd));					//荷主コード
 								
-								TB_Loc.setText(GetLoc);
-								TB_LocName.setText(GetLocName);
-								TB_ItemCd.setText(GetItemCd);
-								TB_ItemName.setText(GetItemName);
-								TB_Lot.setText(GetLot);
-								TB_ExpDate.setText(GetExpDate);
-								TB_ActualDate.setText(GetActualDate);
-								
-								TB_BefoureQty.setText(""+GetBefoureQty);
-								TB_AfterQty.setText(""+GetAfterQty);
-								TB_AdjustQty.setText(""+GetAdjustQty);
-								TB_Msg.setText(GetMsg);
-								
-								TB_Loc.setEnabled(false);
-								TB_LocName.setEnabled(false);
-								TB_ItemCd.setEnabled(false);
-								TB_ItemName.setEnabled(false);
-								TB_Lot.setEnabled(false);
-								TB_ExpDate.setEnabled(false);
-								TB_ActualDate.setEnabled(false);
-								
-								TB_BefoureQty.setEnabled(false);
-								TB_AfterQty.setEnabled(true);
-								TB_AdjustQty.setEnabled(false);
-								TB_Msg.setEnabled(true);
+								MsEntryDataSet(MsEntrySet,
+										GetLoc,
+										GetLocName,
+										GetItemCd,
+										GetItemName,
+										GetLot,
+										GetExpDate,
+										GetActualDate,
+										GetBefoureQty,
+										GetAfterQty,
+										GetAdjustQty,
+										GetMsg,
+										GetWhCd,
+										GetClCd);
 							}
 						}
 					}
@@ -656,6 +1209,7 @@ public class WT100_Stock_30_Inventory{
 		ArrayList<String>	AddInventoryDataLot			= new ArrayList<String>();
 		ArrayList<String>	AddInventoryDataExpDate		= new ArrayList<String>();
 		ArrayList<String>	AddInventoryDataActualDate	= new ArrayList<String>();
+		ArrayList<String>	AddInventoryDataMsg			= new ArrayList<String>();
 		
 		//倉庫・荷主整合性エラー
 		for(int i=0;i<InventoryData.length;i++) {
@@ -744,6 +1298,7 @@ public class WT100_Stock_30_Inventory{
 						AddInventoryDataLot.add((String)InventoryData[i][ColInventoryDataLot]);
 						AddInventoryDataExpDate.add((String)InventoryData[i][ColInventoryDataExpDate]);
 						AddInventoryDataActualDate.add((String)InventoryData[i][ColInventoryDataActualDate]);
+						AddInventoryDataMsg.add((String)InventoryData[i][ColInventoryDataMsg]);
 					}
 				}
 			}
@@ -796,6 +1351,7 @@ public class WT100_Stock_30_Inventory{
 				Rt[RowCount][ColWhCd] 			= (String)StockRt[i][T100_StockRt.ColWhCd];		//倉庫コード
 				Rt[RowCount][ColClCd] 			= (String)StockRt[i][T100_StockRt.ColClCd];		//荷主コード
 				Rt[RowCount][ColAdjustQty]	= 0;												//棚卸調整数
+				Rt[RowCount][ColShipPlanQty]	= (int)StockRt[i][T100_StockRt.ColShipPlanQty];	//引当済総数
 				RowCount = RowCount+1;
 			}
 			for(int i=0;i<HitRow.length;i++) {
@@ -814,10 +1370,11 @@ public class WT100_Stock_30_Inventory{
 				Rt[RowCount][ColActualDate] 	= AddInventoryDataActualDate.get(i);				//入荷日
 				Rt[RowCount][ColBefoureQty] 	= 0;												//調整前在庫
 				Rt[RowCount][ColAfterQty] 		= 0;												//調整後在庫
-				Rt[RowCount][ColMsg] 			= "";												//調整コメント
+				Rt[RowCount][ColMsg] 			= AddInventoryDataMsg.get(i);						//調整コメント
 				Rt[RowCount][ColWhCd] 			= AddInventoryDataWhCd.get(i);						//倉庫コード
 				Rt[RowCount][ColClCd] 			= AddInventoryDataClCd.get(i);						//荷主コード
 				Rt[RowCount][ColAdjustQty]	= 0;												//棚卸調整数
+				Rt[RowCount][ColShipPlanQty]	= 0;												//引当済総数
 				RowCount = RowCount+1;
 			}
 			
@@ -840,6 +1397,75 @@ public class WT100_Stock_30_Inventory{
 			ErrView(ErrMsg);
 		}
 		return Rt;
+	}
+	private static void MsEntryDefaultSet(Object[] MsEntrySet) {
+		((JTextField)MsEntrySet[ColMsEntryLoc]).setText("");
+		((JTextField)MsEntrySet[ColMsEntryLocName]).setText("");
+		((JTextField)MsEntrySet[ColMsEntryItemCd]).setText("");
+		((JTextField)MsEntrySet[ColMsEntryItemName]).setText("");
+		((JTextField)MsEntrySet[ColMsEntryLot]).setText("");
+		((JFormattedTextField)MsEntrySet[ColMsEntryExpDate]).setText(B100_DefaultVariable.DefaultExpDate);
+		((JFormattedTextField)MsEntrySet[ColMsEntryActualDate]).setText(B100_DefaultVariable.DefaultActualDate);
+		((JFormattedTextField)MsEntrySet[ColMsEntryBefoureQty]).setText("0");
+		((JFormattedTextField)MsEntrySet[ColMsEntryAfterQty]).setText("0");
+		((JFormattedTextField)MsEntrySet[ColMsEntryAdjustQty]).setText("0");
+		((JTextField)MsEntrySet[ColMsEntryMsg]).setText("");
+		
+		((JTextField)MsEntrySet[ColMsEntryLoc]).setEnabled(true);
+		((JTextField)MsEntrySet[ColMsEntryLocName]).setEnabled(false);
+		((JTextField)MsEntrySet[ColMsEntryItemCd]).setEnabled(true);
+		((JTextField)MsEntrySet[ColMsEntryItemName]).setEnabled(false);
+		((JTextField)MsEntrySet[ColMsEntryLot]).setEnabled(true);
+		((JFormattedTextField)MsEntrySet[ColMsEntryExpDate]).setEnabled(true);
+		((JFormattedTextField)MsEntrySet[ColMsEntryActualDate]).setEnabled(true);
+		((JFormattedTextField)MsEntrySet[ColMsEntryBefoureQty]).setEnabled(false);
+		((JFormattedTextField)MsEntrySet[ColMsEntryAfterQty]).setEnabled(true);
+		((JFormattedTextField)MsEntrySet[ColMsEntryAdjustQty]).setEnabled(false);
+		((JTextField)MsEntrySet[ColMsEntryMsg]).setEnabled(true);
+		
+		if(B100_DefaultVariable.ActualDateUnControl) {
+			((JFormattedTextField)MsEntrySet[ColMsEntryActualDate]).setEnabled(false);
+		}
+	}
+	
+	private static void MsEntryDataSet(Object[] MsEntrySet,
+		String GetLoc,
+		String GetLocName,
+		String GetItemCd,
+		String GetItemName,
+		String GetLot,
+		String GetExpDate,
+		String GetActualDate,
+		int GetBefoureQty,
+		int GetAfterQty,
+		int GetAdjustQty,
+		String GetMsg,
+		String GetWhCd,
+		String GetClCd
+		) {
+		((JTextField)MsEntrySet[ColMsEntryLoc]).setText(GetLoc);
+		((JTextField)MsEntrySet[ColMsEntryLocName]).setText(GetLocName);
+		((JTextField)MsEntrySet[ColMsEntryItemCd]).setText(GetItemCd);
+		((JTextField)MsEntrySet[ColMsEntryItemName]).setText(GetItemName);
+		((JTextField)MsEntrySet[ColMsEntryLot]).setText(GetLot);
+		((JFormattedTextField)MsEntrySet[ColMsEntryExpDate]).setText(GetExpDate);
+		((JFormattedTextField)MsEntrySet[ColMsEntryActualDate]).setText(GetActualDate);
+		((JFormattedTextField)MsEntrySet[ColMsEntryBefoureQty]).setText(""+GetBefoureQty);
+		((JFormattedTextField)MsEntrySet[ColMsEntryAfterQty]).setText(""+GetAfterQty);
+		((JFormattedTextField)MsEntrySet[ColMsEntryAdjustQty]).setText(""+GetAdjustQty);
+		((JTextField)MsEntrySet[ColMsEntryMsg]).setText("");
+		
+		((JTextField)MsEntrySet[ColMsEntryLoc]).setEnabled(false);
+		((JTextField)MsEntrySet[ColMsEntryLocName]).setEnabled(false);
+		((JTextField)MsEntrySet[ColMsEntryItemCd]).setEnabled(false);
+		((JTextField)MsEntrySet[ColMsEntryItemName]).setEnabled(false);
+		((JTextField)MsEntrySet[ColMsEntryLot]).setEnabled(false);
+		((JFormattedTextField)MsEntrySet[ColMsEntryExpDate]).setEnabled(false);
+		((JFormattedTextField)MsEntrySet[ColMsEntryActualDate]).setEnabled(false);
+		((JFormattedTextField)MsEntrySet[ColMsEntryBefoureQty]).setEnabled(false);
+		((JFormattedTextField)MsEntrySet[ColMsEntryAfterQty]).setEnabled(true);
+		((JFormattedTextField)MsEntrySet[ColMsEntryAdjustQty]).setEnabled(false);
+		((JTextField)MsEntrySet[ColMsEntryMsg]).setEnabled(true);
 	}
 	
 	private static Object[][] LocationMstRt(String TgtWhCd,String TgtClCd,String TgtLoc){

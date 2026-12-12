@@ -307,9 +307,26 @@ public class B100_DefaultVariable{
 		A100_InsertUpdateSQL.InsertUpdateOneRecord(SetString,tgt_table,TgtDB,non_msg_fg);
 	}
 	
-	
 	public static void AdjustReasonDefault() {
 		String now_dtm = B100_DateTimeControl.dtmString2(B100_DateTimeControl.dtm()[1])[1];
+		//在庫調整理由"StockInventory01"　"棚卸在庫調整"無ければ作る
+		Object[][] InventorySetString = {
+					 {"ClCd"				,"1","0","Key"	,A00000_Main.ClCd}			//荷主コード
+					,{"WhCd"				,"1","0","Key"	,A00000_Main.ClWh}			//倉庫コード
+					,{"AdjustReasonCd"		,"1","0","Key"	,"StockInventory01"}		//調整理由コード
+					,{"AdjustReasonName"	,"1","0",""		,"棚卸在庫調整"}			//調整理由名
+					,{"EntryDate"			,"1","0",""		,now_dtm}					//登録日
+					,{"UpdateDate"			,"1","0",""		,now_dtm}					//更新日
+					,{"EntryUser"			,"1","0",""		,"(" + A00000_Main.LoginUserId + ")" + A00000_Main.LoginUserName}					//登録者
+					,{"UpdateUser"			,"1","0",""		,"(" + A00000_Main.LoginUserId + ")" + A00000_Main.LoginUserName}					//更新者
+					};
+		
+		String Inventorytgt_table = "WM0020AdjustReason";
+		String InventoryTgtDB = "WANKO";
+		int Inventorynon_msg_fg = 1;
+		
+		A100_InsertUpdateSQL.InsertUpdateOneRecord(InventorySetString,Inventorytgt_table,InventoryTgtDB,Inventorynon_msg_fg);
+		
 		//在庫調整理由"0000"　"一般調整"無ければ作る
 		Object[][] SetString = {
 					 {"ClCd"				,"1","0","Key"	,A00000_Main.ClCd}			//荷主コード
