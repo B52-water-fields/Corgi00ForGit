@@ -255,6 +255,9 @@ public class WT100_Stock_30_Inventory{
 		final JFormattedTextField TB_AdjustQty		= B100_FrameParts.JFormattedTextFieldSet(	390,100, 70,20,""	,12,1,"#,###");		//棚卸調整数
 		final JTextField TB_Msg						= B100_FrameParts.JTextFieldSet(				550,100,300,20,""	,12,0);				//調整コメント
 		
+		TB_AfterQty.setBackground(B100_FrameParts.SelectColer("Entry"));
+		TB_Msg.setBackground(B100_FrameParts.SelectColer("Entry"));
+		
 		final Object[] MsEntrySet = new Object[11];
 		MsEntrySet[ColMsEntryLoc]			= TB_Loc;
 		MsEntrySet[ColMsEntryLocName]		= TB_LocName;
