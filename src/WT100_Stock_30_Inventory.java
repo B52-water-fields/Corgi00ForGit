@@ -100,7 +100,7 @@ public class WT100_Stock_30_Inventory{
 				,{"String"		,null	,"Exact"			,ColInventoryDataItemCD		,B100_DefaultVariable.SearchClGpList	,"商品CD"		,""		}
 				,{"String"		,null	,"Exact"			,ColInventoryDataLot			,B100_DefaultVariable.SearchClGpList	,"ロット"		,""		}
 				,{"String"		,null	,"Exact"			,ColInventoryDataExpDate		,B100_DefaultVariable.SearchClGpList	,"賞味期限"		,""		}
-				,{"String"		,null	,"Exact"			,ColInventoryDataActualDate	,B100_DefaultVariable.SearchClGpList	,"入荷日"		,""		}
+				,{"Date"		,null	,"Exact"			,ColInventoryDataActualDate	,B100_DefaultVariable.SearchClGpList	,"入荷日"		,""		}
 				,{"int"			,null	,"Exact"			,ColInventoryDataAfterQty	,B100_DefaultVariable.SearchClGpList	,"調整後在庫"	,""		}
 				,{"String"		,null	,"Exact"			,ColInventoryDataMsg			,B100_DefaultVariable.SearchClGpList	,"調整コメント"	,""		}
 				}; 
@@ -360,6 +360,19 @@ public class WT100_Stock_30_Inventory{
 				MainFmTableModel.addRow(DataCheck[i]);
 			}
 			B100_TableControl.AddSortON(tb01,MainFmTableModel);
+			//展開結果に引当済みあれば在庫更新お断り
+			boolean KickFg = true;
+			for(int i=0;i<DataCheck.length;i++) {
+				if(0!=(int)DataCheck[i][ColShipPlanQty]) {
+					 KickFg = false;
+				}
+			}
+			if(KickFg) {
+			}else {
+				JOptionPane.showMessageDialog(null, "引当中在庫があるので棚卸による在庫更新はお断りします");
+				main_fm.setVisible(false);
+				main_fm.remove(InventoryKickBtn);
+			}
 		}
 		RenewFg = true;
 		main_fm.setVisible(true);
@@ -825,7 +838,7 @@ public class WT100_Stock_30_Inventory{
 					main_fm.dispose();
 					
 					String GetTgtLoc	= B100_TextControl.Trim(TB_TgtLoc.getText());
-					WT100_Stock_31_InventryDataArrayEntry.StockInventryDataArrayEntry(0, 0, GetTgtLoc);
+					WT100_Stock_31_InventryDataArrayEntry.StockInventryDataArrayEntry(0, 0, GetTgtLoc,null);
 					RenewFg = true;
 				}
 			}
@@ -1161,7 +1174,7 @@ public class WT100_Stock_30_Inventory{
 			public void actionPerformed(ActionEvent e){
 				if(RenewFg) {
 					RenewFg = false;
-					B100_TableControl.TableOutPutCsv("出力先選択","棚卸情報検索結果(対象ロケ:"+InventoryTgtLoc+")",tb01);
+					B100_TableControl.TableOutPutCsv("出力先選択","棚卸情報検索結果_対象ロケ("+InventoryTgtLoc+")で始まる",tb01);
 					RenewFg = true;
 				}
 			}
@@ -1172,7 +1185,7 @@ public class WT100_Stock_30_Inventory{
 			public void actionPerformed(ActionEvent e){
 				if(RenewFg) {
 					RenewFg = false;
-					B100_TableControl.TableOutPutExcel("出力先選択","棚卸情報検索結果(対象ロケ:"+InventoryTgtLoc+")",tb01);
+					B100_TableControl.TableOutPutExcel("出力先選択","棚卸情報検索結果_対象ロケ("+InventoryTgtLoc+")で始まる",tb01);
 					RenewFg = true;
 				}
 			}

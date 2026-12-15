@@ -111,7 +111,7 @@ public class B100_TableControl{
 			int row_count = TgtTable.getRowCount();
 			int col_count = TgtTable.getColumnCount();
 			String NowDTM=B100_DateTimeControl.dtmString2(B100_DateTimeControl.dtm()[1])[1].replace(" ", "").replace("/", "").replace(":", "");
-			String FileName = OutPutName+NowDTM+".csv";
+			String FileName = OutPutName+"_"+NowDTM+".csv";
 			ArrayList<String> OutString = new ArrayList<String>();
 			
 			String SetSt = "";
@@ -129,9 +129,6 @@ public class B100_TableControl{
 				}
 				OutString.add(SetSt);
 			}
-			String now_dtm = B100_DateTimeControl.dtmString2(B100_DateTimeControl.dtm()[1])[1];
-			now_dtm=now_dtm.replace("/", "").replace(":", "").replace(" ", "");
-			FileName = now_dtm + FileName;
 
 			//ファイルに出力
 			String FP = Selected+"\\"+FileName;
@@ -156,7 +153,7 @@ public class B100_TableControl{
 			int col_count = TgtTable.getColumnCount();
 			
 			String NowDTM=B100_DateTimeControl.dtmString2(B100_DateTimeControl.dtm()[1])[1].replace(" ", "").replace("/", "").replace(":", "");
-			String FileName = NowDTM+OutPutName+".xlsx";
+			String FileName = OutPutName+"_"+NowDTM+".xlsx";
 			String Sheet_name = OutPutName;
 			
 			String FP = Selected+"\\"+FileName;
@@ -175,9 +172,6 @@ public class B100_TableControl{
 					OutString[i+1][i01]=WST.replace(",", "").replace("\n", "")+"";
 				}
 			}
-			String now_dtm = B100_DateTimeControl.dtmString2(B100_DateTimeControl.dtm()[1])[1];
-			now_dtm=now_dtm.replace("/", "").replace(":", "").replace(" ", "");
-			FileName = now_dtm + FileName;
 
 			//ファイルに出力
 			int MFG = 0;

@@ -16,16 +16,15 @@ public class WT100_Stock_31_InventryDataArrayEntry{
 	static final int ColWhCd			=	0;	//倉庫コード
 	static final int ColClCd			=	1;	//荷主コード
 	static final int ColLoc			=	2;	//ロケ
-	static final int ColtemCD			=	3;	//商品CD
+	static final int ColItemCD			=	3;	//商品CD
 	static final int ColLot			=	4;	//ロット
 	static final int ColExpDate		=	5;	//賞味期限
 	static final int ColActualDate	=	6;	//入荷日
 	static final int ColAfterQty		=	7;	//調整後在庫
 	static final int ColMsg			=	8;	//調整コメント
 	
-	public static void StockInventryDataArrayEntry(int x,int y,String TgtLoc) {
+	public static void StockInventryDataArrayEntry(int x,int y,final String TgtLoc,String[][] InventoryData) {
 		Object[][] RtStockInventory	= WT100_Stock_30_Inventory.RtStockInventory();
-		if(null==TgtLoc) {TgtLoc="";}
 		
 		A00000_Main.LoginCheck();
 		if(0==SetX) {SetX=100;}
@@ -79,6 +78,13 @@ public class WT100_Stock_31_InventryDataArrayEntry{
 		JScrollPane SPAfterQty		= B100_FrameParts.JScrollPaneSet( 870,120,100,500,TB_AfterQty);		//調整後在庫
 		JScrollPane SPMsg			= B100_FrameParts.JScrollPaneSet( 990,120,100,500,TB_Msg);			//調整コメント
 		
+		TB_WhCd.setBackground(B100_FrameParts.SelectColer("Entry"));		//倉庫コード
+		TB_ClCd.setBackground(B100_FrameParts.SelectColer("Entry"));		//荷主コード
+		TB_Loc.setBackground(B100_FrameParts.SelectColer("Entry"));		//ロケ
+		TB_ItemCD.setBackground(B100_FrameParts.SelectColer("Entry"));		//商品CD
+		TB_Lot.setBackground(B100_FrameParts.SelectColer("Entry"));		//ロット
+		TB_AfterQty.setBackground(B100_FrameParts.SelectColer("Entry"));	//調整後在庫
+		
 		final Object[] EntrySet = {
 							 TB_WhCd		//倉庫コード
 							,TB_ClCd		//荷主コード
@@ -90,7 +96,9 @@ public class WT100_Stock_31_InventryDataArrayEntry{
 							,TB_AfterQty	//調整後在庫
 							,TB_Msg			//調整コメント
 							};
-		
+		if(null!=InventoryData && 0<InventoryData.length) {
+			GetDataSet(EntrySet,InventoryData);
+		}
 		
 		main_fm.add(LB_WhCd);		//倉庫コード
 		main_fm.add(LB_ClCd);		//荷主コード
@@ -101,16 +109,6 @@ public class WT100_Stock_31_InventryDataArrayEntry{
 		main_fm.add(LB_ActualDate);	//入荷日
 		main_fm.add(LB_AfterQty);	//調整後在庫
 		main_fm.add(LB_Msg);		//調整コメント
-		
-		main_fm.add(TB_WhCd);		//倉庫コード
-		main_fm.add(TB_ClCd);		//荷主コード
-		main_fm.add(TB_Loc);		//ロケ
-		main_fm.add(TB_ItemCD);		//商品CD
-		main_fm.add(TB_Lot);		//ロット
-		main_fm.add(TB_ExpDate);	//賞味期限
-		main_fm.add(TB_ActualDate);	//入荷日
-		main_fm.add(TB_AfterQty);	//調整後在庫
-		main_fm.add(TB_Msg);		//調整コメント
 		
 		main_fm.add(SPWhCd);		//倉庫コード
 		main_fm.add(SPClCd);		//荷主コード
@@ -130,22 +128,262 @@ public class WT100_Stock_31_InventryDataArrayEntry{
 		JButton ExcelGetBtn = B100_FrameParts.BtnSet(			150,655,100,20,"Excel取込"		,11);
 		main_fm.add(ExcelGetBtn);
 		
+		//一回全消去ボタン
+		JButton AllClearBtn = B100_FrameParts.BtnSet(			270,655,100,20,"一回全消去"		,11);
+		main_fm.add(AllClearBtn);
+		
 		//棚卸結果反映ボタン
-		JButton InventoryKickBtn = B100_FrameParts.BtnSet(		990,655,100,20,"棚卸結果反映"	,11);
+		JButton InventoryKickBtn = B100_FrameParts.BtnSet(		990,655,100,20,"棚卸結果取込"	,11);
 		main_fm.add(InventoryKickBtn);
 		
 		
 		RenewFg = true;
 		main_fm.setVisible(true);
+		
+		//棚卸結果反映ボタン押下時の挙動
+		InventoryKickBtn.addActionListener(new AbstractAction(){
+			public void actionPerformed(ActionEvent e){
+				if(RenewFg) {
+					RenewFg = false;
+					Object[][] DefinitionRt	= WT100_Stock_30_Inventory.DefinitionRt();
+					
+					String[] GetWhCd		= TB_WhCd.getText().split("\n");		//倉庫コード
+					String[] GetClCd		= TB_ClCd.getText().split("\n");		//荷主コード
+					String[] GetLoc			= TB_Loc.getText().split("\n");			//ロケ
+					String[] GetItemCD		= TB_ItemCD.getText().split("\n");		//商品CD
+					String[] GetLot			= TB_Lot.getText().split("\n");			//ロット
+					String[] GetExpDate		= TB_ExpDate.getText().split("\n");		//賞味期限
+					String[] GetActualDate	= TB_ActualDate.getText().split("\n");	//入荷日
+					String[] GetAfterQty	= TB_AfterQty.getText().split("\n");	//調整後在庫
+					String[] GetMsg			= TB_Msg.getText().split("\n");			//調整コメント
+					
+					int MaxRowCount = 0;
+					if(MaxRowCount<GetWhCd.length){			//倉庫コード
+						MaxRowCount = GetWhCd.length;
+					}
+					if(MaxRowCount<GetClCd.length){			//荷主コード
+						MaxRowCount = GetClCd.length;
+					}
+					if(MaxRowCount<GetLoc.length){			//ロケ
+						MaxRowCount = GetLoc.length;
+					}
+					if(MaxRowCount<GetItemCD.length){		//商品CD
+						MaxRowCount = GetItemCD.length;
+					}
+					if(MaxRowCount<GetLot.length){			//ロット
+						MaxRowCount = GetLot.length;
+					}
+					if(MaxRowCount<GetExpDate.length){		//賞味期限
+						MaxRowCount = GetExpDate.length;
+					}
+					if(MaxRowCount<GetActualDate.length){	//入荷日
+						MaxRowCount = GetActualDate.length;
+					}
+					if(MaxRowCount<GetAfterQty.length){		//調整後在庫
+						MaxRowCount = GetAfterQty.length;
+					}
+					if(MaxRowCount<GetMsg.length){			//調整コメント
+						MaxRowCount = GetMsg.length;
+					}
+					
+					Object[][] CheckData = new Object[MaxRowCount][DefinitionRt.length];
+					
+					for(int i01=0;i01<CheckData.length;i01++) {
+						for(int i02=0;i02<DefinitionRt.length;i02++) {
+							switch((String)DefinitionRt[i02][0]) {
+								case "String":
+									CheckData[i01][i02]	= "";
+									break;
+								case "int":
+									CheckData[i01][i02]	= (int)0;
+									break;
+								case "Float":
+									CheckData[i01][i02]	= (float)0;
+									break;
+								case "Date":
+									CheckData[i01][i02]	= "";
+									break;
+								case "DateTime":
+									CheckData[i01][i02]	= "";
+									break;
+								default:
+									break;
+							}
+						}
+					}
+					for(int i=0;i<GetWhCd.length;i++){			//倉庫コード
+						CheckData[i][(int)DefinitionRt[WT100_Stock_30_Inventory.ColInventoryDataWhCd][3]]	= B100_TextControl.Trim(GetWhCd[i]);
+					}
+					for(int i=0;i<GetClCd.length;i++){			//荷主コード
+						CheckData[i][(int)DefinitionRt[WT100_Stock_30_Inventory.ColInventoryDataClCd][3]]	= B100_TextControl.Trim(GetClCd[i]);
+					}
+					for(int i=0;i<GetLoc.length;i++){			//ロケ
+						CheckData[i][(int)DefinitionRt[WT100_Stock_30_Inventory.ColInventoryDataLoc][3]]	= B100_TextControl.Trim(GetLoc[i]);
+					}
+					for(int i=0;i<GetItemCD.length;i++){		//商品CD
+						CheckData[i][(int)DefinitionRt[WT100_Stock_30_Inventory.ColInventoryDataItemCD][3]]	= B100_TextControl.Trim(GetItemCD[i]);
+					}
+					for(int i=0;i<GetLot.length;i++){			//ロット
+						CheckData[i][(int)DefinitionRt[WT100_Stock_30_Inventory.ColInventoryDataLot][3]]	= B100_TextControl.Trim(GetLot[i]);
+					}
+					for(int i=0;i<GetExpDate.length;i++){		//賞味期限
+						CheckData[i][(int)DefinitionRt[WT100_Stock_30_Inventory.ColInventoryDataExpDate][3]]	= B100_TextControl.TextToDate(GetExpDate[i]);
+					}
+					for(int i=0;i<GetActualDate.length;i++){	//入荷日
+						CheckData[i][(int)DefinitionRt[WT100_Stock_30_Inventory.ColInventoryDataActualDate][3]]	= B100_TextControl.TextToDate(GetActualDate[i]);
+					}
+					for(int i=0;i<GetAfterQty.length;i++){		//調整後在庫
+						CheckData[i][(int)DefinitionRt[WT100_Stock_30_Inventory.ColInventoryDataAfterQty][3]]	= B100_TextControl.TextToInt(GetAfterQty[i]);
+					}
+					for(int i=0;i<GetMsg.length;i++){			//調整コメント
+						CheckData[i][(int)DefinitionRt[WT100_Stock_30_Inventory.ColInventoryDataMsg][3]]	= B100_TextControl.Trim(GetMsg[i]);
+					}
+					
+					int TgtCount = 0;
+					for(int i01=0;i01<CheckData.length;i01++) {
+						boolean CountFg = false;
+						for(int i02=0;i02<DefinitionRt.length;i02++) {
+							switch((String)DefinitionRt[i02][0]) {
+								case "String":
+									if(!"".equals((String)CheckData[i01][i02])){
+										CountFg = true;
+									}
+									break;
+								case "int":
+									if((int)0==(int)CheckData[i01][i02]){
+									}
+									break;
+								case "Float":
+									if((float)0==(float)CheckData[i01][i02]){
+									}
+									break;
+								case "Date":
+									if(!"".equals((String)CheckData[i01][i02])){
+										CountFg = true;
+									}
+									break;
+								case "DateTime":
+									if(!"".equals((String)CheckData[i01][i02])){
+										CountFg = true;
+									}
+									break;
+								default:
+									break;
+							}
+						}
+						if(CountFg) {
+							TgtCount = TgtCount+1;
+						}
+					}
+					
+					Object[][] InventoryData	= new Object[TgtCount][DefinitionRt.length];
+					for(int i01=0;i01<InventoryData.length;i01++) {
+						for(int i02=0;i02<DefinitionRt.length;i02++) {
+							switch((String)DefinitionRt[i02][0]) {
+								case "String":
+									InventoryData[i01][i02]	= "";
+									break;
+								case "int":
+									InventoryData[i01][i02]	= (int)0;
+									break;
+								case "Float":
+									InventoryData[i01][i02]	= (float)0;
+									break;
+								case "Date":
+									InventoryData[i01][i02]	= "";
+									break;
+								case "DateTime":
+									InventoryData[i01][i02]	= "";
+									break;
+								default:
+									break;
+							}
+						}
+					}
+					
+					TgtCount = 0;
+					for(int i01=0;i01<CheckData.length;i01++) {
+						boolean CountFg = false;
+						for(int i02=0;i02<DefinitionRt.length;i02++) {
+							switch((String)DefinitionRt[i02][0]) {
+								case "String":
+									if(!"".equals((String)CheckData[i01][i02])){
+										CountFg = true;
+									}
+									break;
+								case "int":
+									if((int)0==(int)CheckData[i01][i02]){
+									}
+									break;
+								case "Float":
+									if((float)0==(float)CheckData[i01][i02]){
+									}
+									break;
+								case "Date":
+									if(!"".equals((String)CheckData[i01][i02])){
+										CountFg = true;
+									}
+									break;
+								case "DateTime":
+									if(!"".equals((String)CheckData[i01][i02])){
+										CountFg = true;
+									}
+									break;
+								default:
+									break;
+							}
+						}
+						if(CountFg) {
+							for(int i02=0;i02<DefinitionRt.length;i02++) {
+								InventoryData[TgtCount][i02]	= CheckData[i01][i02];
+							}
+							//賞味期限空文字の場合デフォルト値セット
+							if("".equals((String)InventoryData[TgtCount][(int)DefinitionRt[WT100_Stock_30_Inventory.ColInventoryDataExpDate][3]])) {
+								InventoryData[TgtCount][(int)DefinitionRt[WT100_Stock_30_Inventory.ColInventoryDataExpDate][3]] = B100_DefaultVariable.DefaultExpDate;
+							}
+							//入荷実績日空文字の場合デフォルト値セット
+							if("".equals((String)InventoryData[TgtCount][(int)DefinitionRt[WT100_Stock_30_Inventory.ColInventoryDataActualDate][3]])) {
+								InventoryData[TgtCount][(int)DefinitionRt[WT100_Stock_30_Inventory.ColInventoryDataActualDate][3]] = B100_DefaultVariable.DefaultActualDate;
+							}
+							//入荷日管理しない場合入荷実績日デフォルト値
+							if(B100_DefaultVariable.ActualDateUnControl) {
+								InventoryData[TgtCount][(int)DefinitionRt[WT100_Stock_30_Inventory.ColInventoryDataActualDate][3]] = B100_DefaultVariable.DefaultActualDate;
+							}
+							TgtCount = TgtCount+1;
+						}
+					}
+					
+					SetX=main_fm.getX();
+					SetY=main_fm.getY();
+
+					main_fm.setVisible(false);
+					main_fm.dispose();
+					WT100_Stock_30_Inventory.StockInventory(0,0,InventoryData,TgtLoc);
+					RenewFg = true;
+				}
+			}
+		});
+		
+		
 		//CSV取込ボタン押下時の挙動
 		CsvGetBtn.addActionListener(new AbstractAction(){
 			public void actionPerformed(ActionEvent e){
 				if(RenewFg) {
 					RenewFg = false;
+					String MSG = "csvファイル選択";
+					String[] file_type = {".csv"};
+					String file_type_name = "CSVファイル";
+					String Selected = B100_FileSelect.FileSelect(MSG,file_type,file_type_name);
+					if(null!=Selected.toUpperCase() && !Selected.toUpperCase().equals(Selected.replace(".csv".toUpperCase(), ""))) {
+						String TgtLoc	= B100_TextControl.Trim(TB_TgtLoc.getText());
+						
+						SetX=main_fm.getX();
+						SetY=main_fm.getY();
 
-					String[][] GetData = new String[0][0];
-					DataGet(GetData,EntrySet);
-					
+						main_fm.setVisible(false);
+						main_fm.dispose();
+						WT100_Stock_33_InventryDataCsvEntry.StockInventryDataCsvEntry(0,0,TgtLoc,Selected);
+					}
 					RenewFg = true;
 				}
 			}
@@ -156,14 +394,40 @@ public class WT100_Stock_31_InventryDataArrayEntry{
 			public void actionPerformed(ActionEvent e){
 				if(RenewFg) {
 					RenewFg = false;
+					String MSG = "エクセルファイル選択";
+					String[] file_type = {".xlsx"};
+					String file_type_name = "エクセルファイル";
+					String Selected = B100_FileSelect.FileSelect(MSG,file_type,file_type_name);
 					
-					String[][] GetData = new String[0][0];
-					DataGet(GetData,EntrySet);
+					if(null!=Selected && !Selected.equals(Selected.replace(".xlsx", ""))) {
+						String TgtLoc	= B100_TextControl.Trim(TB_TgtLoc.getText());
+						
+						SetX=main_fm.getX();
+						SetY=main_fm.getY();
+
+						main_fm.setVisible(false);
+						main_fm.dispose();
+						WT100_Stock_32_InventryDataExcelEntry.StockInventryDataExcelEntry(0,0,TgtLoc,Selected);
+					}
 					
 					RenewFg = true;
 				}
 			}
 		});
+		
+		//一回全消去ボタン
+		AllClearBtn.addActionListener(new AbstractAction(){
+			public void actionPerformed(ActionEvent e){
+				if(RenewFg) {
+					RenewFg = false;
+					
+					DataClear(EntrySet);
+					
+					RenewFg = true;
+				}
+			}
+		});
+		
 		//EXITボタン押下時の挙動
 		exit_btn.addActionListener(new AbstractAction(){
 			public void actionPerformed(ActionEvent e){
@@ -177,49 +441,52 @@ public class WT100_Stock_31_InventryDataArrayEntry{
 		});
 	}
 	
-	private static void DataGet(String[][] GetData,Object[] EntrySet) {
+	private static void GetDataSet(Object[] EntrySet,String[][] InventoryData) {
+		String GetWhCd			= "";		//倉庫コード
+		String GetClCd			= "";		//荷主コード
+		String GetLoc			= "";		//ロケ
+		String GetItemCD		= "";		//商品CD
+		String GetLot			= "";		//ロット
+		String GetExpDate		= "";		//賞味期限
+		String GetActualDate	= "";		//入荷日
+		String GetAfterQty		= "";		//調整後在庫
+		String GetMsg			= "";		//調整コメント
+		
+		for(int i=0;i<InventoryData.length;i++) {
+			
+			GetWhCd			= GetWhCd 		+ B100_TextControl.Trim(InventoryData[i][ColWhCd])			+"\n";		//倉庫コード
+			GetClCd			= GetClCd 		+ B100_TextControl.Trim(InventoryData[i][ColClCd])			+"\n";		//荷主コード
+			GetLoc			= GetLoc 		+ B100_TextControl.Trim(InventoryData[i][ColLoc])			+"\n";		//ロケ
+			GetItemCD		= GetItemCD 	+ B100_TextControl.Trim(InventoryData[i][ColItemCD])		+"\n";		//商品CD
+			GetLot			= GetLot 		+ B100_TextControl.Trim(InventoryData[i][ColLot])			+"\n";		//ロット
+			GetExpDate		= GetExpDate 	+ B100_TextControl.Trim(InventoryData[i][ColExpDate])		+"\n";		//賞味期限
+			GetActualDate	= GetActualDate + B100_TextControl.Trim(InventoryData[i][ColActualDate])	+"\n";		//入荷日
+			GetAfterQty		= GetAfterQty 	+ B100_TextControl.Trim(InventoryData[i][ColAfterQty])	+"\n";		//調整後在庫
+			GetMsg			= GetMsg 		+ B100_TextControl.Trim(InventoryData[i][ColMsg])			+"\n";		//調整コメント
+			
+		}
+		
+		((JTextArea)EntrySet[ColWhCd]).setText(GetWhCd);				//倉庫コード
+		((JTextArea)EntrySet[ColClCd]).setText(GetClCd);				//荷主コード
+		((JTextArea)EntrySet[ColLoc]).setText(GetLoc);					//ロケ
+		((JTextArea)EntrySet[ColItemCD]).setText(GetItemCD);			//商品CD
+		((JTextArea)EntrySet[ColLot]).setText(GetLot);					//ロット
+		((JTextArea)EntrySet[ColExpDate]).setText(GetExpDate);			//賞味期限
+		((JTextArea)EntrySet[ColActualDate]).setText(GetActualDate);	//入荷日
+		((JTextArea)EntrySet[ColAfterQty]).setText(GetAfterQty);		//調整後在庫
+		((JTextArea)EntrySet[ColMsg]).setText(GetMsg);					//調整コメント
+	}
+	
+	
+	private static void DataClear(Object[] EntrySet) {
 		((JTextArea)EntrySet[ColWhCd]).setText("");		//倉庫コード
 		((JTextArea)EntrySet[ColClCd]).setText("");		//荷主コード
 		((JTextArea)EntrySet[ColLoc]).setText("");			//ロケ
-		((JTextArea)EntrySet[ColtemCD]).setText("");		//商品CD
+		((JTextArea)EntrySet[ColItemCD]).setText("");		//商品CD
 		((JTextArea)EntrySet[ColLot]).setText("");			//ロット
 		((JTextArea)EntrySet[ColExpDate]).setText("");		//賞味期限
 		((JTextArea)EntrySet[ColActualDate]).setText("");	//入荷日
 		((JTextArea)EntrySet[ColAfterQty]).setText("");	//調整後在庫
 		((JTextArea)EntrySet[ColMsg]).setText("");			//調整コメント
-		
-		if(null!=GetData&&0<GetData.length) {
-			String SetWhCd			= "";	//倉庫コード
-			String SetClCd			= "";	//荷主コード
-			String SetLoc			= "";	//ロケ
-			String SettemCD			= "";	//商品CD
-			String SetLot			= "";	//ロット
-			String SetExpDate		= "";	//賞味期限
-			String SetActualDate	= "";	//入荷日
-			String SetAfterQty		= "";	//調整後在庫
-			String SetMsg			= "";	//調整コメント
-			for(int i=0;i<GetData.length;i++) {
-				SetWhCd			= SetWhCd 		+ GetData[i][ColWhCd]			+"\n";		//倉庫コード
-				SetClCd			= SetClCd		+ GetData[i][ColClCd]			+"\n";		//荷主コード
-				SetLoc			= SetLoc 		+ GetData[i][ColLoc]			+"\n";		//ロケ
-				SettemCD		= SettemCD 		+ GetData[i][ColtemCD]			+"\n";		//商品CD
-				SetLot			= SetLot 		+ GetData[i][ColLot]			+"\n";		//ロット
-				SetExpDate		= SetExpDate 	+ GetData[i][ColExpDate]		+"\n";		//賞味期限
-				SetActualDate	= SetActualDate	+ GetData[i][ColActualDate]	+"\n";		//入荷日
-				SetAfterQty		= SetAfterQty 	+ GetData[i][ColAfterQty]		+"\n";		//調整後在庫
-				SetMsg			= SetMsg 		+ GetData[i][ColMsg]			+"\n";		//調整コメント
-			}
-			((JTextArea)EntrySet[ColWhCd]).setText(SetWhCd);				//倉庫コード
-			((JTextArea)EntrySet[ColClCd]).setText(SetClCd);				//荷主コード
-			((JTextArea)EntrySet[ColLoc]).setText(SetLoc);					//ロケ
-			((JTextArea)EntrySet[ColtemCD]).setText(SettemCD);				//商品CD
-			((JTextArea)EntrySet[ColLot]).setText(SetLot);					//ロット
-			((JTextArea)EntrySet[ColExpDate]).setText(SetExpDate);			//賞味期限
-			((JTextArea)EntrySet[ColActualDate]).setText(SetActualDate);	//入荷日
-			((JTextArea)EntrySet[ColAfterQty]).setText(SetAfterQty);		//調整後在庫
-			((JTextArea)EntrySet[ColMsg]).setText(SetMsg);					//調整コメント
-		}
 	}
-	
-	
 }

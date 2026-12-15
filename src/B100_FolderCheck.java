@@ -117,10 +117,13 @@ public class B100_FolderCheck{
 		//バックアップフォルダにファイル移動
 		File file1 = new File(FP+"/"+FN);
         File file2 = new File(BFP+"/"+FN);
+        
         try {
             file1.renameTo(file2);
         } catch (SecurityException e) {
+        	System.out.println(e);
         } catch (NullPointerException e) {
+        	System.out.println(e);
         }
 
 		//FNファイル名最終から"."の位置を特定し拡張子を取得
@@ -158,7 +161,7 @@ public class B100_FolderCheck{
 		String FileName 	= FILENAME(SelectedFile);
 		String FldPath 		= FILE_FLD(SelectedFile);
 		String BkFldPath 	= FldPath+"\\BK";
-		FLD_CHECK(BkFldPath);
+		FLD_CHECK(BkFldPath);		
 		
 		FILE_BACKUP(FldPath,BkFldPath,FileName);
 	}
