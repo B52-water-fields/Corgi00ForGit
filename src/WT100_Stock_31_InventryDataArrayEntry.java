@@ -199,21 +199,26 @@ public class WT100_Stock_31_InventryDataArrayEntry{
 			String SetAfterQty		= "";	//調整後在庫
 			String SetMsg			= "";	//調整コメント
 			for(int i=0;i<GetData.length;i++) {
-				/*
-				SetWhCd	= SetWhCd + GetData[i][ColWhCd]+"\n";		//倉庫コード
-				SetClCd	=  + GetData[i][ColClCd];		//荷主コード
-				SetLoc	=  + GetData[i][ColLoc];			//ロケ
-				SettemCD	=  + GetData[i][ColtemCD];		//商品CD
-				SetLot	=  + GetData[i][ColLot];			//ロット
-				SetExpDate	=  + GetData[i][ColExpDate];		//賞味期限
-				SetActualDate	=  + GetData[i][ColActualDate];	//入荷日
-				SetAfterQty	=  + GetData[i][ColAfterQty];	//調整後在庫
-				SetMsg	=  + GetData[i][ColMsg]			//調整コメント
-				*/
+				SetWhCd			= SetWhCd 		+ GetData[i][ColWhCd]			+"\n";		//倉庫コード
+				SetClCd			= SetClCd		+ GetData[i][ColClCd]			+"\n";		//荷主コード
+				SetLoc			= SetLoc 		+ GetData[i][ColLoc]			+"\n";		//ロケ
+				SettemCD		= SettemCD 		+ GetData[i][ColtemCD]			+"\n";		//商品CD
+				SetLot			= SetLot 		+ GetData[i][ColLot]			+"\n";		//ロット
+				SetExpDate		= SetExpDate 	+ GetData[i][ColExpDate]		+"\n";		//賞味期限
+				SetActualDate	= SetActualDate	+ GetData[i][ColActualDate]	+"\n";		//入荷日
+				SetAfterQty		= SetAfterQty 	+ GetData[i][ColAfterQty]		+"\n";		//調整後在庫
+				SetMsg			= SetMsg 		+ GetData[i][ColMsg]			+"\n";		//調整コメント
 			}
+			((JTextArea)EntrySet[ColWhCd]).setText(SetWhCd);				//倉庫コード
+			((JTextArea)EntrySet[ColClCd]).setText(SetClCd);				//荷主コード
+			((JTextArea)EntrySet[ColLoc]).setText(SetLoc);					//ロケ
+			((JTextArea)EntrySet[ColtemCD]).setText(SettemCD);				//商品CD
+			((JTextArea)EntrySet[ColLot]).setText(SetLot);					//ロット
+			((JTextArea)EntrySet[ColExpDate]).setText(SetExpDate);			//賞味期限
+			((JTextArea)EntrySet[ColActualDate]).setText(SetActualDate);	//入荷日
+			((JTextArea)EntrySet[ColAfterQty]).setText(SetAfterQty);		//調整後在庫
+			((JTextArea)EntrySet[ColMsg]).setText(SetMsg);					//調整コメント
 		}
-		
-		
 	}
 	
 	
