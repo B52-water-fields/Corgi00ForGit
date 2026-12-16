@@ -410,13 +410,74 @@ public class WM100_CourseDeliveryMst_00_Search{
 				}
 			}
 		});
+		
+		//修正ボタン押下時の挙動
+		RenewBtn.addActionListener(new AbstractAction(){
+			public void actionPerformed(ActionEvent e){
+				if(RenewFg) {
+					RenewFg = false;
+					boolean KickFg = false;
+					String WhCd			= "";
+					String CourseGpCd	= "";
+					String CourseCd		= "";
+					String DeliCd		= "";
+					
+					int row_count = MainFmTableModel.getRowCount();
+					Boolean setBL=Boolean.valueOf(false);
+					for(int i=0;i<row_count;i++){
+						if((boolean)MainFmTableModel.getValueAt(i, 0)) {
+							KickFg = true;
+							WhCd		= ""+MainFmTableModel.getValueAt(i, 1+M100_CourseDeliveryMSTRt.ColWhCd);
+							CourseGpCd	= ""+MainFmTableModel.getValueAt(i, 1+M100_CourseDeliveryMSTRt.ColCourseGpCd);
+							CourseCd	= ""+MainFmTableModel.getValueAt(i, 1+M100_CourseDeliveryMSTRt.ColCourseCd);
+							DeliCd		= ""+MainFmTableModel.getValueAt(i, 1+M100_CourseDeliveryMSTRt.ColDeliCd);
+							
+						}
+					}
+					if(KickFg) {
+						SetX=main_fm.getX();
+						SetY=main_fm.getY();
+
+						main_fm.setVisible(false);
+						main_fm.dispose();
+						WM100_CourseDeliveryMst_01_RenewAndCreate.CourseDeliveryMstRenewAndCreate(0,0,WhCd,CourseGpCd,CourseCd,DeliCd);
+					}
+					
+					RenewFg = true;
+				}
+			}
+		});
+		
+		//新規登録ボタン押下時の挙動
+		CreateBtn.addActionListener(new AbstractAction(){
+			public void actionPerformed(ActionEvent e){
+				if(RenewFg) {
+					RenewFg = false;
+					
+					String WhCd			= "";
+					String CourseGpCd	= "";
+					String CourseCd		= "";
+					String DeliCd		= "";
+					
+					SetX=main_fm.getX();
+					SetY=main_fm.getY();
+
+					main_fm.setVisible(false);
+					main_fm.dispose();
+					
+					WM100_CourseDeliveryMst_01_RenewAndCreate.CourseDeliveryMstRenewAndCreate(0,0,WhCd,CourseGpCd,CourseCd,DeliCd);
+					
+					RenewFg = true;
+				}
+			}
+		});
 
 		//チェックボックス操作時の挙動
 		MainFmTableModel.addTableModelListener(new TableModelListener(){
 			public void tableChanged(TableModelEvent e){
 				if(RenewFg) {
 					RenewFg = false;
-					int row_count = tb01.getRowCount();
+					int row_count = MainFmTableModel.getRowCount();
 					Boolean setBL=Boolean.valueOf(false);
 					for(int i=0;i<row_count;i++){
 						if(i!=e.getFirstRow()){
