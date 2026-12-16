@@ -4,6 +4,7 @@ import javax.swing.AbstractAction;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 import javax.swing.JTextField;
@@ -78,8 +79,6 @@ public class WT100_Stock_31_InventryDataArrayEntry{
 		JScrollPane SPAfterQty		= B100_FrameParts.JScrollPaneSet( 870,120,100,500,TB_AfterQty);		//調整後在庫
 		JScrollPane SPMsg			= B100_FrameParts.JScrollPaneSet( 990,120,100,500,TB_Msg);			//調整コメント
 		
-		TB_WhCd.setBackground(B100_FrameParts.SelectColer("Entry"));		//倉庫コード
-		TB_ClCd.setBackground(B100_FrameParts.SelectColer("Entry"));		//荷主コード
 		TB_Loc.setBackground(B100_FrameParts.SelectColer("Entry"));		//ロケ
 		TB_ItemCD.setBackground(B100_FrameParts.SelectColer("Entry"));		//商品CD
 		TB_Lot.setBackground(B100_FrameParts.SelectColer("Entry"));		//ロット
@@ -337,6 +336,15 @@ public class WT100_Stock_31_InventryDataArrayEntry{
 							for(int i02=0;i02<DefinitionRt.length;i02++) {
 								InventoryData[TgtCount][i02]	= CheckData[i01][i02];
 							}
+							//倉庫コード空白の場合ログイン中倉庫
+							if("".equals((String)InventoryData[TgtCount][(int)DefinitionRt[WT100_Stock_30_Inventory.ColInventoryDataWhCd][3]])) {
+								InventoryData[TgtCount][(int)DefinitionRt[WT100_Stock_30_Inventory.ColInventoryDataWhCd][3]] = A00000_Main.ClWh;
+							}
+							//荷主コード空白の場合ログイン中荷主
+							if("".equals((String)InventoryData[TgtCount][(int)DefinitionRt[WT100_Stock_30_Inventory.ColInventoryDataClCd][3]])) {
+								InventoryData[TgtCount][(int)DefinitionRt[WT100_Stock_30_Inventory.ColInventoryDataClCd][3]] = A00000_Main.ClCd;
+							}
+							
 							//賞味期限空文字の場合デフォルト値セット
 							if("".equals((String)InventoryData[TgtCount][(int)DefinitionRt[WT100_Stock_30_Inventory.ColInventoryDataExpDate][3]])) {
 								InventoryData[TgtCount][(int)DefinitionRt[WT100_Stock_30_Inventory.ColInventoryDataExpDate][3]] = B100_DefaultVariable.DefaultExpDate;
@@ -353,12 +361,29 @@ public class WT100_Stock_31_InventryDataArrayEntry{
 						}
 					}
 					
-					SetX=main_fm.getX();
-					SetY=main_fm.getY();
-
-					main_fm.setVisible(false);
-					main_fm.dispose();
-					WT100_Stock_30_Inventory.StockInventory(0,0,InventoryData,TgtLoc);
+					String GetTgtLoc	= B100_TextControl.Trim(TB_TgtLoc.getText());
+					boolean KickFg = false;
+					if("".equals(GetTgtLoc)) {
+						int option = JOptionPane.showConfirmDialog(null, "棚卸対象ロケが全棚なんだけど‥いいんだよね？\nこのデータにない在庫はゼロ扱いになるよ\n"
+								,"更新確認", 
+								JOptionPane.YES_NO_OPTION,JOptionPane.WARNING_MESSAGE);
+						KickFg = false;
+						if (option == JOptionPane.YES_OPTION){
+							KickFg = true;
+						}else {
+						
+						}
+					}else {
+						KickFg = true;
+					}
+					if(KickFg) {
+						SetX=main_fm.getX();
+						SetY=main_fm.getY();
+	
+						main_fm.setVisible(false);
+						main_fm.dispose();
+						WT100_Stock_30_Inventory.StockInventory(0,0,InventoryData,GetTgtLoc);
+					}
 					RenewFg = true;
 				}
 			}
@@ -374,7 +399,7 @@ public class WT100_Stock_31_InventryDataArrayEntry{
 					String[] file_type = {".csv"};
 					String file_type_name = "CSVファイル";
 					String Selected = B100_FileSelect.FileSelect(MSG,file_type,file_type_name);
-					if(null!=Selected.toUpperCase() && !Selected.toUpperCase().equals(Selected.replace(".csv".toUpperCase(), ""))) {
+					if(null!=Selected && Selected.toUpperCase().endsWith(".CSV")) {
 						String TgtLoc	= B100_TextControl.Trim(TB_TgtLoc.getText());
 						
 						SetX=main_fm.getX();
@@ -399,7 +424,7 @@ public class WT100_Stock_31_InventryDataArrayEntry{
 					String file_type_name = "エクセルファイル";
 					String Selected = B100_FileSelect.FileSelect(MSG,file_type,file_type_name);
 					
-					if(null!=Selected && !Selected.equals(Selected.replace(".xlsx", ""))) {
+					if(null!=Selected && Selected.toUpperCase().endsWith(".XLSX")) {
 						String TgtLoc	= B100_TextControl.Trim(TB_TgtLoc.getText());
 						
 						SetX=main_fm.getX();

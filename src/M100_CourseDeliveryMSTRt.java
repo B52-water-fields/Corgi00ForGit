@@ -4,6 +4,79 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 
 public class M100_CourseDeliveryMSTRt{
+	/*
+	コピペ用
+	ArrayList<String> SearchWhCd				= new ArrayList<String>();
+	ArrayList<String> SearchWHName				= new ArrayList<String>();
+	ArrayList<String> SearchCourseGpCd			= new ArrayList<String>();
+	ArrayList<String> SearchCourseGpName		= new ArrayList<String>();
+	ArrayList<String> SearchCourseCd			= new ArrayList<String>();
+	ArrayList<String> SearchCourseName			= new ArrayList<String>();
+	ArrayList<String> SearchDeliCd				= new ArrayList<String>();
+	ArrayList<String> SearchDeliName			= new ArrayList<String>();
+	ArrayList<Integer> SearchCourseOrderMin		= new ArrayList<Integer>();
+	ArrayList<Integer> SearchCourseOrderMax		= new ArrayList<Integer>();
+	ArrayList<String> SearchDriverWhCd			= new ArrayList<String>();
+	ArrayList<String> SearchDriverWhName		= new ArrayList<String>();
+	ArrayList<String> SearchDriverCompanyCd		= new ArrayList<String>();
+	ArrayList<String> SearchDriverCompanyName	= new ArrayList<String>();
+	ArrayList<String> SearchDriverCd			= new ArrayList<String>();
+	ArrayList<String> SearchDriverName			= new ArrayList<String>();
+	ArrayList<Integer> SearchSetBinNo			= new ArrayList<Integer>();
+	ArrayList<String> SearchEntryDateStr		= new ArrayList<String>();
+	ArrayList<String> SearchEntryDateEnd		= new ArrayList<String>();
+	ArrayList<String> SearchUpdateDateStr		= new ArrayList<String>();
+	ArrayList<String> SearchUpdateDateEnd		= new ArrayList<String>();
+	boolean AllSearch	 = false;
+	
+	Object[][] CourseDeliveryMSTRt	= M100_CourseDeliveryMSTRt.CourseDeliveryMSTRt(
+								SearchWhCd
+								,SearchWHName
+								,SearchCourseGpCd
+								,SearchCourseGpName
+								,SearchCourseCd
+								,SearchCourseName
+								,SearchDeliCd
+								,SearchDeliName
+								,SearchCourseOrderMin
+								,SearchCourseOrderMax
+								,SearchDriverWhCd
+								,SearchDriverWhName
+								,SearchDriverCompanyCd
+								,SearchDriverCompanyName
+								,SearchDriverCd
+								,SearchDriverName
+								,SearchSetBinNo
+								,SearchEntryDateStr
+								,SearchEntryDateEnd
+								,SearchUpdateDateStr
+								,SearchUpdateDateEnd
+								,AllSearch
+								);
+								
+	String GetWhCd					= (String)CourseDeliveryMSTRt[i][M100_CourseDeliveryMSTRt.ColWhCd];					//出発倉庫コード
+	String GetWHName				= (String)CourseDeliveryMSTRt[i][M100_CourseDeliveryMSTRt.ColWHName];				//出荷倉庫名
+	String GetCourseGpCd			= (String)CourseDeliveryMSTRt[i][M100_CourseDeliveryMSTRt.ColCourseGpCd];			//コースグループCD
+	String GetCourseGpName			= (String)CourseDeliveryMSTRt[i][M100_CourseDeliveryMSTRt.ColCourseGpName];			//コースグループ名
+	String GetCourseCd				= (String)CourseDeliveryMSTRt[i][M100_CourseDeliveryMSTRt.ColCourseCd];				//コースCd
+	String GetCourseName			= (String)CourseDeliveryMSTRt[i][M100_CourseDeliveryMSTRt.ColCourseName];			//コース名
+	String GetDeliCd				= (String)CourseDeliveryMSTRt[i][M100_CourseDeliveryMSTRt.ColDeliCd];				//届先Cd
+	String GetDeliName				= (String)CourseDeliveryMSTRt[i][M100_CourseDeliveryMSTRt.ColDeliName];				//届先名
+	String GetDriverWhCd			= (String)CourseDeliveryMSTRt[i][M100_CourseDeliveryMSTRt.ColDriverWhCd];			//乗務員所属倉庫CD
+	String GetDriverWhName			= (String)CourseDeliveryMSTRt[i][M100_CourseDeliveryMSTRt.ColDriverWhName];			//乗務員倉庫倉庫名
+	String GetDriverCompanyCd		= (String)CourseDeliveryMSTRt[i][M100_CourseDeliveryMSTRt.ColDriverCompanyCd];		//運送会社CD
+	String GetDriverCompanyName		= (String)CourseDeliveryMSTRt[i][M100_CourseDeliveryMSTRt.ColDriverCompanyName];	//運送会社名
+	String GetDriverCd				= (String)CourseDeliveryMSTRt[i][M100_CourseDeliveryMSTRt.ColDriverCd];				//乗務員CD
+	String GetDriverName			= (String)CourseDeliveryMSTRt[i][M100_CourseDeliveryMSTRt.ColDriverName];			//乗務員名
+	int GetSetBinNo					= (int)CourseDeliveryMSTRt[i][M100_CourseDeliveryMSTRt.ColSetBinNo];				//二次配車便NO
+	int GetOnePitOneDeliveryFg		= (int)CourseDeliveryMSTRt[i][M100_CourseDeliveryMSTRt.ColOnePitOneDeliveryFg];		//ピット割付フラグ
+	String GetEntryDate				= (String)CourseDeliveryMSTRt[i][M100_CourseDeliveryMSTRt.ColEntryDate];			//登録日
+	String GetUpdateDate			= (String)CourseDeliveryMSTRt[i][M100_CourseDeliveryMSTRt.ColUpdateDate];			//更新日
+	String GetEntryUser				= (String)CourseDeliveryMSTRt[i][M100_CourseDeliveryMSTRt.ColEntryUser];			//登録者
+	String GetUpdateUser			= (String)CourseDeliveryMSTRt[i][M100_CourseDeliveryMSTRt.ColUpdateUser];			//更新者
+	int GetCourseOrder				= (int)CourseDeliveryMSTRt[i][M100_CourseDeliveryMSTRt.ColCourseOrder];				//コース配送順序
+	
+	*/
 	
 	static final int ColWhCd							=  0;
 	static final int ColWHName							=  1;

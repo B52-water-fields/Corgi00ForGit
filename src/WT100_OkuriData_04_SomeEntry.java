@@ -182,7 +182,7 @@ public class WT100_OkuriData_04_SomeEntry{
 				if(RowCount<ArrayHdCom.length		) {RowCount = ArrayHdCom.length;}
 				if(RowCount<ArrayMsCom.length		) {RowCount = ArrayMsCom.length;}
 				
-				String[][] SetData = new String[RowCount][WT100_ArrivalPlan_05_ArrayEntrySourceDataView.RtArrivalPlanArrayEntrySourceDataView().length];
+				String[][] SetData = new String[RowCount][WT100_OkuriData_05_ArrayEntrySourceDataView.RtOkuriDataArrayEntrySourceDataView().length];
 				for(int i=0;i<RowCount;i++) {
 					SetData[i][WT100_OkuriData_05_ArrayEntrySourceDataView.ColClCd]			= GetClCd;
 					SetData[i][WT100_OkuriData_05_ArrayEntrySourceDataView.ColInvoiceWhCd]	= GetClWh;
