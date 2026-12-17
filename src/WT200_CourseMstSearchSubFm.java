@@ -26,7 +26,7 @@ public class WT200_CourseMstSearchSubFm{
 	static final int RtJTable				= 2;
 	static final int EntryBtn				= 3;
 	
-	public static Object[] CourseMstSearchSubFm(int x,int y,String BackGroundColor) {
+	public static Object[] CourseMstSearchSubFm(int x,int y,String WhCd,String CourseGpCd,String BackGroundColor) {
 		RenewFg=false;
 		
 		final JFrame Course_fm 	= B100_FrameParts.FrameCreate(x+10,y+10,800,750,"Corgi00コースグループ検索　WT200_CourseGpMstSearchSubFm",BackGroundColor);
@@ -56,6 +56,17 @@ public class WT200_CourseMstSearchSubFm{
 		JLabel LB2_SearchCourseCd		= B100_FrameParts.JLabelSet(		250,100, 60,20,B100_DefaultVariable.SearchExact		,	11,0);
 		JLabel LB2_SearchCourseName		= B100_FrameParts.JLabelSet(		250,125, 60,20,B100_DefaultVariable.SearchPartial		,	11,0);
 		
+		TB_SearchWhCd.setSelectedIndex(B100_ArrayListControl.ArryListGetRow(B100_DefaultVariable.SearchWhList[1],A00000_Main.ClWh,true));
+		
+		if(null!=WhCd && !"".equals(WhCd)) {
+			TB_SearchWhCd.setSelectedIndex(B100_ArrayListControl.ArryListGetRow(B100_DefaultVariable.SearchWhList[1],WhCd,true));
+			TB_SearchWhCd.setEnabled(false);
+		}
+		if(null!=CourseGpCd && !"".equals(CourseGpCd)) {
+			TB_SearchCourseGpCd.setText(CourseGpCd);
+			TB_SearchCourseGpCd.setEnabled(false);
+			TB_SearchCourseGpName.setEnabled(false);
+		}
 		JButton CourseSearchKickBtn			= B100_FrameParts.BtnSet(		 320,125,100,20,"検索",11);
 		
 		Course_fm.add(LB_SearchWhCd);
@@ -64,7 +75,7 @@ public class WT200_CourseMstSearchSubFm{
 		Course_fm.add(LB_SearchCourseCd);
 		Course_fm.add(LB_SearchCourseName);
 		
-		Course_fm.add(LB_SearchWhCd);
+		Course_fm.add(TB_SearchWhCd);
 		Course_fm.add(TB_SearchCourseGpCd);
 		Course_fm.add(TB_SearchCourseGpName);
 		Course_fm.add(TB_SearchCourseCd);

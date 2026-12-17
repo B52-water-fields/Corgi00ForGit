@@ -69,6 +69,7 @@ public class WT100_ShipPlovision{
 		if(null==TgtClCd||"".equals(TgtClCd)) {TgtClCd=A00000_Main.ClCd;}
 		
 		if(null!=TgtOkurino && 0<TgtOkurino.size()) {
+			TgtOkurino	= B100_ArrayListControl.ArryListStringUniqueList(TgtOkurino);
 			ShipPlovisionMain(TgtWhCd,TgtClCd,TgtOkurino);
 		}
 		
@@ -78,7 +79,7 @@ public class WT100_ShipPlovision{
 	public static Object[][] ShipPlovisionMain(String TgtWhCd,String TgtClCd,ArrayList<String> TgtOkurino) {
 		Object[][] Rt = new Object[0][RtShipPlovision().length];
 		
-		if(null!=TgtOkurino && 0<TgtOkurino.size()) {
+		if(null!=TgtOkurino && 0<TgtOkurino.size()) {			
 			Rt= WmsStatusCheck(TgtWhCd,TgtClCd,TgtOkurino);
 			ArrayList<String> TgtPlanDateList	= new ArrayList<String>();
 			ArrayList<Integer> TgtPlanDateCount	= new ArrayList<Integer>();

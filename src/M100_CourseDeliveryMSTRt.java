@@ -75,6 +75,10 @@ public class M100_CourseDeliveryMSTRt{
 	String GetEntryUser				= (String)CourseDeliveryMSTRt[i][M100_CourseDeliveryMSTRt.ColEntryUser];			//登録者
 	String GetUpdateUser			= (String)CourseDeliveryMSTRt[i][M100_CourseDeliveryMSTRt.ColUpdateUser];			//更新者
 	int GetCourseOrder				= (int)CourseDeliveryMSTRt[i][M100_CourseDeliveryMSTRt.ColCourseOrder];				//コース配送順序
+	String GetDeliAdd01				= (String)CourseDeliveryMSTRt[i][M100_CourseDeliveryMSTRt.ColDeliAdd01];			//届先住所01
+	String GetDeliAdd02				= (String)CourseDeliveryMSTRt[i][M100_CourseDeliveryMSTRt.ColDeliAdd02];			//届先住所02
+	String GetDeliAdd03				= (String)CourseDeliveryMSTRt[i][M100_CourseDeliveryMSTRt.ColDeliAdd03];			//届先住所03
+	
 	
 	*/
 	
@@ -99,6 +103,9 @@ public class M100_CourseDeliveryMSTRt{
 	static final int ColEntryUser						= 18;
 	static final int ColUpdateUser					= 19;
 	static final int ColCourseOrder					= 20;
+	static final int ColDeliAdd01						= 21;
+	static final int ColDeliAdd02						= 22;
+	static final int ColDeliAdd03						= 23;
 	
 	static final int ColSearchWhCd					=  0;
 	static final int ColSearchWHName					=  1;
@@ -145,6 +152,9 @@ public class M100_CourseDeliveryMSTRt{
 						,{"EntryUser"				,ColEntryUser				,"String"		,"登録者"				,""		}
 						,{"UpdateUser"				,ColUpdateUser			,"String"		,"更新者"				,""		}
 						,{"CourseOrder"				,ColCourseOrder			,"int"			,"コース配送順序"		,""		}
+						,{"DeliAdd01"				,ColDeliAdd01				,"String"		,"届先住所01"			,""		}
+						,{"DeliAdd02"				,ColDeliAdd02				,"String"		,"届先住所02"			,""		}
+						,{"DeliAdd03"				,ColDeliAdd03				,"String"		,"届先住所03"			,""		}
 						};
 		
 		RtCourseDeliveryMSTRt = B100_LanguageControl.RtControl(RtCourseDeliveryMSTRt);
@@ -418,7 +428,12 @@ public class M100_CourseDeliveryMSTRt{
 				+"(KM0124_CourseDeliveryMST.CourseCd) as CourseCd,\n"
 				+"max(KM0123_CourseMST.CourseName) as CourseName,\n"
 				+"(KM0124_CourseDeliveryMST.DeliCd) as DeliCd,\n"
+				
 				+"max(KM0040_DELIVERYMST.DEName01) as DeliName,\n"
+				+"max(KM0040_DELIVERYMST.Add01) as DeliAdd01,\n"
+				+"max(KM0040_DELIVERYMST.Add02) as DeliAdd02,\n"
+				+"max(KM0040_DELIVERYMST.Add03) as DeliAdd03,\n"
+				
 				+"max(KM0124_CourseDeliveryMST.EntryDate) as EntryDate,\n"
 				+"max(KM0124_CourseDeliveryMST.UpdateDate) as UpdateDate,\n"
 				+"max(KM0124_CourseDeliveryMST.EntryUser) as EntryUser,\n"
