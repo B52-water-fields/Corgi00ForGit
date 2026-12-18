@@ -147,8 +147,8 @@ public class M100_CourseDeliveryMSTRt{
 						,{"DriverName"				,ColDriverName			,"String"		,"乗務員名"				,""		}
 						,{"SetBinNo"				,ColSetBinNo				,"int"			,"二次配車便NO"			,""		}
 						,{"OnePitOneDeliveryFg"		,ColOnePitOneDeliveryFg	,"int"			,"ピット割付フラグ"		,""		}
-						,{"EntryDate"				,ColEntryDate				,"String"		,"登録日"				,""		}
-						,{"UpdateDate"				,ColUpdateDate			,"String"		,"更新日"				,""		}
+						,{"EntryDate"				,ColEntryDate				,"DateTime"		,"登録日"				,""		}
+						,{"UpdateDate"				,ColUpdateDate			,"DateTime"		,"更新日"				,""		}
 						,{"EntryUser"				,ColEntryUser				,"String"		,"登録者"				,""		}
 						,{"UpdateUser"				,ColUpdateUser			,"String"		,"更新者"				,""		}
 						,{"CourseOrder"				,ColCourseOrder			,"int"			,"コース配送順序"		,""		}
@@ -182,8 +182,8 @@ public class M100_CourseDeliveryMSTRt{
 					,{"String"		,null	,"Exact"			,ColSearchDriverName				,""													,"乗務員名"				,""		}
 					,{"int"			,null	,"Exact"			,ColSearchSetBinNo				,""													,"二次配車便NO"			,""		}
 					,{"DateTime"	,null	,"RangeStr"			,ColSearchEntryDateStr			,""													,"登録日"				,"開始"	}
-					,{"DateTime"	,null	,"RangeStr"			,ColSearchEntryDateEnd			,""													,"登録日"				,"終了"	}
-				 	,{"DateTime"	,null	,"RangeEnd"			,ColSearchUpdateDateStr			,""													,"更新日"				,"開始"	}
+					,{"DateTime"	,null	,"RangeEnd"			,ColSearchEntryDateEnd			,""													,"登録日"				,"終了"	}
+				 	,{"DateTime"	,null	,"RangeStr"			,ColSearchUpdateDateStr			,""													,"更新日"				,"開始"	}
 				 	,{"DateTime"	,null	,"RangeEnd"			,ColSearchUpdateDateEnd			,""													,"更新日"				,"終了"	}
 					};		
 		

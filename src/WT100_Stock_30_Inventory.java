@@ -549,7 +549,7 @@ public class WT100_Stock_30_Inventory{
 					if(KickFg) {
 						if(null!=StockUnHitRow && 0<StockUnHitRow.size() && NoMsStockZero.isSelected()) {
 							int option = JOptionPane.showConfirmDialog(null, "ここに表示されていない在庫をゼロにしようとしてるのだけど\n"
-																					+ "一回全部表示するので確認しませんか？\n"
+																					+ "Yesを押して一回全部表示するので確認しませんか？\n"
 																					+ "深呼吸して確認した方がいいと思うの","更新確認", JOptionPane.YES_NO_OPTION,
 								      JOptionPane.WARNING_MESSAGE);
 							KickFg = false;

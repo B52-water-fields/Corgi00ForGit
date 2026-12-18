@@ -102,8 +102,8 @@ public class WM100_Course_00_Search{
 		TB_SearchWhCd.setSelectedIndex(B100_ArrayListControl.ArryListGetRow(B100_DefaultVariable.SearchWhList[1],A00000_Main.ClWh,true));
 		
 		//検索・条件クリア
-        JButton SearchBtn       = B100_FrameParts.BtnSet(970,150,100,20,"検索",11);
-        JButton SearchCrearBtn  = B100_FrameParts.BtnSet(750,150,100,20,"条件クリア",10);
+        JButton SearchBtn       = B100_FrameParts.BtnSet(750,150,100,20,"検索",11);
+        JButton SearchCrearBtn  = B100_FrameParts.BtnSet(750,100,100,20,"条件クリア",10);
         
         PN_Search.add(SearchBtn);
         PN_Search.add(SearchCrearBtn);
