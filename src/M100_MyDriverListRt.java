@@ -63,21 +63,21 @@ public class M100_MyDriverListRt{
 	
 	static final int ColMyDriverListCd				=  0;
 	static final int ColMyDriverListName				=  1;
-	static final int ColUseWHCD						=  2;
-	static final int ColUseWHName						=  3;
-	static final int ColUseShippingCompanyCd			=  4;
-	static final int ColUseShippingCompanyName		=  5;
-	static final int ColUseUserCd						=  6;
-	static final int ColUseUserName					=  7;
-	static final int ColMyDriverCd					=  8;
-	static final int ColDriverWHCD					=  9;
-	static final int ColDriverWHName					= 10;
-	static final int ColDriverShippingCompanyCd		= 11;
-	static final int ColDriverShippingCompanyName	= 12;
-	static final int ColDriverUserCd					= 13;
-	static final int ColDriverUserName				= 14;
-	static final int ColDriverCallName				= 15;
-	static final int ColSetBinNo						= 16;
+	static final int ColMyDriverCd					=  2;
+	static final int ColDriverCallName				=  3;
+	static final int ColDriverUserCd					=  4;
+	static final int ColDriverUserName				=  5;
+	static final int ColSetBinNo						=  6;
+	static final int ColDriverWHCD					=  7;
+	static final int ColDriverWHName					=  8;
+	static final int ColDriverShippingCompanyCd		=  9;
+	static final int ColDriverShippingCompanyName	= 10;
+	static final int ColUseWHCD						= 11;
+	static final int ColUseWHName						= 12;
+	static final int ColUseShippingCompanyCd			= 13;
+	static final int ColUseShippingCompanyName		= 14;
+	static final int ColUseUserCd						= 15;
+	static final int ColUseUserName					= 16;
 	static final int ColEntryDate						= 17;
 	static final int ColUpdateDate					= 18;
 	static final int ColEntryUser						= 19;
@@ -445,7 +445,7 @@ Object[][] Definition = DefinitionRt();
 				
 				+ " from "+A00000_Main.MySqlDefaultSchemaNYANKO+".KM0126_MyDriverList \n"
 				+ " left outer join "+A00000_Main.MySqlDefaultSchemaNYANKO+".KM0125_MyDriverMST "
-				+ " on(KM0125_MyDriverMST.MyDriverListCd=KM0125_MyDriverMST.MyDriverListCd)\n"
+				+ " on(KM0126_MyDriverList.MyDriverListCd=KM0125_MyDriverMST.MyDriverListCd)\n"
 				
 				+ " left outer join "+A00000_Main.MySqlDefaultSchemaNYANKO+".KM0010_WHMST BossWh"
 				+ " on(KM0125_MyDriverMST.UseWHCD = "+"BossWh.WHCD)\n"
@@ -683,8 +683,8 @@ Object[][] Definition = DefinitionRt();
 			sql = sql +")\n";
 		}
 		
-		sql = sql + " order by KM0125_MyDriverMST.UseWHCD,KM0125_MyDriverMST.UseShippingCompanyCd,KM0125_MyDriverMST.UseUserCd,KM0126_MyDriverList.MyDriverListCd,KM0126_MyDriverList.DriverWHCD,KM0126_MyDriverList.DriverShippingCompanyCd,KM0126_MyDriverList.DriverUserCd";
-		
+		sql = sql + " order by KM0125_MyDriverMST.UseWHCD,KM0125_MyDriverMST.UseShippingCompanyCd,KM0125_MyDriverMST.UseUserCd,KM0126_MyDriverList.MyDriverListCd,KM0126_MyDriverList.MyDriverCd";
+		//System.out.println(sql);
 		if(SearchKick) {
 			A100_DbConnect.DB_CONN("NYANKO");
 			
@@ -703,149 +703,149 @@ Object[][] Definition = DefinitionRt();
 				if(null !=SearchMyDriverListName && SearchMyDriverListName.size()>0) {
 					for(int i=0;i<SearchMyDriverListName.size();i++) {
 						StmtCount = StmtCount+1;
-						stmt01.setString(StmtCount, "%"+SearchMyDriverListCd.get(i)+"%");
+						stmt01.setString(StmtCount, "%"+SearchMyDriverListName.get(i)+"%");
 					}
 				}
 				if(null !=SearchUseWHCD && SearchUseWHCD.size()>0) {
 					for(int i=0;i<SearchUseWHCD.size();i++) {
 						StmtCount = StmtCount+1;
-						stmt01.setString(StmtCount, ""+SearchMyDriverListCd.get(i)+"");
+						stmt01.setString(StmtCount, ""+SearchUseWHCD.get(i)+"");
 					}
 				}
 				if(null !=SearchUseWHName && SearchUseWHName.size()>0) {
 					for(int i=0;i<SearchUseWHName.size();i++) {
 						StmtCount = StmtCount+1;
-						stmt01.setString(StmtCount, "%"+SearchMyDriverListCd.get(i)+"%");
+						stmt01.setString(StmtCount, "%"+SearchUseWHName.get(i)+"%");
 					}
 				}
 				if(null !=SearchUseShippingCompanyCd && SearchUseShippingCompanyCd.size()>0) {
 					for(int i=0;i<SearchUseShippingCompanyCd.size();i++) {
 						StmtCount = StmtCount+1;
-						stmt01.setString(StmtCount, ""+SearchMyDriverListCd.get(i)+"");
+						stmt01.setString(StmtCount, ""+SearchUseShippingCompanyCd.get(i)+"");
 					}
 				}
 				if(null !=SearchUseShippingCompanyName && SearchUseShippingCompanyName.size()>0) {
 					for(int i=0;i<SearchUseShippingCompanyName.size();i++) {
 						StmtCount = StmtCount+1;
-						stmt01.setString(StmtCount, "%"+SearchMyDriverListCd.get(i)+"%");
+						stmt01.setString(StmtCount, "%"+SearchUseShippingCompanyName.get(i)+"%");
 						StmtCount = StmtCount+1;
-						stmt01.setString(StmtCount, "%"+SearchMyDriverListCd.get(i)+"%");
+						stmt01.setString(StmtCount, "%"+SearchUseShippingCompanyName.get(i)+"%");
 						StmtCount = StmtCount+1;
-						stmt01.setString(StmtCount, "%"+SearchMyDriverListCd.get(i)+"%");
+						stmt01.setString(StmtCount, "%"+SearchUseShippingCompanyName.get(i)+"%");
 					}
 				}
 				if(null !=SearchUseUserCd && SearchUseUserCd.size()>0) {
 					for(int i=0;i<SearchUseUserCd.size();i++) {
 						StmtCount = StmtCount+1;
-						stmt01.setString(StmtCount, ""+SearchMyDriverListCd.get(i)+"");
+						stmt01.setString(StmtCount, ""+SearchUseUserCd.get(i)+"");
 					}
 				}
 				if(null !=SearchUseUserName && SearchUseUserName.size()>0) {
 					for(int i=0;i<SearchUseUserName.size();i++) {
 						StmtCount = StmtCount+1;
-						stmt01.setString(StmtCount, "%"+SearchMyDriverListCd.get(i)+"%");
+						stmt01.setString(StmtCount, "%"+SearchUseUserName.get(i)+"%");
 						StmtCount = StmtCount+1;
-						stmt01.setString(StmtCount, "%"+SearchMyDriverListCd.get(i)+"%");
+						stmt01.setString(StmtCount, "%"+SearchUseUserName.get(i)+"%");
 						StmtCount = StmtCount+1;
-						stmt01.setString(StmtCount, "%"+SearchMyDriverListCd.get(i)+"%");
+						stmt01.setString(StmtCount, "%"+SearchUseUserName.get(i)+"%");
 					}
 				}
 				if(null !=SearchMyDriverCd && SearchMyDriverCd.size()>0) {
 					for(int i=0;i<SearchMyDriverCd.size();i++) {
 						StmtCount = StmtCount+1;
-						stmt01.setString(StmtCount, ""+SearchMyDriverListCd.get(i)+"");
+						stmt01.setString(StmtCount, ""+SearchMyDriverCd.get(i)+"");
 					}
 				}
 				if(null !=SearchDriverWHCD && SearchDriverWHCD.size()>0) {
 					for(int i=0;i<SearchDriverWHCD.size();i++) {
 						StmtCount = StmtCount+1;
-						stmt01.setString(StmtCount, ""+SearchMyDriverListCd.get(i)+"");
+						stmt01.setString(StmtCount, ""+SearchDriverWHCD.get(i)+"");
 					}
 				}
 				if(null !=SearchDriverWHName && SearchDriverWHName.size()>0) {
 					for(int i=0;i<SearchDriverWHName.size();i++) {
 						StmtCount = StmtCount+1;
-						stmt01.setString(StmtCount, "%"+SearchMyDriverListCd.get(i)+"%");
+						stmt01.setString(StmtCount, "%"+SearchDriverWHName.get(i)+"%");
 					}
 				}
 				if(null !=SearchDriverShippingCompanyCd && SearchDriverShippingCompanyCd.size()>0) {
 					for(int i=0;i<SearchDriverShippingCompanyCd.size();i++) {
 						StmtCount = StmtCount+1;
-						stmt01.setString(StmtCount, ""+SearchMyDriverListCd.get(i)+"");
+						stmt01.setString(StmtCount, ""+SearchDriverShippingCompanyCd.get(i)+"");
 					}
 				}
 				if(null !=SearchDriverShippingCompanyName && SearchDriverShippingCompanyName.size()>0) {
 					for(int i=0;i<SearchDriverShippingCompanyName.size();i++) {
 						StmtCount = StmtCount+1;
-						stmt01.setString(StmtCount, "%"+SearchMyDriverListCd.get(i)+"%");
+						stmt01.setString(StmtCount, "%"+SearchDriverShippingCompanyName.get(i)+"%");
 						StmtCount = StmtCount+1;
-						stmt01.setString(StmtCount, "%"+SearchMyDriverListCd.get(i)+"%");
+						stmt01.setString(StmtCount, "%"+SearchDriverShippingCompanyName.get(i)+"%");
 						StmtCount = StmtCount+1;
-						stmt01.setString(StmtCount, "%"+SearchMyDriverListCd.get(i)+"%");
+						stmt01.setString(StmtCount, "%"+SearchDriverShippingCompanyName.get(i)+"%");
 					}
 				}
 				if(null !=SearchDriverUserCd && SearchDriverUserCd.size()>0) {
 					for(int i=0;i<SearchDriverUserCd.size();i++) {
 						StmtCount = StmtCount+1;
-						stmt01.setString(StmtCount, ""+SearchMyDriverListCd.get(i)+"");
+						stmt01.setString(StmtCount, ""+SearchDriverUserCd.get(i)+"");
 					}
 				}
 				if(null !=SearchDriverUserName && SearchDriverUserName.size()>0) {
 					for(int i=0;i<SearchDriverUserName.size();i++) {
 						StmtCount = StmtCount+1;
-						stmt01.setString(StmtCount, "%"+SearchMyDriverListCd.get(i)+"%");
+						stmt01.setString(StmtCount, "%"+SearchDriverUserName.get(i)+"%");
 						StmtCount = StmtCount+1;
-						stmt01.setString(StmtCount, "%"+SearchMyDriverListCd.get(i)+"%");
+						stmt01.setString(StmtCount, "%"+SearchDriverUserName.get(i)+"%");
 						StmtCount = StmtCount+1;
-						stmt01.setString(StmtCount, "%"+SearchMyDriverListCd.get(i)+"%");
+						stmt01.setString(StmtCount, "%"+SearchDriverUserName.get(i)+"%");
 					}
 				}
 				if(null !=SearchDriverCallName && SearchDriverCallName.size()>0) {
 					for(int i=0;i<SearchDriverCallName.size();i++) {
 						StmtCount = StmtCount+1;
-						stmt01.setString(StmtCount, "%"+SearchMyDriverListCd.get(i)+"%");
+						stmt01.setString(StmtCount, "%"+SearchDriverCallName.get(i)+"%");
 					}
 				}
 				if(null !=SearchSetBinNo && SearchSetBinNo.size()>0) {
 					for(int i=0;i<SearchSetBinNo.size();i++) {
 						StmtCount = StmtCount+1;
-						stmt01.setString(StmtCount, ""+SearchMyDriverListCd.get(i)+"");
+						stmt01.setString(StmtCount, ""+SearchSetBinNo.get(i)+"");
 					}
 				}
 				if(null !=SearchEntryDateStr && SearchEntryDateStr.size()>0) {
 					for(int i=0;i<SearchEntryDateStr.size();i++) {
 						StmtCount = StmtCount+1;
-						stmt01.setString(StmtCount, ""+SearchMyDriverListCd.get(i)+"");
+						stmt01.setString(StmtCount, ""+SearchEntryDateStr.get(i)+"");
 					}
 				}
 				if(null !=SearchEntryDateEnd && SearchEntryDateEnd.size()>0) {
 					for(int i=0;i<SearchEntryDateEnd.size();i++) {
 						StmtCount = StmtCount+1;
-						stmt01.setString(StmtCount, ""+SearchMyDriverListCd.get(i)+"");
+						stmt01.setString(StmtCount, ""+SearchEntryDateEnd.get(i)+"");
 					}
 				}
 				if(null !=SearchUpdateDateStr && SearchUpdateDateStr.size()>0) {
 					for(int i=0;i<SearchUpdateDateStr.size();i++) {
 						StmtCount = StmtCount+1;
-						stmt01.setString(StmtCount, ""+SearchMyDriverListCd.get(i)+"");
+						stmt01.setString(StmtCount, ""+SearchUpdateDateStr.get(i)+"");
 					}
 				}
 				if(null !=SearchUpdateDateEnd && SearchUpdateDateEnd.size()>0) {
 					for(int i=0;i<SearchUpdateDateEnd.size();i++) {
 						StmtCount = StmtCount+1;
-						stmt01.setString(StmtCount, ""+SearchMyDriverListCd.get(i)+"");
+						stmt01.setString(StmtCount, ""+SearchUpdateDateEnd.get(i)+"");
 					}
 				}
 				if(null !=SearchEntryUser && SearchEntryUser.size()>0) {
 					for(int i=0;i<SearchEntryUser.size();i++) {
 						StmtCount = StmtCount+1;
-						stmt01.setString(StmtCount, "%"+SearchMyDriverListCd.get(i)+"%");
+						stmt01.setString(StmtCount, "%"+SearchEntryUser.get(i)+"%");
 					}
 				}
 				if(null !=SearchUpdateUser && SearchUpdateUser.size()>0) {
 					for(int i=0;i<SearchUpdateUser.size();i++) {
 						StmtCount = StmtCount+1;
-						stmt01.setString(StmtCount, "%"+SearchMyDriverListCd.get(i)+"%");
+						stmt01.setString(StmtCount, "%"+SearchUpdateUser.get(i)+"%");
 					}
 				}
 				rset01 = stmt01.executeQuery();

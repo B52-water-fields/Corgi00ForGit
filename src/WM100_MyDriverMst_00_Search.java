@@ -286,7 +286,7 @@ public class WM100_MyDriverMst_00_Search{
 					String GetSearchEntryUser				= B100_TextControl.Trim(TB_SearchEntryUser.getText());
 					String GetSearchUpdateUser				= B100_TextControl.Trim(TB_SearchUpdateUser.getText());
 					
-					Object[][] MyDriverListRt	= MyDriverListRt(
+					Object[][] MyDriverMstRt	= MyDriverMstRt(
 							GetSearchMyDriverListCd,
 							GetSearchMyDriverListName,
 							GetSearchUseWHCD,
@@ -303,15 +303,19 @@ public class WM100_MyDriverMst_00_Search{
 							GetSearchUpdateUser
 							);
 					
-					for(int i=0;i<MyDriverListRt.length;i++) {
-						Object[] SetOb = new Object[MyDriverListRt[i].length+1];
+					for(int i=0;i<MyDriverMstRt.length;i++) {
+						Object[] SetOb = new Object[MyDriverMstRt[i].length+1];
 						SetOb[0]	= false;
-						for(int i01=0;i01<MyDriverListRt[i].length;i01++) {
-							SetOb[1+i01]	= MyDriverListRt[i][i01];
+						for(int i01=0;i01<MyDriverMstRt[i].length;i01++) {
+							SetOb[1+i01]	= MyDriverMstRt[i][i01];
 						}
 						MainFmTableModel.addRow(SetOb);
 					}
-					
+					if(0<MyDriverMstRt.length) {
+						B100_TableControl.AddSortON(tb01,MainFmTableModel);
+					}else {
+						B100_TableControl.AddSortOFF(tb01,MainFmTableModel);
+					}
 					RenewFg = true;
 				}
 			}
@@ -342,6 +346,8 @@ public class WM100_MyDriverMst_00_Search{
 					for(int i=0;i<RowCount;i++) {
 						MainFmTableModel.removeRow(0);
 					}
+					
+					B100_TableControl.AddSortOFF(tb01,MainFmTableModel);
 					
 					RenewFg = true;
 				}
@@ -469,7 +475,7 @@ public class WM100_MyDriverMst_00_Search{
 		});
 	}
 	
-	private static Object[][] MyDriverListRt(
+	private static Object[][] MyDriverMstRt(
 			String GetSearchMyDriverListCd,
 			String GetSearchMyDriverListName,
 			String GetSearchUseWHCD,
@@ -531,7 +537,7 @@ public class WM100_MyDriverMst_00_Search{
 		if(!"".equals(GetSearchEntryUser				)) {SearchEntryUser.add(GetSearchEntryUser);}
 		if(!"".equals(GetSearchUpdateUser				)) {SearchUpdateUser.add(GetSearchUpdateUser);}
 		
-		Object[][] MyDriverListRt	= M100_MyDriverMstRt.MyDriverListRt(
+		Object[][] MyDriverMstRt	= M100_MyDriverMstRt.MyDriverMstRt(
 				 SearchMyDriverListCd
 				,SearchMyDriverListName	
 				,SearchUseWHCD
@@ -549,6 +555,6 @@ public class WM100_MyDriverMst_00_Search{
 				,AllSearch
 				);
 		
-		return MyDriverListRt;
+		return MyDriverMstRt;
 	}
 }

@@ -108,22 +108,22 @@ public class WM100_MyDriverMst_01_RenewAndCreate{
 		
 		if(!"".equals(MyDriverListCd)) {
 			TB_MyDriverListCd.setEnabled(false);
-			Object[][] MyDriverListRt	= MyDriverListRt(MyDriverListCd);
-			if(1==MyDriverListRt.length) {
+			Object[][] MyDriverMstRt	= MyDriverMstRt(MyDriverListCd);
+			if(1==MyDriverMstRt.length) {
 				main_fm.add(ModeChangeBtn);
 				
-				String GetMyDriverListCd			= (String)MyDriverListRt[0][M100_MyDriverMstRt.ColMyDriverListCd];			//乗務員リストコード
-				String GetMyDriverListName			= (String)MyDriverListRt[0][M100_MyDriverMstRt.ColMyDriverListName];			//乗務員リスト名
-				String GetUseWHCD					= (String)MyDriverListRt[0][M100_MyDriverMstRt.ColUseWHCD];					//利用者所属倉庫コード
-				String GetUseWHName					= (String)MyDriverListRt[0][M100_MyDriverMstRt.ColUseWHName];					//利用者所属倉庫名
-				String GetUseShippingCompanyCd		= (String)MyDriverListRt[0][M100_MyDriverMstRt.ColUseShippingCompanyCd];		//利用者所属運送会社CD
-				String GetUseShippingCompanyName	= (String)MyDriverListRt[0][M100_MyDriverMstRt.ColUseShippingCompanyName];	//利用者所属運送会社名
-				String GetUseUserCd					= (String)MyDriverListRt[0][M100_MyDriverMstRt.ColUseUserCd];					//利用者CD
-				String GetUseUserName				= (String)MyDriverListRt[0][M100_MyDriverMstRt.ColUseUserName];				//利用者名
-				String GetEntryDate					= (String)MyDriverListRt[0][M100_MyDriverMstRt.ColEntryDate];					//登録日
-				String GetUpdateDate				= (String)MyDriverListRt[0][M100_MyDriverMstRt.ColUpdateDate];				//更新日
-				String GetEntryUser					= (String)MyDriverListRt[0][M100_MyDriverMstRt.ColEntryUser];					//登録者
-				String GetUpdateUser				= (String)MyDriverListRt[0][M100_MyDriverMstRt.ColUpdateUser];				//更新者
+				String GetMyDriverListCd			= (String)MyDriverMstRt[0][M100_MyDriverMstRt.ColMyDriverListCd];				//乗務員リストコード
+				String GetMyDriverListName			= (String)MyDriverMstRt[0][M100_MyDriverMstRt.ColMyDriverListName];			//乗務員リスト名
+				String GetUseWHCD					= (String)MyDriverMstRt[0][M100_MyDriverMstRt.ColUseWHCD];						//利用者所属倉庫コード
+				String GetUseWHName					= (String)MyDriverMstRt[0][M100_MyDriverMstRt.ColUseWHName];					//利用者所属倉庫名
+				String GetUseShippingCompanyCd		= (String)MyDriverMstRt[0][M100_MyDriverMstRt.ColUseShippingCompanyCd];		//利用者所属運送会社CD
+				String GetUseShippingCompanyName	= (String)MyDriverMstRt[0][M100_MyDriverMstRt.ColUseShippingCompanyName];	//利用者所属運送会社名
+				String GetUseUserCd					= (String)MyDriverMstRt[0][M100_MyDriverMstRt.ColUseUserCd];					//利用者CD
+				String GetUseUserName				= (String)MyDriverMstRt[0][M100_MyDriverMstRt.ColUseUserName];				//利用者名
+				String GetEntryDate					= (String)MyDriverMstRt[0][M100_MyDriverMstRt.ColEntryDate];					//登録日
+				String GetUpdateDate				= (String)MyDriverMstRt[0][M100_MyDriverMstRt.ColUpdateDate];					//更新日
+				String GetEntryUser					= (String)MyDriverMstRt[0][M100_MyDriverMstRt.ColEntryUser];					//登録者
+				String GetUpdateUser				= (String)MyDriverMstRt[0][M100_MyDriverMstRt.ColUpdateUser];					//更新者
 				
 				if(GetUseWHCD.equals(A00000_Main.LoginUserWH)&&GetUseShippingCompanyCd.equals(A00000_Main.LoginUserCompany)) {
 					main_fm.add(ItIsMineBtn);
@@ -167,9 +167,9 @@ public class WM100_MyDriverMst_01_RenewAndCreate{
 					if("".equals(GetMyDriverListCd)) {
 						
 					}else {
-						Object[][] MyDriverListRt	= MyDriverListRt(GetMyDriverListCd);
-						//既存のマスタを新規登録仕様としていたら修正モードで起動しなおし
-						if(1==MyDriverListRt.length) {
+						Object[][] MyDriverMstRt	= MyDriverMstRt(GetMyDriverListCd);
+						//既存のマスタを新規登録しようとしていたら修正モードで起動しなおし
+						if(1==MyDriverMstRt.length) {
 							SetX=main_fm.getX();
 							SetY=main_fm.getY();
 
@@ -321,7 +321,7 @@ public class WM100_MyDriverMst_01_RenewAndCreate{
 		});
 	}
 	
-	private static Object[][] MyDriverListRt(String MyDriverListCd){
+	private static Object[][] MyDriverMstRt(String MyDriverListCd){
 		ArrayList<String> SearchMyDriverListCd				= new ArrayList<String>();		//乗務員リストコード
 		ArrayList<String> SearchMyDriverListName			= new ArrayList<String>();		//乗務員リスト名
 		ArrayList<String> SearchUseWHCD						= new ArrayList<String>();		//利用ユーザー所属倉庫コード
@@ -340,7 +340,7 @@ public class WM100_MyDriverMst_01_RenewAndCreate{
 		
 		if(null!=MyDriverListCd&&!"".equals(MyDriverListCd)) {SearchMyDriverListCd.add(B100_TextControl.Trim(MyDriverListCd));}
 		
-		Object[][] MyDriverListRt	= M100_MyDriverMstRt.MyDriverListRt(
+		Object[][] MyDriverMstRt	= M100_MyDriverMstRt.MyDriverMstRt(
 				 SearchMyDriverListCd
 				,SearchMyDriverListName	
 				,SearchUseWHCD
@@ -358,7 +358,7 @@ public class WM100_MyDriverMst_01_RenewAndCreate{
 				,AllSearch
 				);
 		
-		return MyDriverListRt;
+		return MyDriverMstRt;
 	}
 	
 	

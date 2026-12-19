@@ -125,7 +125,7 @@ public class M100_MyDriverMstRt{
 		
 		return Definition;
 	}
-	public static Object[][] MyDriverListRt(
+	public static Object[][] MyDriverMstRt(
 			 ArrayList<String> SearchMyDriverListCd				//乗務員リストコード
 			,ArrayList<String> SearchMyDriverListName			//乗務員リスト名
 			,ArrayList<String> SearchUseWHCD					//利用ユーザー所属倉庫コード
@@ -249,7 +249,7 @@ public class M100_MyDriverMstRt{
 			}
 		}
 		
-		Object[][] MyDriverListRtMain	= MyDriverListRtMain(
+		Object[][] MyDriverListRtMain	=MyDriverMstRtMain(
 				 	 SearchMyDriverListCd				//乗務員リストコード
 					,SearchMyDriverListName				//乗務員リスト名
 					,SearchUseWHCD						//利用ユーザー所属倉庫コード
@@ -271,7 +271,7 @@ public class M100_MyDriverMstRt{
 	
 	
 	
-	private static Object[][] MyDriverListRtMain(
+	private static Object[][] MyDriverMstRtMain(
 			 ArrayList<String> SearchMyDriverListCd				//乗務員リストコード
 			,ArrayList<String> SearchMyDriverListName			//乗務員リスト名
 			,ArrayList<String> SearchUseWHCD					//利用ユーザー所属倉庫コード
@@ -590,7 +590,7 @@ public class M100_MyDriverMstRt{
 		ArrayList<String> SearchUpdateUser					= new ArrayList<String>();		//更新者
 		boolean AllSearch	= true;
 		
-		Object[][] MyDriverListRt	= M100_MyDriverMstRt.MyDriverListRt(
+		Object[][] MyDriverListRt	= M100_MyDriverMstRt.MyDriverMstRt(
 				 SearchMyDriverListCd
 				,SearchMyDriverListName	
 				,SearchUseWHCD

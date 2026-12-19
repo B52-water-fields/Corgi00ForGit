@@ -383,9 +383,11 @@ public class WM100_MyDriverList_00_Search{
 						}
 						MainFmTableModel.addRow(SetOb);
 					}
-					
-					
-					
+					if(0<MyDriverListRt.length) {
+						B100_TableControl.AddSortON(tb01,MainFmTableModel);
+					}else {
+						B100_TableControl.AddSortOFF(tb01,MainFmTableModel);
+					}
 					RenewFg = true;
 				}
 			}
@@ -424,7 +426,7 @@ public class WM100_MyDriverList_00_Search{
 					for(int i=0;i<RowCount;i++) {
 						MainFmTableModel.removeRow(0);
 					}
-					
+					B100_TableControl.AddSortOFF(tb01,MainFmTableModel);
 					RenewFg = true;
 				}
 			}
