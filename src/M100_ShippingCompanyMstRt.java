@@ -40,8 +40,8 @@ public class M100_ShippingCompanyMstRt{
 	String GetCom01					=(String)ShippingCompanyMstRt[i][M100_ShippingCompanyMstRt.ColCom01];					//コメント1
 	String GetCom02					=(String)ShippingCompanyMstRt[i][M100_ShippingCompanyMstRt.ColCom02];					//コメント2
 	String GetCom03					=(String)ShippingCompanyMstRt[i][M100_ShippingCompanyMstRt.ColCom03];					//コメント3
-	int GetShimeDate				=(String)ShippingCompanyMstRt[i][M100_ShippingCompanyMstRt.ColShimeDate];				//締日
-	int GetShimeBasis				=(String)ShippingCompanyMstRt[i][M100_ShippingCompanyMstRt.ColShimeBasis];				//請求基準
+	int GetShimeDate				=(int)ShippingCompanyMstRt[i][M100_ShippingCompanyMstRt.ColShimeDate];					//締日
+	int GetShimeBasis				=(int)ShippingCompanyMstRt[i][M100_ShippingCompanyMstRt.ColShimeBasis];					//請求基準
 	String GetEntryDate				=(String)ShippingCompanyMstRt[i][M100_ShippingCompanyMstRt.ColEntryDate];				//データ登録日時
 	String GetUpdateDate			=(String)ShippingCompanyMstRt[i][M100_ShippingCompanyMstRt.ColUpdateDate];				//データ更新日時
 	String GetEntryUser				=(String)ShippingCompanyMstRt[i][M100_ShippingCompanyMstRt.ColEntryUser];				//登録者コード

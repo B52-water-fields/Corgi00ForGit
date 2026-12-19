@@ -81,8 +81,12 @@ public class A00001_MstMain{
 		PN_AboutHaisya.add(NyankoCourseDelivery);
 		
 		//俺の乗務員マスタ
-		JButton MyDriverMst 	= B100_FrameParts.BtnSet(		 	 20, 50,130,20,"俺の乗務員",11);
+		JButton MyDriverMst 	= B100_FrameParts.BtnSet(		 	 20, 50,130,20,"俺の組",11);
 		PN_AboutHaisya.add(MyDriverMst);
+		
+		//俺の乗務員一覧
+		JButton MyDriverList 	= B100_FrameParts.BtnSet(		 	160, 50,130,20,"俺の構成員",11);
+		PN_AboutHaisya.add(MyDriverList);
 		
 		//倉庫・事業所
 		JButton WhMst 				= B100_FrameParts.BtnSet(		 20, 25,130,20,"倉庫・事業所",11);
@@ -276,6 +280,17 @@ public class A00001_MstMain{
 				main_fm.setVisible(false);
 				main_fm.dispose();
 				WM100_MyDriverMst_00_Search.MyDriverMstSearch(0,0);
+			}
+		});
+		//俺の乗務員一覧
+		MyDriverList.addActionListener(new AbstractAction(){
+			public void actionPerformed(ActionEvent e){
+				SetX=main_fm.getX();
+				SetY=main_fm.getY();
+
+				main_fm.setVisible(false);
+				main_fm.dispose();
+				WM100_MyDriverList_00_Search.MyDriverListSearch(0, 0);
 			}
 		});
 		

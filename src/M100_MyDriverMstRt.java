@@ -588,7 +588,7 @@ public class M100_MyDriverMstRt{
 		ArrayList<String> SearchUpdateDateEnd				= new ArrayList<String>();		//更新日終了
 		ArrayList<String> SearchEntryUser					= new ArrayList<String>();		//登録者
 		ArrayList<String> SearchUpdateUser					= new ArrayList<String>();		//更新者
-		boolean AllSearch	= false;
+		boolean AllSearch	= true;
 		
 		Object[][] MyDriverListRt	= M100_MyDriverMstRt.MyDriverListRt(
 				 SearchMyDriverListCd
@@ -612,8 +612,10 @@ public class M100_MyDriverMstRt{
     	
     	for(int i=0;i<MyDriverListRt.length;i++) {
     		String GetMyDriverListCd			= (String)MyDriverListRt[i][M100_MyDriverMstRt.ColMyDriverListCd];			//乗務員リストコード
+    		
     		if(4<(GetMyDriverListCd).length() && "ATCD".equals((GetMyDriverListCd).substring(0,4))) {
     			String WST = B100_TextControl.num_only_String(GetMyDriverListCd);
+    			
     			if("".equals(WST)){WST = "0";}
 				int wint = Integer.parseInt(WST);
 				if(MaxNo<wint) {
@@ -628,6 +630,7 @@ public class M100_MyDriverMstRt{
     	String SetZero = (""+wint).substring(1,(""+wint).length());
     	for(int i=0;i<NeedCount;i++) {
     		MaxNo = MaxNo+1;
+    		
 	    	if(MaxCount<MaxNo) {
     			rt[i] = "ATCD"+MaxNo;
     		}else {

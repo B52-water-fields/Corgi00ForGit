@@ -389,6 +389,29 @@ public class WM100_MyDriverMst_00_Search{
 			}
 		});
 		
+		//Excel取込ボタン押下時の挙動
+		ExcelEntryBtn.addActionListener(new AbstractAction(){
+			public void actionPerformed(ActionEvent e){
+				if(RenewFg) {
+					RenewFg = false;
+					String MSG = "エクセルファイル選択";
+					String[] file_type = {".xlsx"};
+					String file_type_name = "エクセルファイル";
+					String Selected = B100_FileSelect.FileSelect(MSG,file_type,file_type_name);
+					
+					if(null!=Selected && !Selected.equals(Selected.replace(".xlsx", ""))) {
+						SetX=main_fm.getX();
+						SetY=main_fm.getY();
+
+						main_fm.setVisible(false);
+						main_fm.dispose();
+						WM100_MyDriverMst_02_ExcelEntry.MyDriverMstExcelEntry(0,0,Selected);
+					}
+					RenewFg = true;
+				}
+			}
+		});
+		
 		//修正ボタン押下時の挙動
 		RenewBtn.addActionListener(new AbstractAction(){
 			public void actionPerformed(ActionEvent e){

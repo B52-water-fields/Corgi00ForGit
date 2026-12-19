@@ -30,6 +30,7 @@ public class M100_MyDriverListRt{
 	ArrayList<String> SearchUpdateDateEnd				= new ArrayList<String>();		//更新日終了
 	ArrayList<String> SearchEntryUser					= new ArrayList<String>();		//登録者
 	ArrayList<String> SearchUpdateUser					= new ArrayList<String>();		//更新者
+	boolean AllSearch = false;
 	
 	Object[][] MyDriverListRt = M100_MyDriverListRt.MyDriverListRt(
 					 SearchMyDriverListCd
@@ -109,16 +110,16 @@ public class M100_MyDriverListRt{
 	public static Object[][] RtMyDriverListRt(){
 
 		Object[][] Rt	={
-				 {"MyDriverListCd"				,ColMyDriverListCd				,"String"		,"乗務員リストコード"		,"Key"	}
+				 {"MyDriverListCd"				,ColMyDriverListCd				,"String"		,"乗務員リストCD"			,"Key"	}
 				,{"MyDriverListName"			,ColMyDriverListName				,"String"		,"乗務員リスト名"			,""		}
-				,{"UseWHCD"						,ColUseWHCD						,"String"		,"利用者所属倉庫コード"		,""		}
+				,{"UseWHCD"						,ColUseWHCD						,"String"		,"利用者所属倉庫CD"			,""		}
 				,{"UseWHName"					,ColUseWHName						,"String"		,"利用者所属倉庫名"			,""		}
 				,{"UseShippingCompanyCd"		,ColUseShippingCompanyCd			,"String"		,"利用者所属運送会社CD"		,""		}
 				,{"UseShippingCompanyName"		,ColUseShippingCompanyName		,"String"		,"利用者所属運送会社名"		,""		}
 				,{"UseUserCd"					,ColUseUserCd						,"String"		,"利用者CD"					,""		}
 				,{"UseUserName"					,ColUseUserName					,"String"		,"利用者名"					,""		}
-				,{"MyDriverCd"					,ColMyDriverCd					,"String"		,"乗務員呼出しコード"		,"Key"	}
-				,{"DriverWHCD"					,ColDriverWHCD					,"String"		,"乗務員所属倉庫コード"		,""		}
+				,{"MyDriverCd"					,ColMyDriverCd					,"String"		,"乗務員呼出しCD"			,"Key"	}
+				,{"DriverWHCD"					,ColDriverWHCD					,"String"		,"乗務員所属倉庫CD"			,""		}
 				,{"DriverWHName"				,ColDriverWHName					,"String"		,"乗務員所属倉庫名"			,""		}
 				,{"DriverShippingCompanyCd"		,ColDriverShippingCompanyCd		,"String"		,"乗務員所属運送会社CD"		,""		}
 				,{"DriverShippingCompanyName"	,ColDriverShippingCompanyName	,"String"		,"乗務員所属運送会社名"		,""		}

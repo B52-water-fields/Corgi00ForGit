@@ -61,7 +61,7 @@ public class WM100_MyDriverMst_01_RenewAndCreate{
 		final JTextField  TB_EntryUser					= B100_FrameParts.JTextFieldSet(				150,275,250,20,"",11,0);
 		final JTextField  TB_UpdateUser					= B100_FrameParts.JTextFieldSet(				150,300,250,20,"",11,0);
 		
-		TB_UseWHCD.setSelectedIndex(B100_ArrayListControl.ArryListGetRow(B100_DefaultVariable.SearchWhList[1],A00000_Main.LoginUserWH,true));
+		TB_UseWHCD.setSelectedIndex(B100_ArrayListControl.ArryListGetRow(B100_DefaultVariable.WhList[1],A00000_Main.LoginUserWH,true));
 		
 		String LoginUserSpCpName = B100_DefaultVariable.ShippingCompanyList[2][B100_ArrayListControl.ArryListGetRow(B100_DefaultVariable.ShippingCompanyList[1],A00000_Main.LoginUserCompany,true)];
 		TB_UseShippingCompanyName.setText(LoginUserSpCpName);
@@ -131,7 +131,7 @@ public class WM100_MyDriverMst_01_RenewAndCreate{
 				
 				TB_MyDriverListCd.setText(GetMyDriverListCd);
 				TB_MyDriverListName.setText(GetMyDriverListName);
-				TB_UseWHCD.setSelectedIndex(B100_ArrayListControl.ArryListGetRow(B100_DefaultVariable.SearchWhList[1],GetUseWHCD,true));
+				TB_UseWHCD.setSelectedIndex(B100_ArrayListControl.ArryListGetRow(B100_DefaultVariable.WhList[1],GetUseWHCD,true));
 				TB_ShippingCompanyCd.setText(GetUseShippingCompanyCd);
 				TB_UseShippingCompanyName.setText(GetUseShippingCompanyName);
 				TB_UseUserCd.setText(GetUseUserCd);
@@ -190,7 +190,7 @@ public class WM100_MyDriverMst_01_RenewAndCreate{
 					RenewFg = false;
 					String GetMyDriverListCd			= B100_TextControl.Trim(TB_MyDriverListCd.getText());
 					String GetMyDriverListName			= B100_TextControl.Trim(TB_MyDriverListName.getText());
-					String GetUseWHCD					= B100_TextControl.Trim(B100_DefaultVariable.SearchWhList[1][TB_UseWHCD.getSelectedIndex()]);
+					String GetUseWHCD					= B100_TextControl.Trim(B100_DefaultVariable.WhList[1][TB_UseWHCD.getSelectedIndex()]);
 					String GetUseShippingCompanyCd		= B100_TextControl.Trim(TB_ShippingCompanyCd.getText());
 					String GetUseShippingCompanyName	= B100_TextControl.Trim(TB_UseShippingCompanyName.getText());
 					String GetUseUserCd					= B100_TextControl.Trim(TB_UseUserCd.getText());
@@ -246,7 +246,7 @@ public class WM100_MyDriverMst_01_RenewAndCreate{
 					
 					String GetMyDriverListCd			= B100_TextControl.Trim(TB_MyDriverListCd.getText());
 					String GetMyDriverListName			= B100_TextControl.Trim(TB_MyDriverListName.getText());
-					String GetUseWHCD					= B100_TextControl.Trim(B100_DefaultVariable.SearchWhList[1][TB_UseWHCD.getSelectedIndex()]);
+					String GetUseWHCD					= B100_TextControl.Trim(B100_DefaultVariable.WhList[1][TB_UseWHCD.getSelectedIndex()]);
 					String GetUseShippingCompanyCd		= B100_TextControl.Trim(TB_ShippingCompanyCd.getText());
 					String GetUseShippingCompanyName	= B100_TextControl.Trim(TB_UseShippingCompanyName.getText());
 					String GetUseUserCd					= B100_TextControl.Trim(TB_UseUserCd.getText());
@@ -279,7 +279,7 @@ public class WM100_MyDriverMst_01_RenewAndCreate{
 						}
 						
 						if(KickFg) {
-							TB_UseWHCD.setSelectedIndex(B100_ArrayListControl.ArryListGetRow(B100_DefaultVariable.SearchWhList[1],A00000_Main.LoginUserWH,true));
+							TB_UseWHCD.setSelectedIndex(B100_ArrayListControl.ArryListGetRow(B100_DefaultVariable.WhList[1],A00000_Main.LoginUserWH,true));
 							TB_ShippingCompanyCd.setText(A00000_Main.LoginUserCompany);
 							String LoginUserSpCpName = B100_DefaultVariable.ShippingCompanyList[2][B100_ArrayListControl.ArryListGetRow(B100_DefaultVariable.ShippingCompanyList[1],A00000_Main.LoginUserCompany,true)];
 							TB_UseShippingCompanyName.setText(LoginUserSpCpName);
