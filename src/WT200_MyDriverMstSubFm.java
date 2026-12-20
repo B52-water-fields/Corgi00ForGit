@@ -1,0 +1,459 @@
+import java.awt.Font;
+import java.awt.event.ActionEvent;
+import java.util.ArrayList;
+
+import javax.swing.AbstractAction;
+import javax.swing.JButton;
+import javax.swing.JComboBox;
+import javax.swing.JFormattedTextField;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.JTable;
+import javax.swing.JTextField;
+import javax.swing.event.TableModelEvent;
+import javax.swing.event.TableModelListener;
+import javax.swing.table.DefaultTableColumnModel;
+import javax.swing.table.DefaultTableModel;
+import javax.swing.table.TableColumn;
+
+public class WT200_MyDriverMstSubFm{
+static boolean RenewFg;
+	
+	static int SetX;
+	static int SetY;
+	
+	static final int RtJFrame				= 0;
+	static final int RtDefaultTableModel	= 1;
+	static final int RtJTable				= 2;
+	static final int EntryBtn				= 3;
+	
+	public static Object[] MyDriverMstSubFm(int x,int y,String BackGroundColor) {
+		A00000_Main.LoginCheck();
+		if(0==SetX) {SetX=100;}
+		if(0==SetY) {SetY=100;}
+		if(x==0) {x=SetX;}
+		if(y==0) {y=SetY;}
+		RenewFg = false;
+		final JFrame main_fm = B100_FrameParts.FrameCreate(x,y,1100,750,"Corgi00俺の乗務員マスタ検索　WM100_MyDriverMst_00_Search","");
+		JLabel 	Userinfo 	= B100_FrameParts.UserInfo();
+		JButton Exit_btn 	= B100_FrameParts.ExitBtn();
+		JButton Entry_btn 	= B100_FrameParts.EntryBtn();
+		
+		main_fm.add(Userinfo);
+		main_fm.add(Exit_btn);
+		main_fm.add(Entry_btn);
+		
+		//検索条件パネル
+		JPanel PN_Search = B100_FrameParts.JPanelSet(		 10, 40,1060,200,"White");
+		JLabel PN_SearchLabel = B100_FrameParts.JLabelSet(	 10,  0, 150, 20,"検索条件",11,0);
+		PN_Search.add(PN_SearchLabel);
+		main_fm.add(PN_Search);
+		
+		Object[][] DefinitionRt			= M100_MyDriverMstRt.DefinitionRt();
+		
+		JLabel LB_SearchMyDriverListCd			= B100_FrameParts.JLabelSet(  0, 25,150,20,(String)DefinitionRt[M100_MyDriverMstRt.ColSearchMyDriverListCd][5]				+":"	,11,1);
+		JLabel LB_SearchMyDriverListName		= B100_FrameParts.JLabelSet(  0, 50,150,20,(String)DefinitionRt[M100_MyDriverMstRt.ColSearchMyDriverListName][5]			+":"	,11,1);
+		JLabel LB_SearchUseWHCD					= B100_FrameParts.JLabelSet(  0, 75,150,20,(String)DefinitionRt[M100_MyDriverMstRt.ColSearchUseWHCD][5]						+":"	,11,1);
+		JLabel LB_SearchUseShippingCompanyCd	= B100_FrameParts.JLabelSet(  0,100,150,20,(String)DefinitionRt[M100_MyDriverMstRt.ColSearchUseShippingCompanyCd][5]		+":"	,11,1);
+		JLabel LB_SearchUseShippingCompanyName	= B100_FrameParts.JLabelSet(  0,125,150,20,(String)DefinitionRt[M100_MyDriverMstRt.ColSearchUseShippingCompanyName][5]	+":"	,11,1);
+		JLabel LB_SearchUseUserCd				= B100_FrameParts.JLabelSet(  0,150,150,20,(String)DefinitionRt[M100_MyDriverMstRt.ColSearchUseUserCd][5]					+":"	,11,1);
+		JLabel LB_SearchUseUserName				= B100_FrameParts.JLabelSet(  0,175,150,20,(String)DefinitionRt[M100_MyDriverMstRt.ColSearchUseUserName][5]					+":"	,11,1);
+		
+		JLabel LB_SearchEntryDateStr			= B100_FrameParts.JLabelSet(400, 25,100,20,(String)DefinitionRt[M100_MyDriverMstRt.ColSearchEntryDateStr][5]				+":"	,11,1);
+		JLabel LB_SearchUpdateDateStr			= B100_FrameParts.JLabelSet(400, 50,100,20,(String)DefinitionRt[M100_MyDriverMstRt.ColSearchUpdateDateStr][5]				+":"	,11,1);
+		JLabel LB_SearchEntryUser				= B100_FrameParts.JLabelSet(400, 75,100,20,(String)DefinitionRt[M100_MyDriverMstRt.ColSearchEntryUser][5]					+":"	,11,1);
+		JLabel LB_SearchUpdateUser				= B100_FrameParts.JLabelSet(400,100,100,20,(String)DefinitionRt[M100_MyDriverMstRt.ColSearchUpdateUser][5]					+":"	,11,1);
+		
+		final JTextField TB_SearchMyDriverListCd			= B100_FrameParts.JTextFieldSet(				150, 25,100,20,"",11,0);
+		final JTextField TB_SearchMyDriverListName			= B100_FrameParts.JTextFieldSet(				150, 50,100,20,"",11,0);
+		final JComboBox  TB_SearchUseWHCD					= B100_FrameParts.JComboBoxSet( 				150, 75,250,20,B100_DefaultVariable.SearchWhList[0],11);
+		final JTextField TB_SearchUseShippingCompanyCd		= B100_FrameParts.JTextFieldSet(				150,100,100,20,"",11,0);
+		final JTextField TB_SearchUseShippingCompanyName	= B100_FrameParts.JTextFieldSet(				150,125,100,20,"",11,0);
+		final JTextField TB_SearchUseUserCd					= B100_FrameParts.JTextFieldSet(				150,150,100,20,"",11,0);
+		final JTextField TB_SearchUseUserName				= B100_FrameParts.JTextFieldSet(				150,175,100,20,"",11,0);
+		
+		final JFormattedTextField TB_SearchEntryDateStr		= B100_FrameParts.JFormattedTextFieldSet(	500, 25,110,20,"",10,0,"YYYY/MM/DD HH:MM:SS");
+		final JFormattedTextField TB_SearchEntryDateEnd		= B100_FrameParts.JFormattedTextFieldSet(	670, 25,110,20,"",10,0,"YYYY/MM/DD HH:MM:SS");
+		final JFormattedTextField TB_SearchUpdateDateStr	= B100_FrameParts.JFormattedTextFieldSet(	500, 50,110,20,"",10,0,"YYYY/MM/DD HH:MM:SS");
+		final JFormattedTextField TB_SearchUpdateDateEnd	= B100_FrameParts.JFormattedTextFieldSet(	670, 50,110,20,"",10,0,"YYYY/MM/DD HH:MM:SS");
+		final JTextField TB_SearchEntryUser					= B100_FrameParts.JTextFieldSet(				500, 75,100,20,"",11,0);
+		final JTextField TB_SearchUpdateUser				= B100_FrameParts.JTextFieldSet(				500,100,100,20,"",11,0);
+		
+		JLabel LB2_SearchMyDriverListCd			= B100_FrameParts.JLabelSet(250, 25, 60,20,B100_DefaultVariable.SearchExact		,11,0);
+		JLabel LB2_SearchMyDriverListName		= B100_FrameParts.JLabelSet(250, 50, 60,20,B100_DefaultVariable.SearchPartial	,11,0);
+		JLabel LB2_SearchUseShippingCompanyCd	= B100_FrameParts.JLabelSet(250,100, 60,20,B100_DefaultVariable.SearchExact		,11,0);
+		JLabel LB2_SearchUseShippingCompanyName	= B100_FrameParts.JLabelSet(250,125, 60,20,B100_DefaultVariable.SearchPartial	,11,0);
+		JLabel LB2_SearchUseUserCd				= B100_FrameParts.JLabelSet(250,150, 60,20,B100_DefaultVariable.SearchExact		,11,0);
+		JLabel LB2_SearchUseUserName			= B100_FrameParts.JLabelSet(250,175, 60,20,B100_DefaultVariable.SearchPartial	,11,0);
+		
+		JLabel LB2_SearchEntryDateStr			= B100_FrameParts.JLabelSet(650, 25, 20,20,B100_DefaultVariable.SearchFromTo		,11,2);
+		JLabel LB2_SearchUpdateDateStr			= B100_FrameParts.JLabelSet(650, 50, 20,20,B100_DefaultVariable.SearchFromTo		,11,2);
+		JLabel LB2_SearchEntryUser				= B100_FrameParts.JLabelSet(600, 75, 60,20,B100_DefaultVariable.SearchPartial	,11,0);
+		JLabel LB2_SearchUpdateUser				= B100_FrameParts.JLabelSet(600,100, 60,20,B100_DefaultVariable.SearchPartial	,11,0);
+		
+		TB_SearchUseWHCD.setSelectedIndex(B100_ArrayListControl.ArryListGetRow(B100_DefaultVariable.SearchWhList[1],A00000_Main.ClWh,true));
+		
+		//検索・条件クリア
+        JButton SearchBtn       = B100_FrameParts.BtnSet(500,175,100,20,"検索",11);
+        JButton SearchCrearBtn  = B100_FrameParts.BtnSet(500,125,100,20,"条件クリア",10);
+        
+        PN_Search.add(SearchBtn);
+        PN_Search.add(SearchCrearBtn);
+		
+		JButton TB_SearchEntryDateStrAfterBtn   	= B100_FrameParts.BtnSet( 610, 25,40,10,"▲",6);
+        JButton TB_SearchEntryDateEndAfterBtn   	= B100_FrameParts.BtnSet( 780, 25,40,10,"▲",6);
+        JButton TB_SearchUpdateDateStrAfterBtn   	= B100_FrameParts.BtnSet( 610, 50,40,10,"▲",6);
+        JButton TB_SearchUpdateDateEndAfterBtn   	= B100_FrameParts.BtnSet( 780, 50,40,10,"▲",6);
+        
+        JButton TB_SearchEntryDateStrBeforeBtn   	= B100_FrameParts.BtnSet( 610, 35,40,10,"▼",6);
+        JButton TB_SearchEntryDateEndBeforeBtn   	= B100_FrameParts.BtnSet( 780, 35,40,10,"▼",6);
+        JButton TB_SearchUpdateDateStrBeforeBtn   	= B100_FrameParts.BtnSet( 610, 60,40,10,"▼",6);
+        JButton TB_SearchUpdateDateEndBeforeBtn   	= B100_FrameParts.BtnSet( 780, 60,40,10,"▼",6);
+        
+        PN_Search.add(TB_SearchEntryDateStrAfterBtn);
+        PN_Search.add(TB_SearchEntryDateEndAfterBtn);
+        PN_Search.add(TB_SearchUpdateDateStrAfterBtn);
+        PN_Search.add(TB_SearchUpdateDateEndAfterBtn);
+        
+        PN_Search.add(TB_SearchEntryDateStrBeforeBtn);
+        PN_Search.add(TB_SearchEntryDateEndBeforeBtn);
+        PN_Search.add(TB_SearchUpdateDateStrBeforeBtn);
+        PN_Search.add(TB_SearchUpdateDateEndBeforeBtn);
+        
+        TB_SearchEntryDateStrAfterBtn.addActionListener(new AbstractAction(){
+			public void actionPerformed(ActionEvent e){
+				B100_DateTimeControl.AfterDateTimeSet(TB_SearchEntryDateStr);
+			}
+		});
+        TB_SearchEntryDateEndAfterBtn.addActionListener(new AbstractAction(){
+			public void actionPerformed(ActionEvent e){
+				B100_DateTimeControl.AfterDateTimeSet(TB_SearchEntryDateEnd);
+			}
+		});
+        TB_SearchUpdateDateStrAfterBtn.addActionListener(new AbstractAction(){
+			public void actionPerformed(ActionEvent e){
+				B100_DateTimeControl.AfterDateTimeSet(TB_SearchUpdateDateStr);
+			}
+		});
+        TB_SearchUpdateDateEndAfterBtn.addActionListener(new AbstractAction(){
+			public void actionPerformed(ActionEvent e){
+				B100_DateTimeControl.AfterDateTimeSet(TB_SearchUpdateDateEnd);
+			}
+		});
+        
+        TB_SearchEntryDateStrBeforeBtn.addActionListener(new AbstractAction(){
+			public void actionPerformed(ActionEvent e){
+				B100_DateTimeControl.BeforeDateTimeSet(TB_SearchEntryDateStr);
+			}
+		});
+        TB_SearchEntryDateEndBeforeBtn.addActionListener(new AbstractAction(){
+			public void actionPerformed(ActionEvent e){
+				B100_DateTimeControl.BeforeDateTimeSet(TB_SearchEntryDateEnd);
+			}
+		});
+        TB_SearchUpdateDateStrBeforeBtn.addActionListener(new AbstractAction(){
+			public void actionPerformed(ActionEvent e){
+				B100_DateTimeControl.BeforeDateTimeSet(TB_SearchUpdateDateStr);
+			}
+		});
+        TB_SearchUpdateDateEndBeforeBtn.addActionListener(new AbstractAction(){
+			public void actionPerformed(ActionEvent e){
+				B100_DateTimeControl.BeforeDateTimeSet(TB_SearchUpdateDateEnd);
+			}
+		});
+        
+		PN_Search.add(LB_SearchMyDriverListCd);
+		PN_Search.add(LB_SearchMyDriverListName);
+		PN_Search.add(LB_SearchUseWHCD);
+		PN_Search.add(LB_SearchUseShippingCompanyCd);
+		PN_Search.add(LB_SearchUseShippingCompanyName);
+		PN_Search.add(LB_SearchUseUserCd);
+		PN_Search.add(LB_SearchUseUserName);
+		
+		PN_Search.add(LB_SearchEntryDateStr);
+		PN_Search.add(LB_SearchUpdateDateStr);
+		PN_Search.add(LB_SearchEntryUser);
+		PN_Search.add(LB_SearchUpdateUser);
+		
+		PN_Search.add(TB_SearchMyDriverListCd);
+		PN_Search.add(TB_SearchMyDriverListName);
+		PN_Search.add(TB_SearchUseWHCD);
+		PN_Search.add(TB_SearchUseShippingCompanyCd);
+		PN_Search.add(TB_SearchUseShippingCompanyName);
+		PN_Search.add(TB_SearchUseUserCd);
+		PN_Search.add(TB_SearchUseUserName);
+		
+		PN_Search.add(TB_SearchEntryDateStr);
+		PN_Search.add(TB_SearchEntryDateEnd);
+		PN_Search.add(TB_SearchUpdateDateStr);
+		PN_Search.add(TB_SearchUpdateDateEnd);
+		PN_Search.add(TB_SearchEntryUser);
+		PN_Search.add(TB_SearchUpdateUser);
+		
+		PN_Search.add(LB2_SearchMyDriverListCd);
+		PN_Search.add(LB2_SearchMyDriverListName);
+		PN_Search.add(LB2_SearchUseShippingCompanyCd);
+		PN_Search.add(LB2_SearchUseShippingCompanyName);
+		PN_Search.add(LB2_SearchUseUserCd);
+		PN_Search.add(LB2_SearchUseUserName);
+		
+		PN_Search.add(LB2_SearchEntryDateStr);
+		PN_Search.add(LB2_SearchUpdateDateStr);
+		PN_Search.add(LB2_SearchEntryUser);
+		PN_Search.add(LB2_SearchUpdateUser);
+		
+		Object[][] RtMyDriverMstRt	= M100_MyDriverMstRt.RtMyDriverMstRt();
+		
+		String[] columnNames01 = new String[RtMyDriverMstRt.length+1];
+		
+		columnNames01[0] = "Fg";
+		for(int i=0;i<RtMyDriverMstRt.length;i++) {
+			columnNames01[1+(int)RtMyDriverMstRt[i][1]] = ""+RtMyDriverMstRt[i][3];
+		}
+		
+		//編集可能カラムの指定
+		B100_TableControl.RenewTgt = new int[1];
+		B100_TableControl.RenewTgt[0] = 0;
+		final DefaultTableModel MainFmTableModel = new B100_TableControl.MyTableModel01(columnNames01,0);
+		
+		final JTable tb01 = new JTable(MainFmTableModel);
+		tb01.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
+		tb01.setRowHeight(20*A00000_Main.Mul/A00000_Main.Div);
+		tb01.setFont(new Font(A00000_Main.DefaultFont, Font.PLAIN, 12*A00000_Main.Mul/A00000_Main.Div));
+		
+		DefaultTableColumnModel columnModel01
+		= (DefaultTableColumnModel)tb01.getColumnModel();
+		
+		//列幅初期設定 表示位置設定
+		TableColumn column = null;
+		
+		column = columnModel01.getColumn( 0);	column.setPreferredWidth( 30*A00000_Main.Mul/A00000_Main.Div);	//FG
+		
+		for(int i=0;i<RtMyDriverMstRt.length;i++) {
+			if("int".equals((String)RtMyDriverMstRt[i][2])||"float".equals((String)RtMyDriverMstRt[i][2])) {
+				column = columnModel01.getColumn(1+(int)RtMyDriverMstRt[i][1]);	column.setPreferredWidth(100*A00000_Main.Mul/A00000_Main.Div);	column.setCellRenderer(B100_FrameParts.rightCellRenderer());
+			}else {
+				column = columnModel01.getColumn(1+(int)RtMyDriverMstRt[i][1]);	column.setPreferredWidth(100*A00000_Main.Mul/A00000_Main.Div);	column.setCellRenderer(B100_FrameParts.leftCellRenderer());
+			}
+		}
+
+		//スクロール用設定
+		JScrollPane scpn01 = B100_FrameParts.JScrollPaneSet(10,260,1060,345,tb01);
+		main_fm.add(scpn01);
+		RenewFg = true;
+		
+		//検索ボタン押下時の挙動
+		SearchBtn.addActionListener(new AbstractAction(){
+			public void actionPerformed(ActionEvent e){
+				if(RenewFg) {
+					RenewFg = false;
+					int RowCount = MainFmTableModel.getRowCount();
+					for(int i=0;i<RowCount;i++) {
+						MainFmTableModel.removeRow(0);
+					}
+					String GetSearchMyDriverListCd			= B100_TextControl.Trim(TB_SearchMyDriverListCd.getText());
+					String GetSearchMyDriverListName		= B100_TextControl.Trim(TB_SearchMyDriverListName.getText());
+					String GetSearchUseWHCD					= B100_TextControl.Trim(B100_DefaultVariable.SearchWhList[1][TB_SearchUseWHCD.getSelectedIndex()]);
+					String GetSearchUseShippingCompanyCd	= B100_TextControl.Trim(TB_SearchUseShippingCompanyCd.getText());
+					String GetSearchUseShippingCompanyName	= B100_TextControl.Trim(TB_SearchUseShippingCompanyName.getText());
+					String GetSearchUseUserCd				= B100_TextControl.Trim(TB_SearchUseUserCd.getText());
+					String GetSearchUseUserName				= B100_TextControl.Trim(TB_SearchUseUserName.getText());
+					
+					String GetSearchEntryDateStr			= B100_TextControl.Trim(TB_SearchEntryDateStr.getText());
+					String GetSearchEntryDateEnd			= B100_TextControl.Trim(TB_SearchEntryDateEnd.getText());
+					String GetSearchUpdateDateStr			= B100_TextControl.Trim(TB_SearchUpdateDateStr.getText());
+					String GetSearchUpdateDateEnd			= B100_TextControl.Trim(TB_SearchUpdateDateEnd.getText());
+					String GetSearchEntryUser				= B100_TextControl.Trim(TB_SearchEntryUser.getText());
+					String GetSearchUpdateUser				= B100_TextControl.Trim(TB_SearchUpdateUser.getText());
+					
+					Object[][] MyDriverMstRt	= MyDriverMstRt(
+							GetSearchMyDriverListCd,
+							GetSearchMyDriverListName,
+							GetSearchUseWHCD,
+							GetSearchUseShippingCompanyCd,
+							GetSearchUseShippingCompanyName,
+							GetSearchUseUserCd,
+							GetSearchUseUserName,
+							
+							GetSearchEntryDateStr,
+							GetSearchEntryDateEnd,
+							GetSearchUpdateDateStr,
+							GetSearchUpdateDateEnd,
+							GetSearchEntryUser,
+							GetSearchUpdateUser
+							);
+					
+					for(int i=0;i<MyDriverMstRt.length;i++) {
+						Object[] SetOb = new Object[MyDriverMstRt[i].length+1];
+						SetOb[0]	= false;
+						for(int i01=0;i01<MyDriverMstRt[i].length;i01++) {
+							SetOb[1+i01]	= MyDriverMstRt[i][i01];
+						}
+						MainFmTableModel.addRow(SetOb);
+					}
+					if(0<MyDriverMstRt.length) {
+						B100_TableControl.AddSortON(tb01,MainFmTableModel);
+					}else {
+						B100_TableControl.AddSortOFF(tb01,MainFmTableModel);
+					}
+					RenewFg = true;
+				}
+			}
+		});
+		
+		//条件クリアボタン押下時の挙動
+		SearchCrearBtn.addActionListener(new AbstractAction(){
+			public void actionPerformed(ActionEvent e){
+				if(RenewFg) {
+					RenewFg = false;
+					
+					TB_SearchMyDriverListCd.setText("");
+					TB_SearchMyDriverListName.setText("");
+					TB_SearchUseWHCD.setSelectedIndex(B100_ArrayListControl.ArryListGetRow(B100_DefaultVariable.SearchWhList[1],A00000_Main.ClWh,true));
+					TB_SearchUseShippingCompanyCd.setText("");
+					TB_SearchUseShippingCompanyName.setText("");
+					TB_SearchUseUserCd.setText("");
+					TB_SearchUseUserName.setText("");
+					
+					TB_SearchEntryDateStr.setText("");
+					TB_SearchEntryDateEnd.setText("");
+					TB_SearchUpdateDateStr.setText("");
+					TB_SearchUpdateDateEnd.setText("");
+					TB_SearchEntryUser.setText("");
+					TB_SearchUpdateUser.setText("");
+					
+					int RowCount = MainFmTableModel.getRowCount();
+					for(int i=0;i<RowCount;i++) {
+						MainFmTableModel.removeRow(0);
+					}
+					
+					B100_TableControl.AddSortOFF(tb01,MainFmTableModel);
+					
+					RenewFg = true;
+				}
+			}
+		});
+		
+		//チェックボックス操作時の挙動
+		MainFmTableModel.addTableModelListener(new TableModelListener(){
+			public void tableChanged(TableModelEvent e){
+				if(RenewFg) {
+					RenewFg = false;
+					int row_count = tb01.getRowCount();
+					Boolean setBL=Boolean.valueOf(false);
+					for(int i=0;i<row_count;i++){
+						if(i!=e.getFirstRow()){
+							MainFmTableModel.setValueAt(setBL, i, 0);
+						}else {
+	
+						}
+					}
+					RenewFg = true;
+				}
+			}
+		});
+		
+		//EXITボタン押下時の挙動
+		Exit_btn.addActionListener(new AbstractAction(){
+			public void actionPerformed(ActionEvent e){
+				main_fm.setVisible(false);
+			}
+		});
+		
+		Object[] Rt = {
+				main_fm
+				,MainFmTableModel
+				,tb01
+				,Entry_btn
+				};
+		
+		return Rt;
+		
+	}
+	
+	private static Object[][] MyDriverMstRt(
+			String GetSearchMyDriverListCd,
+			String GetSearchMyDriverListName,
+			String GetSearchUseWHCD,
+			String GetSearchUseShippingCompanyCd,
+			String GetSearchUseShippingCompanyName,
+			String GetSearchUseUserCd,
+			String GetSearchUseUserName,
+			
+			String GetSearchEntryDateStr,
+			String GetSearchEntryDateEnd,
+			String GetSearchUpdateDateStr,
+			String GetSearchUpdateDateEnd,
+			String GetSearchEntryUser,
+			String GetSearchUpdateUser
+			){
+		ArrayList<String> SearchMyDriverListCd				= new ArrayList<String>();		//乗務員リストコード
+		ArrayList<String> SearchMyDriverListName			= new ArrayList<String>();		//乗務員リスト名
+		ArrayList<String> SearchUseWHCD						= new ArrayList<String>();		//利用ユーザー所属倉庫コード
+		ArrayList<String> SearchUseWHName					= new ArrayList<String>();		//利用ユーザー所属倉庫名
+		ArrayList<String> SearchUseShippingCompanyCd		= new ArrayList<String>();		//利用ユーザー所属運送会社CD
+		ArrayList<String> SearchUseShippingCompanyName		= new ArrayList<String>();		//利用ユーザー所属運送会社名
+		ArrayList<String> SearchUseUserCd					= new ArrayList<String>();		//利用ユーザーCD
+		ArrayList<String> SearchUseUserName					= new ArrayList<String>();		//利用ユーザー名
+		ArrayList<String> SearchEntryDateStr				= new ArrayList<String>();		//登録日開始
+		ArrayList<String> SearchEntryDateEnd				= new ArrayList<String>();		//登録日終了
+		ArrayList<String> SearchUpdateDateStr				= new ArrayList<String>();		//更新日開始
+		ArrayList<String> SearchUpdateDateEnd				= new ArrayList<String>();		//更新日終了
+		ArrayList<String> SearchEntryUser					= new ArrayList<String>();		//登録者
+		ArrayList<String> SearchUpdateUser					= new ArrayList<String>();		//更新者
+		boolean AllSearch	= true;
+		
+		GetSearchMyDriverListCd			= B100_TextControl.Trim(GetSearchMyDriverListCd);
+		GetSearchMyDriverListName		= B100_TextControl.Trim(GetSearchMyDriverListName);
+		GetSearchUseWHCD				= B100_TextControl.Trim(GetSearchUseWHCD);
+		GetSearchUseShippingCompanyCd	= B100_TextControl.Trim(GetSearchUseShippingCompanyCd);
+		GetSearchUseShippingCompanyName	= B100_TextControl.Trim(GetSearchUseShippingCompanyName);
+		GetSearchUseUserCd				= B100_TextControl.Trim(GetSearchUseUserCd);
+		GetSearchUseUserName			= B100_TextControl.Trim(GetSearchUseUserName);
+		
+		GetSearchEntryDateStr			= B100_TextControl.Trim(GetSearchEntryDateStr);
+		GetSearchEntryDateEnd			= B100_TextControl.Trim(GetSearchEntryDateEnd);
+		GetSearchUpdateDateStr			= B100_TextControl.Trim(GetSearchUpdateDateStr);
+		GetSearchUpdateDateEnd			= B100_TextControl.Trim(GetSearchUpdateDateEnd);
+		GetSearchEntryUser				= B100_TextControl.Trim(GetSearchEntryUser);
+		GetSearchUpdateUser				= B100_TextControl.Trim(GetSearchUpdateUser);
+		
+		if(!"".equals(GetSearchMyDriverListCd			)) {SearchMyDriverListCd.add(GetSearchMyDriverListCd);}
+		if(!"".equals(GetSearchMyDriverListName			)) {SearchMyDriverListName.add(GetSearchMyDriverListName);}
+		if(!"".equals(GetSearchUseWHCD					)) {SearchUseWHCD.add(GetSearchUseWHCD);}
+		if(!"".equals(GetSearchUseShippingCompanyCd		)) {SearchUseShippingCompanyCd.add(GetSearchUseShippingCompanyCd);}
+		if(!"".equals(GetSearchUseShippingCompanyName	)) {SearchUseShippingCompanyName.add(GetSearchUseShippingCompanyName);}
+		if(!"".equals(GetSearchUseUserCd				)) {SearchUseUserCd.add(GetSearchUseUserCd);}
+		if(!"".equals(GetSearchUseUserName				)) {SearchUseUserName.add(GetSearchUseUserName);}
+		
+		if(!"".equals(GetSearchEntryDateStr				)) {SearchEntryDateStr.add(GetSearchEntryDateStr);}
+		if(!"".equals(GetSearchEntryDateEnd				)) {SearchEntryDateEnd.add(GetSearchEntryDateEnd);}
+		if(!"".equals(GetSearchUpdateDateStr			)) {SearchUpdateDateStr.add(GetSearchUpdateDateStr);}
+		if(!"".equals(GetSearchUpdateDateEnd			)) {SearchUpdateDateEnd.add(GetSearchUpdateDateEnd);}
+		if(!"".equals(GetSearchEntryUser				)) {SearchEntryUser.add(GetSearchEntryUser);}
+		if(!"".equals(GetSearchUpdateUser				)) {SearchUpdateUser.add(GetSearchUpdateUser);}
+		
+		Object[][] MyDriverMstRt	= M100_MyDriverMstRt.MyDriverMstRt(
+				 SearchMyDriverListCd
+				,SearchMyDriverListName	
+				,SearchUseWHCD
+				,SearchUseWHName
+				,SearchUseShippingCompanyCd
+				,SearchUseShippingCompanyName
+				,SearchUseUserCd
+				,SearchUseUserName
+				,SearchEntryDateStr
+				,SearchEntryDateEnd
+				,SearchUpdateDateStr
+				,SearchUpdateDateEnd
+				,SearchEntryUser
+				,SearchUpdateUser
+				,AllSearch
+				);
+		
+		return MyDriverMstRt;
+	}
+	
+}

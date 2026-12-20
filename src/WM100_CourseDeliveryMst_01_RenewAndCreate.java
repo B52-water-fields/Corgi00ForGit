@@ -113,7 +113,7 @@ public class WM100_CourseDeliveryMst_01_RenewAndCreate{
 		JButton CourseSearchKickBtn			= B100_FrameParts.BtnSet(270,125,100,20,"コース検索",11);
 		JButton NewEntryKickBtn				= B100_FrameParts.BtnSet(270,125,100,20,"新規登録モード",9);
 		JButton DeliSearchKickBtn			= B100_FrameParts.BtnSet(270,475,100,20,"届先検索",11);
-		JButton RenewSetBtn					= B100_FrameParts.BtnSet(270,600,100,20,"行修正",11);
+		JButton RenewSetBtn					= B100_FrameParts.BtnSet(270,600,100,20,"行修正反映",11);
 		main_fm.add(RenewSetBtn);
 		
 		
@@ -270,7 +270,7 @@ public class WM100_CourseDeliveryMst_01_RenewAndCreate{
 				,(String)RtCourseDeliveryMSTRt[M100_CourseDeliveryMSTRt.ColUpdateDate][3]
 				,(String)RtCourseDeliveryMSTRt[M100_CourseDeliveryMSTRt.ColEntryUser][3]
 				,(String)RtCourseDeliveryMSTRt[M100_CourseDeliveryMSTRt.ColUpdateUser][3]
-				};
+				};//表示列順の修正でここも直す必要あるのでもう少し考えたい
 		//編集可能カラム1列目のみ
 		final DefaultTableModel tableModel_ms = new B100_TableControl.MyTableModel00(columnNames,0);
 		
@@ -305,9 +305,11 @@ public class WM100_CourseDeliveryMst_01_RenewAndCreate{
 		
 		JLabel LB_DeleteMsg		= B100_FrameParts.JLabelSet(	500,550,150,20,"チェック行を",	11,0);
 		JButton DeleteBtn		= B100_FrameParts.BtnSet(		500,570,100,20,"削除",11);
+		JButton AllDeleteBtn	= B100_FrameParts.BtnSet(		1000,570,100,20,"全削除",11);
 		
 		main_fm.add(LB_DeleteMsg);
 		main_fm.add(DeleteBtn);
+		main_fm.add(AllDeleteBtn);
 		
 		
 		if(1==CourseMSTRt.length && !"".equals(WhCd) && !"".equals(CourseGpCd) && !"".equals(CourseCd) ) {
@@ -757,8 +759,41 @@ public class WM100_CourseDeliveryMst_01_RenewAndCreate{
 					for(int i=0;i<row_count;i++){
 						if((boolean)tableModel_ms.getValueAt(i, 0)) {
 							tableModel_ms.removeRow(i);
+							i=row_count+1;
 							EntryCheck	= true;
 						}
+					}
+					row_count = tableModel_ms.getRowCount();
+					if(0==row_count) {
+						B100_TableControl.AddSortOFF(tb,tableModel_ms);
+					}
+					RenewFg = true;
+				}
+			}
+		});
+		//全削除ボタン押下時の挙動
+		AllDeleteBtn.addActionListener(new AbstractAction(){
+			public void actionPerformed(ActionEvent e){
+				if(RenewFg) {
+					RenewFg = false;
+					
+					TB_DeliCd.setText("");
+					TB_DeliName.setText("");
+					TB_DeliAdd01.setText("");
+					TB_DeliAdd02.setText("");
+					TB_DeliAdd03.setText("");
+					
+					TB_EntryDate.setText("");
+					TB_UpdateDate.setText("");
+					TB_EntryUser.setText("");
+					TB_UpdateUser.setText("");
+					TB_CourseOrder.setText("");
+					
+					int row_count = tableModel_ms.getRowCount();
+					Boolean setBL=Boolean.valueOf(false);
+					for(int i=0;i<row_count;i++){
+						tableModel_ms.removeRow(0);
+						EntryCheck	= true;
 					}
 					row_count = tableModel_ms.getRowCount();
 					if(0==row_count) {

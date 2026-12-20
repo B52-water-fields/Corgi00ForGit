@@ -23,7 +23,7 @@ public class M100_MyDriverMstRt{
 	ArrayList<String> SearchUpdateUser					= new ArrayList<String>();		//更新者
 	boolean AllSearch	= false;
 	
-	Object[][] MyDriverListRt	= M100_MyDriverMstRt.MyDriverListRt(
+	Object[][] MyDriverMstRt	= M100_MyDriverMstRt.MyDriverMstRt(
 			 SearchMyDriverListCd
 			,SearchMyDriverListName	
 			,SearchUseWHCD
@@ -41,18 +41,18 @@ public class M100_MyDriverMstRt{
 			,AllSearch
 			);
 			
-	String GetMyDriverListCd			= (String)MyDriverListRt[i][M100_MyDriverMstRt.ColMyDriverListCd];			//乗務員リストコード
-	String GetMyDriverListName			= (String)MyDriverListRt[i][M100_MyDriverMstRt.ColMyDriverListName];		//乗務員リスト名
-	String GetUseWHCD					= (String)MyDriverListRt[i][M100_MyDriverMstRt.ColUseWHCD];				//利用者所属倉庫コード
-	String GetUseWHName					= (String)MyDriverListRt[i][M100_MyDriverMstRt.ColUseWHName];				//利用者所属倉庫名
-	String GetUseShippingCompanyCd		= (String)MyDriverListRt[i][M100_MyDriverMstRt.ColUseShippingCompanyCd];	//利用者所属運送会社CD
-	String GetUseShippingCompanyName	= (String)MyDriverListRt[i][M100_MyDriverMstRt.ColUseShippingCompanyName];	//利用者所属運送会社名
-	String GetUseUserCd					= (String)MyDriverListRt[i][M100_MyDriverMstRt.ColUseUserCd];				//利用者CD
-	String GetUseUserName				= (String)MyDriverListRt[i][M100_MyDriverMstRt.ColUseUserName];			//利用者名
-	String GetEntryDate					= (String)MyDriverListRt[i][M100_MyDriverMstRt.ColEntryDate];				//登録日
-	String GetUpdateDate				= (String)MyDriverListRt[i][M100_MyDriverMstRt.ColUpdateDate];				//更新日
-	String GetEntryUser					= (String)MyDriverListRt[i][M100_MyDriverMstRt.ColEntryUser];				//登録者
-	String GetUpdateUser				= (String)MyDriverListRt[i][M100_MyDriverMstRt.ColUpdateUser];				//更新者
+	String GetMyDriverListCd			= (String)MyDriverMstRt[i][M100_MyDriverMstRt.ColMyDriverListCd];			//乗務員リストコード
+	String GetMyDriverListName			= (String)MyDriverMstRt[i][M100_MyDriverMstRt.ColMyDriverListName];		//乗務員リスト名
+	String GetUseWHCD					= (String)MyDriverMstRt[i][M100_MyDriverMstRt.ColUseWHCD];				//利用者所属倉庫コード
+	String GetUseWHName					= (String)MyDriverMstRt[i][M100_MyDriverMstRt.ColUseWHName];				//利用者所属倉庫名
+	String GetUseShippingCompanyCd		= (String)MyDriverMstRt[i][M100_MyDriverMstRt.ColUseShippingCompanyCd];	//利用者所属運送会社CD
+	String GetUseShippingCompanyName	= (String)MyDriverMstRt[i][M100_MyDriverMstRt.ColUseShippingCompanyName];	//利用者所属運送会社名
+	String GetUseUserCd					= (String)MyDriverMstRt[i][M100_MyDriverMstRt.ColUseUserCd];				//利用者CD
+	String GetUseUserName				= (String)MyDriverMstRt[i][M100_MyDriverMstRt.ColUseUserName];			//利用者名
+	String GetEntryDate					= (String)MyDriverMstRt[i][M100_MyDriverMstRt.ColEntryDate];				//登録日
+	String GetUpdateDate				= (String)MyDriverMstRt[i][M100_MyDriverMstRt.ColUpdateDate];				//更新日
+	String GetEntryUser					= (String)MyDriverMstRt[i][M100_MyDriverMstRt.ColEntryUser];				//登録者
+	String GetUpdateUser				= (String)MyDriverMstRt[i][M100_MyDriverMstRt.ColUpdateUser];				//更新者
 	*/
 	static final int ColMyDriverListCd					=  0;
 	static final int ColMyDriverListName					=  1;
@@ -449,6 +449,8 @@ public class M100_MyDriverMstRt{
 		}
 		
 		sql = sql + " order by KM0125_MyDriverMST.UseWHCD,KM0125_MyDriverMST.UseShippingCompanyCd,KM0125_MyDriverMST.UseUserCd,KM0125_MyDriverMST.MyDriverListCd";
+		
+		//System.out.println(sql);
 		
 		if(SearchKick) {
 			A100_DbConnect.DB_CONN("NYANKO");

@@ -58,6 +58,28 @@ public class M100_MyDriverListRt{
 					,SearchUpdateUser
 					,AllSearch
 					);
+					
+	String GetMyDriverListCd			= (String)MyDriverListRt[i][M100_MyDriverListRt.ColMyDriverListCd];
+	String GetMyDriverListName			= (String)MyDriverListRt[i][M100_MyDriverListRt.ColMyDriverListName];
+	String GetUseWHCD					= (String)MyDriverListRt[i][M100_MyDriverListRt.ColUseWHCD];
+	String GetUseWHName					= (String)MyDriverListRt[i][M100_MyDriverListRt.ColUseWHName];
+	String GetUseShippingCompanyCd		= (String)MyDriverListRt[i][M100_MyDriverListRt.ColUseShippingCompanyCd];
+	String GetUseShippingCompanyName	= (String)MyDriverListRt[i][M100_MyDriverListRt.ColUseShippingCompanyName];
+	String GetUseUserCd					= (String)MyDriverListRt[i][M100_MyDriverListRt.ColUseUserCd];
+	String GetUseUserName				= (String)MyDriverListRt[i][M100_MyDriverListRt.ColUseUserName];
+	String GetMyDriverCd				= (String)MyDriverListRt[i][M100_MyDriverListRt.ColMyDriverCd];
+	String GetDriverWHCD				= (String)MyDriverListRt[i][M100_MyDriverListRt.ColDriverWHCD];
+	String GetDriverWHName				= (String)MyDriverListRt[i][M100_MyDriverListRt.ColDriverWHName];
+	String GetDriverShippingCompanyCd	= (String)MyDriverListRt[i][M100_MyDriverListRt.ColDriverShippingCompanyCd];
+	String GetDriverShippingCompanyName	= (String)MyDriverListRt[i][M100_MyDriverListRt.ColDriverShippingCompanyName];
+	String GetDriverUserCd				= (String)MyDriverListRt[i][M100_MyDriverListRt.ColDriverUserCd];
+	String GetDriverUserName			= (String)MyDriverListRt[i][M100_MyDriverListRt.ColDriverUserName];
+	String GetDriverCallName			= (String)MyDriverListRt[i][M100_MyDriverListRt.ColDriverCallName];
+	int GetSetBinNo						= (int)MyDriverListRt[i][M100_MyDriverListRt.ColSetBinNo];
+	String GetEntryDate					= (String)MyDriverListRt[i][M100_MyDriverListRt.ColEntryDate];
+	String GetUpdateDate				= (String)MyDriverListRt[i][M100_MyDriverListRt.ColUpdateDate];
+	String GetEntryUser					= (String)MyDriverListRt[i][M100_MyDriverListRt.ColEntryUser];
+	String GetUpdateUser				= (String)MyDriverListRt[i][M100_MyDriverListRt.ColUpdateUser];
 	
 	*/
 	

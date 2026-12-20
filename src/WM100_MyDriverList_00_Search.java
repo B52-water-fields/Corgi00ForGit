@@ -451,6 +451,61 @@ public class WM100_MyDriverList_00_Search{
 			}
 		});
 		
+		//修正ボタン押下時の挙動
+		RenewBtn.addActionListener(new AbstractAction(){
+			public void actionPerformed(ActionEvent e){
+				if(RenewFg) {
+					RenewFg = false;
+					
+					String MyDriverListCd	= "";
+					String MyDriverCd		= "";
+					boolean KickFg = false;
+					int RowCount = MainFmTableModel.getRowCount();
+					for(int i=0;i<RowCount;i++) {
+						if((boolean)MainFmTableModel.getValueAt(i, 0)) {
+							MyDriverListCd	= ""+MainFmTableModel.getValueAt(i, 1+M100_MyDriverListRt.ColMyDriverListCd);
+							MyDriverCd		= ""+MainFmTableModel.getValueAt(i, 1+M100_MyDriverListRt.ColMyDriverCd);
+							KickFg = true;
+						};
+					}
+					
+					if(KickFg) {
+						
+						SetX=main_fm.getX();
+						SetY=main_fm.getY();
+
+						main_fm.setVisible(false);
+						main_fm.dispose();
+						
+						WM100_MyDriverList_01_RenewAndCreate.MyDriverListRenewAndCreate(0,0,MyDriverListCd,MyDriverCd);
+					}
+					
+					RenewFg = true;
+				}
+			}
+		});
+		
+		//新規登録ボタン押下時の挙動
+		CreateBtn.addActionListener(new AbstractAction(){
+			public void actionPerformed(ActionEvent e){
+				if(RenewFg) {
+					RenewFg = false;
+					String MyDriverListCd	= "";
+					String MyDriverCd		= "";
+					
+					SetX=main_fm.getX();
+					SetY=main_fm.getY();
+
+					main_fm.setVisible(false);
+					main_fm.dispose();
+					
+					WM100_MyDriverList_01_RenewAndCreate.MyDriverListRenewAndCreate(0,0,MyDriverListCd,MyDriverCd);
+					
+					RenewFg = true;
+				}
+			}
+		});
+		
 		//CSVボタン押下時の挙動
 		CsvBtn.addActionListener(new AbstractAction(){
 			public void actionPerformed(ActionEvent e){
@@ -610,8 +665,4 @@ public class WM100_MyDriverList_00_Search{
 		
 		return MyDriverListRt;
 	}
-	
-	
-	
-	
 }

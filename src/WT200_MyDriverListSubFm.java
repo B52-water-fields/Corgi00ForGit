@@ -280,7 +280,7 @@ public class WT200_MyDriverListSubFm{
         		TB_SearchMyDriverListCd.setText(GetMyDriverListCd);
         		TB_SearchMyDriverListName.setText(GetMyDriverListName);
         		TB_SearchUseWHCD.setSelectedIndex(B100_ArrayListControl.ArryListGetRow(B100_DefaultVariable.SearchWhList[1],GetUseWHCD,true));
-        		TB_SearchUseShippingCompanyCd.setText(GetUseWHName);
+        		TB_SearchUseShippingCompanyCd.setText(GetUseShippingCompanyCd);
         		TB_SearchUseShippingCompanyName.setText(GetUseShippingCompanyName);
         		TB_SearchUseUserCd.setText(GetUseUserCd);
         		TB_SearchUseUserName.setText(GetUseUserName);
