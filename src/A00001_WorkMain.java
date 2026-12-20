@@ -84,6 +84,19 @@ public class A00001_WorkMain{
 		
 		/*************************************/
 		/*************************************/
+		//配車パネル
+		JPanel PN_AboutHaisya 	= B100_FrameParts.JPanelSet(				410,260,380,210,"HS");
+		JLabel LB_AboutHaisya 	= B100_FrameParts.JLabelSet(				 10,  0,150,20,"配車メニュー",11,0);
+		PN_AboutHaisya.add(LB_AboutHaisya);
+		
+		//配送コース設定
+		JButton AssortSet = B100_FrameParts.BtnSet(					 20, 25,120,20,"配送コース設定",11);
+		PN_AboutHaisya.add(AssortSet);
+		
+		
+		
+		/*************************************/
+		/*************************************/
 		//出荷パネル
 		JPanel PN_Ship 	= B100_FrameParts.JPanelSet(						 10,480,380,210,"SP");
 		JLabel LB_Ship 	= B100_FrameParts.JLabelSet(						 10,  0,150,20,"出荷メニュー",11,0);
@@ -119,6 +132,7 @@ public class A00001_WorkMain{
 		main_fm.add(PN_AboutArrival);
 		main_fm.add(PN_AboutDeliveryPlan);
 		main_fm.add(PN_Stock);
+		main_fm.add(PN_AboutHaisya);
 		main_fm.add(PN_Ship);
 		main_fm.add(PN_Other);
 		
@@ -300,6 +314,19 @@ public class A00001_WorkMain{
 				main_fm.setVisible(false);
 				main_fm.dispose();
 				WT100_WarehouseHistorySearch.WarehouseHistorySearch(0,0);
+			}
+		});
+		
+		//配送コース設定
+		AssortSet.addActionListener(new AbstractAction(){
+			public void actionPerformed(ActionEvent e){
+				SetX=main_fm.getX();
+				SetY=main_fm.getY();
+
+				main_fm.setVisible(false);
+				main_fm.dispose();
+				
+				WT100_AssortSet_00_Main.AssortSetMain(0,0);
 			}
 		});
 
