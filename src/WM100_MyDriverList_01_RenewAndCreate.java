@@ -686,7 +686,7 @@ public class WM100_MyDriverList_01_RenewAndCreate{
 				if(RenewFg) {
 					RenewFg = false;
 					String SetMyDriverListCd	= "";
-					String CheckMyDriverListCd	= B100_TextControl.Trim(TB_MyDriverCd.getText());
+					String CheckMyDriverListCd	= B100_TextControl.Trim(TB_MyDriverListCd.getText());
 					
 					int RowCount	= ((DefaultTableModel)MyDriverMstSubFm[WT200_MyDriverMstSubFm.RtDefaultTableModel]).getRowCount();
 					boolean KickFg = false;
