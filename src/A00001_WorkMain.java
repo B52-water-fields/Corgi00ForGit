@@ -326,7 +326,7 @@ public class A00001_WorkMain{
 				main_fm.setVisible(false);
 				main_fm.dispose();
 				
-				WT100_AssortSet_00_Main.AssortSetMain(0,0);
+				WT100_AssortSet_00_Main.AssortSet(0,0);
 			}
 		});
 

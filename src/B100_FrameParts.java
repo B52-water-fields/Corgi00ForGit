@@ -127,6 +127,16 @@ public class B100_FrameParts{
 		return exit_btn;
 	}
 	
+	public static JButton SnapshotBtn() {
+		//画面スナップショットボタンを画面右上に配置
+		JButton exit_btn=new JButton();
+		exit_btn.setText("Snapshot");
+		exit_btn.setFont(new Font(A00000_Main.DefaultFont, Font.PLAIN, 11*A00000_Main.Mul/A00000_Main.Div));
+		exit_btn.setBounds((Width-260)*A00000_Main.Mul/A00000_Main.Div, 15*A00000_Main.Mul/A00000_Main.Div, 100*A00000_Main.Mul/A00000_Main.Div, 20*A00000_Main.Mul/A00000_Main.Div);
+		
+		return exit_btn;
+	}
+	
 	public static JButton EntryBtn() {
 		//登録ボタンを画面右下に配置
 		JButton Entry_btn=new JButton();
