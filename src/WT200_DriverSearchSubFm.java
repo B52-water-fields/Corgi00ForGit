@@ -36,6 +36,15 @@ public class WT200_DriverSearchSubFm{
 		
 		Driver_fm.add(DriverUserinfo);
 		Driver_fm.add(DriverExit_btn);
+		
+		JButton DriverSnapshotBtn = B100_FrameParts.SnapshotBtn();
+		Driver_fm.add(DriverSnapshotBtn);
+		//スナップショットボタン押下時の挙動
+		DriverSnapshotBtn.addActionListener(new AbstractAction(){
+			public void actionPerformed(ActionEvent e){
+				B100_Snapshot.Snapshot(DriverSnapshotBtn,"Corgi00乗務員検索.png");
+			}
+		});
 		Driver_fm.add(DriverEntry_btn);
 		Object[][] DefinitionRt	= M100_UserMstRt.DefinitionRt();
 		

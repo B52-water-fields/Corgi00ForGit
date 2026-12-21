@@ -185,6 +185,15 @@ public class WM100_ItemRecomendLocMst_01_RenewAndCreate{
 
 		main_fm.add(userinfo);
 		main_fm.add(exit_btn);
+		
+		JButton SnapshotBtn = B100_FrameParts.SnapshotBtn();
+		main_fm.add(SnapshotBtn);
+		//スナップショットボタン押下時の挙動
+		SnapshotBtn.addActionListener(new AbstractAction(){
+			public void actionPerformed(ActionEvent e){
+				B100_Snapshot.Snapshot(SnapshotBtn,"Corgi00推奨ロケマスタ(荷主毎)登録・修正.png");
+			}
+		});
 		main_fm.add(entry_btn);
 		
 		main_fm.setVisible(true);
@@ -208,6 +217,15 @@ public class WM100_ItemRecomendLocMst_01_RenewAndCreate{
 		
 		ItemSearch_fm.add(ItemSearchUserinfo);
 		ItemSearch_fm.add(ItemSearchExit_btn);
+		
+		JButton ItemSearchSnapshotBtn = B100_FrameParts.SnapshotBtn();
+		ItemSearch_fm.add(ItemSearchSnapshotBtn);
+		//スナップショットボタン押下時の挙動
+		ItemSearchSnapshotBtn.addActionListener(new AbstractAction(){
+			public void actionPerformed(ActionEvent e){
+				B100_Snapshot.Snapshot(ItemSearchSnapshotBtn,"Corgi00推奨ロケマスタ(荷主毎)登録・修正【商品検索】.png");
+			}
+		});
 		ItemSearch_fm.add(ItemSearchEntry_btn);
 		
 		ItemSearch_fm.add(LB_SearchItemCd);
@@ -283,6 +301,15 @@ public class WM100_ItemRecomendLocMst_01_RenewAndCreate{
 		
 		LocSearch_fm.add(LocSearchUserinfo);
 		LocSearch_fm.add(LocSearchExit_btn);
+		
+		JButton LocSearchSnapshotBtn = B100_FrameParts.SnapshotBtn();
+		LocSearch_fm.add(LocSearchSnapshotBtn);
+		//スナップショットボタン押下時の挙動
+		LocSearchSnapshotBtn.addActionListener(new AbstractAction(){
+			public void actionPerformed(ActionEvent e){
+				B100_Snapshot.Snapshot(LocSearchSnapshotBtn,"Corgi00推奨ロケマスタ(荷主毎)登録・修正【ロケ検索】.png");
+			}
+		});
 		LocSearch_fm.add(LocSearchEntry_btn);
 		LocSearch_fm.add(LB_SearchLoc);
 		

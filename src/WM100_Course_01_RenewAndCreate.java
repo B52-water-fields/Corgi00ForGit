@@ -34,6 +34,15 @@ public class WM100_Course_01_RenewAndCreate{
 		
 		main_fm.add(userinfo);
 		main_fm.add(exit_btn);
+		
+		JButton SnapshotBtn = B100_FrameParts.SnapshotBtn();
+		main_fm.add(SnapshotBtn);
+		//スナップショットボタン押下時の挙動
+		SnapshotBtn.addActionListener(new AbstractAction(){
+			public void actionPerformed(ActionEvent e){
+				B100_Snapshot.Snapshot(SnapshotBtn,"Corgi00コースマスタ登録・更新.png");
+			}
+		});
 		main_fm.add(entry_btn);
 		
 		Object[] DriverSearchSubFm		= WT200_DriverSearchSubFm.DriverSearchSubFm(x+10,y+10,"");

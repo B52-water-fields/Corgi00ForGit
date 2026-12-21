@@ -37,6 +37,15 @@ public class WT100_StockAdjust_00_Search{
 		main_fm.add(userinfo);
 		main_fm.add(exit_btn);
 		
+		JButton SnapshotBtn = B100_FrameParts.SnapshotBtn();
+		main_fm.add(SnapshotBtn);
+		//スナップショットボタン押下時の挙動
+		SnapshotBtn.addActionListener(new AbstractAction(){
+			public void actionPerformed(ActionEvent e){
+				B100_Snapshot.Snapshot(SnapshotBtn,"Corgi00在庫調整検索.png");
+			}
+		});
+		
 		Object[][] DefinitionRt	= T100_StockAdjustRt.DefinitionRt();
 		
 		//検索条件パネル

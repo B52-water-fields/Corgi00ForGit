@@ -133,6 +133,15 @@ public class WT100_Stock_30_Inventory{
 		main_fm.add(userinfo);
 		main_fm.add(exit_btn);
 		
+		JButton SnapshotBtn = B100_FrameParts.SnapshotBtn();
+		main_fm.add(SnapshotBtn);
+		//スナップショットボタン押下時の挙動
+		SnapshotBtn.addActionListener(new AbstractAction(){
+			public void actionPerformed(ActionEvent e){
+				B100_Snapshot.Snapshot(SnapshotBtn,"Corgi00在庫棚卸.png");
+			}
+		});
+		
 		//検索条件パネル
 		JPanel PN_Search = B100_FrameParts.JPanelSet(10,40,1160,100,"White");
 		JLabel PN_SearchLabel = B100_FrameParts.JLabelSet(0,0,100,20,"棚卸対象",11,0);

@@ -38,6 +38,15 @@ public class WM100_UserMst_01_RenewAndCreate{
 		
 		main_fm.add(userinfo);
 		main_fm.add(exit_btn);
+		
+		JButton SnapshotBtn = B100_FrameParts.SnapshotBtn();
+		main_fm.add(SnapshotBtn);
+		//スナップショットボタン押下時の挙動
+		SnapshotBtn.addActionListener(new AbstractAction(){
+			public void actionPerformed(ActionEvent e){
+				B100_Snapshot.Snapshot(SnapshotBtn,"Corgi00ユーザー登録・修正.png");
+			}
+		});
 		main_fm.add(entry_btn);
 		
 		JButton Check_btn = B100_FrameParts.BtnSet(B100_FrameParts.Width-140, 90,100,20,"CD確認",11);	//ユーザーCDの存在確認

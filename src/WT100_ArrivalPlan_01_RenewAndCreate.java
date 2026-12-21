@@ -46,6 +46,15 @@ public class WT100_ArrivalPlan_01_RenewAndCreate{
 		
 		main_fm.add(userinfo);
 		main_fm.add(exit_btn);
+		
+		JButton SnapshotBtn = B100_FrameParts.SnapshotBtn();
+		main_fm.add(SnapshotBtn);
+		//スナップショットボタン押下時の挙動
+		SnapshotBtn.addActionListener(new AbstractAction(){
+			public void actionPerformed(ActionEvent e){
+				B100_Snapshot.Snapshot(SnapshotBtn,"Corgi00入荷予定登録・修正.png");
+			}
+		});
 		main_fm.add(entry_btn);
 		
 		JLabel LB_ClWh			= B100_FrameParts.JLabelSet(  0, 50,130,20,"担当倉庫:",		11,1);
@@ -496,6 +505,15 @@ public class WT100_ArrivalPlan_01_RenewAndCreate{
 		
 		ItemSearch_fm.add(ItemSearchuserinfo);
 		ItemSearch_fm.add(ItemSearchexit_btn);
+		
+		JButton ItemSearchSnapshotBtn = B100_FrameParts.SnapshotBtn();
+		ItemSearch_fm.add(ItemSearchSnapshotBtn);
+		//スナップショットボタン押下時の挙動
+		ItemSearchSnapshotBtn.addActionListener(new AbstractAction(){
+			public void actionPerformed(ActionEvent e){
+				B100_Snapshot.Snapshot(ItemSearchSnapshotBtn,"Corgi00入荷予定登録・修正　商品検索.png");
+			}
+		});
 		ItemSearch_fm.add(ItemSearchentry_btn);
 		
 		JLabel LB_ItemSearchItemCd		= B100_FrameParts.JLabelSet(  0, 50,130,20,"商品CD:",		11,1);

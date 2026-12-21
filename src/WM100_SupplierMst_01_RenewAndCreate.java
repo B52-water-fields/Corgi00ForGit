@@ -47,6 +47,15 @@ public class WM100_SupplierMst_01_RenewAndCreate{
 
 		main_fm.add(userinfo);
 		main_fm.add(exit_btn);
+		
+		JButton SnapshotBtn = B100_FrameParts.SnapshotBtn();
+		main_fm.add(SnapshotBtn);
+		//スナップショットボタン押下時の挙動
+		SnapshotBtn.addActionListener(new AbstractAction(){
+			public void actionPerformed(ActionEvent e){
+				B100_Snapshot.Snapshot(SnapshotBtn,"Corgi00仕入先マスタ登録・修正.png");
+			}
+		});
 		main_fm.add(entry_btn);
 		
 		Object[][] RtSupplierRt	= M100_SupplierRt.RtSupplierRt();
@@ -251,6 +260,15 @@ public class WM100_SupplierMst_01_RenewAndCreate{
 		
 		DeliverySearch_fm.add(DeliverySearch_userinfo);
 		DeliverySearch_fm.add(DeliverySearch_exit_btn);
+		
+		JButton DeliverySearchSnapshotBtn = B100_FrameParts.SnapshotBtn();
+		DeliverySearch_fm.add(DeliverySearchSnapshotBtn);
+		//スナップショットボタン押下時の挙動
+		DeliverySearchSnapshotBtn.addActionListener(new AbstractAction(){
+			public void actionPerformed(ActionEvent e){
+				B100_Snapshot.Snapshot(DeliverySearchSnapshotBtn,"Corgi00仕入先マスタ登録・修正(届先検索).png");
+			}
+		});
 		DeliverySearch_fm.add(DeliverySearch_entry_btn);
 		
 		//検索条件パネル

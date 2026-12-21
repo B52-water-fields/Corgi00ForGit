@@ -39,6 +39,15 @@ public class WT100_Stock_31_InventryDataArrayEntry{
 		
 		main_fm.add(userinfo);
 		main_fm.add(exit_btn);
+		
+		JButton SnapshotBtn = B100_FrameParts.SnapshotBtn();
+		main_fm.add(SnapshotBtn);
+		//スナップショットボタン押下時の挙動
+		SnapshotBtn.addActionListener(new AbstractAction(){
+			public void actionPerformed(ActionEvent e){
+				B100_Snapshot.Snapshot(SnapshotBtn,"Corgi00在庫棚卸データ登録.png");
+			}
+		});
 		JLabel LB_TgtLoc			= B100_FrameParts.JLabelSet(			  0, 50,100,20,"対象ロケ:"	,11,1);
 		final JTextField TB_TgtLoc	= B100_FrameParts.JTextFieldSet(		100, 50,100,20,TgtLoc		,11,0);
 		JLabel LB2_TgtLoc			= B100_FrameParts.JLabelSet(			200, 50,100,20,B100_DefaultVariable.SearchPrefix	,11,0);

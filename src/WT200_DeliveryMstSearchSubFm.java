@@ -84,6 +84,15 @@ public class WT200_DeliveryMstSearchSubFm{
 		
 		Delivery_fm.add(DeliveryUserinfo);
 		Delivery_fm.add(DeliveryExit_btn);
+		
+		JButton DeliverySnapshotBtn = B100_FrameParts.SnapshotBtn();
+		Delivery_fm.add(DeliverySnapshotBtn);
+		//スナップショットボタン押下時の挙動
+		DeliverySnapshotBtn.addActionListener(new AbstractAction(){
+			public void actionPerformed(ActionEvent e){
+				B100_Snapshot.Snapshot(DeliverySnapshotBtn,"Corgi00届先検索.png");
+			}
+		});
 		Delivery_fm.add(DeliveryEntry_btn);
 		
 		Object[][] DefinitionRt	= M100_DeliveryMstRt.DefinitionRt();

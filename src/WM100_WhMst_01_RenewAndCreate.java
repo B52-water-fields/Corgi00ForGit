@@ -28,6 +28,15 @@ public class WM100_WhMst_01_RenewAndCreate{
 		
 		main_fm.add(userinfo);
 		main_fm.add(exit_btn);
+		
+		JButton SnapshotBtn = B100_FrameParts.SnapshotBtn();
+		main_fm.add(SnapshotBtn);
+		//スナップショットボタン押下時の挙動
+		SnapshotBtn.addActionListener(new AbstractAction(){
+			public void actionPerformed(ActionEvent e){
+				B100_Snapshot.Snapshot(SnapshotBtn,"Corgi00倉庫（事業所）登録・修正.png");
+			}
+		});
 		main_fm.add(entry_btn);
 		
 		Object[][] RtWhMstRt	= M100_WhMstRt.RtWhMstRt();

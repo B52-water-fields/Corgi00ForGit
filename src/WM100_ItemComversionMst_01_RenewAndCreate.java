@@ -31,13 +31,22 @@ public class WM100_ItemComversionMst_01_RenewAndCreate{
 		if(y==0) {y=SetY;}
 		RenewFg = false;
 		
-		final JFrame main_fm = B100_FrameParts.FrameCreate(x,y,500,500,"Corgi00商品変換マスタ登録・修正　WM100_ItemComversionMst_01_RenewAndCreate","");
+		final JFrame main_fm = B100_FrameParts.FrameCreate(x,y,600,500,"Corgi00商品変換マスタ登録・修正　WM100_ItemComversionMst_01_RenewAndCreate","");
 		JLabel userinfo = B100_FrameParts.UserInfo();
 		JButton exit_btn = B100_FrameParts.ExitBtn();
 		JButton entry_btn = B100_FrameParts.EntryBtn();
 
 		main_fm.add(userinfo);
 		main_fm.add(exit_btn);
+		
+		JButton SnapshotBtn = B100_FrameParts.SnapshotBtn();
+		main_fm.add(SnapshotBtn);
+		//スナップショットボタン押下時の挙動
+		SnapshotBtn.addActionListener(new AbstractAction(){
+			public void actionPerformed(ActionEvent e){
+				B100_Snapshot.Snapshot(SnapshotBtn,"Corgi00商品変換マスタ登録・修正.png");
+			}
+		});
 		main_fm.add(entry_btn);
 		
 		Object[][] RtItemComversionMstRt	= M100_ItemComversionMstRt.RtItemComversionMstRt();
@@ -185,6 +194,15 @@ public class WM100_ItemComversionMst_01_RenewAndCreate{
 
 		ItemSearch_fm.add(ItemSearch_userinfo);
 		ItemSearch_fm.add(ItemSearch_exit_btn);
+		
+		JButton ItemSearchSnapshotBtn = B100_FrameParts.SnapshotBtn();
+		ItemSearch_fm.add(ItemSearchSnapshotBtn);
+		//スナップショットボタン押下時の挙動
+		ItemSearchSnapshotBtn.addActionListener(new AbstractAction(){
+			public void actionPerformed(ActionEvent e){
+				B100_Snapshot.Snapshot(ItemSearchSnapshotBtn,"Corgi00商品変換マスタ登録・修正(商品検索).png");
+			}
+		});
 		ItemSearch_fm.add(ItemSearch_entry_btn);
 		
 		//検索条件パネル

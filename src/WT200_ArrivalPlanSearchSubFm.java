@@ -41,6 +41,15 @@ public class WT200_ArrivalPlanSearchSubFm{
 		
 		ArrivalPlan_fm.add(ArrivalPlanUserinfo);
 		ArrivalPlan_fm.add(ArrivalPlanExit_btn);
+		
+		JButton ArrivalPlanSnapshotBtn = B100_FrameParts.SnapshotBtn();
+		ArrivalPlan_fm.add(ArrivalPlanSnapshotBtn);
+		//スナップショットボタン押下時の挙動
+		ArrivalPlanSnapshotBtn.addActionListener(new AbstractAction(){
+			public void actionPerformed(ActionEvent e){
+				B100_Snapshot.Snapshot(ArrivalPlanSnapshotBtn,"Corgi00未入荷予定検索.png");
+			}
+		});
 		ArrivalPlan_fm.add(ArrivalPlanEntry_btn);
 		
 		Object[][] DefinitionRt	= T100_ArrivalPlanHdRt.DefinitionRt();

@@ -50,6 +50,15 @@ public class WT200_LocSearchSubFm{
 		
 		Loc_fm.add(LocUserinfo);
 		Loc_fm.add(LocExit_btn);
+		
+		JButton LocSnapshotBtn = B100_FrameParts.SnapshotBtn();
+		Loc_fm.add(LocSnapshotBtn);
+		//スナップショットボタン押下時の挙動
+		LocSnapshotBtn.addActionListener(new AbstractAction(){
+			public void actionPerformed(ActionEvent e){
+				B100_Snapshot.Snapshot(LocSnapshotBtn,"Corgi00ロケーション検索.png");
+			}
+		});
 		Loc_fm.add(LocEntry_btn);
 		
 		Object[][] DefinitionRt= M100_LocationMstRt.DefinitionRt();

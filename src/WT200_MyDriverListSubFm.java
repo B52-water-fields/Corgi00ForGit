@@ -47,6 +47,15 @@ public class WT200_MyDriverListSubFm{
 		
 		main_fm.add(Userinfo);
 		main_fm.add(Exit_btn);
+		
+		JButton SnapshotBtn = B100_FrameParts.SnapshotBtn();
+		main_fm.add(SnapshotBtn);
+		//スナップショットボタン押下時の挙動
+		SnapshotBtn.addActionListener(new AbstractAction(){
+			public void actionPerformed(ActionEvent e){
+				B100_Snapshot.Snapshot(SnapshotBtn,"Corgi00俺の構成員検索.png");
+			}
+		});
 		main_fm.add(Entry_btn);
 		
 		//検索条件パネル

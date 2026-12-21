@@ -44,6 +44,15 @@ public class WT100_WarehouseHistorySearch{
 		main_fm.add(userinfo);
 		main_fm.add(exit_btn);
 		
+		JButton SnapshotBtn = B100_FrameParts.SnapshotBtn();
+		main_fm.add(SnapshotBtn);
+		//スナップショットボタン押下時の挙動
+		SnapshotBtn.addActionListener(new AbstractAction(){
+			public void actionPerformed(ActionEvent e){
+				B100_Snapshot.Snapshot(SnapshotBtn,"Corgi00在庫履歴検索.png");
+			}
+		});
+		
 		Object[][] DefinitionRt	= Tools100_WarehouseHistory.DefinitionRt();
 		Object[] ItemSearchSubFm = WT200_ItemSearchSubFm.ItemSearchSubFm(x,y,A00000_Main.ClWh,A00000_Main.ClCd,"ZK");
 		

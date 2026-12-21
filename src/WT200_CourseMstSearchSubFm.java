@@ -36,6 +36,15 @@ public class WT200_CourseMstSearchSubFm{
 		
 		Course_fm.add(CourseUserinfo);
 		Course_fm.add(CourseExit_btn);
+		
+		JButton CourseSnapshotBtn = B100_FrameParts.SnapshotBtn();
+		Course_fm.add(CourseSnapshotBtn);
+		//スナップショットボタン押下時の挙動
+		CourseSnapshotBtn.addActionListener(new AbstractAction(){
+			public void actionPerformed(ActionEvent e){
+				B100_Snapshot.Snapshot(CourseSnapshotBtn,"Corgi00コースグループ検索.png");
+			}
+		});
 		Course_fm.add(CourseEntry_btn);
 		Object[][] DefinitionRt	= M100_CourseMSTRt.DefinitionRt();
 		

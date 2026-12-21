@@ -43,6 +43,15 @@ public class WM100_DeliveryComversionMst_01_RenewAndCreate{
 		
 		main_fm.add(userinfo);
 		main_fm.add(exit_btn);
+		
+		JButton SnapshotBtn = B100_FrameParts.SnapshotBtn();
+		main_fm.add(SnapshotBtn);
+		//スナップショットボタン押下時の挙動
+		SnapshotBtn.addActionListener(new AbstractAction(){
+			public void actionPerformed(ActionEvent e){
+				B100_Snapshot.Snapshot(SnapshotBtn,"Corgi00届先変換マスタ登録・更新.png");
+			}
+		});
 		main_fm.add(entry_btn);
 		
 		Object[][] RtDeliveryComversionMstRt	= M100_DeliveryComversionMstRt.RtDeliveryComversionMstRt();
@@ -339,6 +348,15 @@ public class WM100_DeliveryComversionMst_01_RenewAndCreate{
 		final JFrame DeliSearch_fm = B100_FrameParts.FrameCreate(x+20,y+20,650,650,"Corgi00届先変換マスタ登録・更新(届先検索)　WM100_DeliveryComversionMst_01_RenewAndCreate","");
 		JButton DeliSearchExit_btn = B100_FrameParts.ExitBtn();
 		DeliSearch_fm.add(DeliSearchExit_btn);
+		
+		JButton DeliSearchSnapshotBtn = B100_FrameParts.SnapshotBtn();
+		DeliSearch_fm.add(DeliSearchSnapshotBtn);
+		//スナップショットボタン押下時の挙動
+		DeliSearchSnapshotBtn.addActionListener(new AbstractAction(){
+			public void actionPerformed(ActionEvent e){
+				B100_Snapshot.Snapshot(DeliSearchSnapshotBtn,"Corgi00届先変換マスタ登録・更新(届先検索).png");
+			}
+		});
 		DeliSearchExit_btn.addActionListener(new AbstractAction(){
 			public void actionPerformed(ActionEvent e){
 				DeliSearch_fm.setVisible(false);

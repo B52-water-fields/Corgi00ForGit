@@ -83,6 +83,15 @@ public class WT100_ArrivalPlan_05_ArrayEntrySourceDataView{
 		
 		main_fm.add(userinfo);
 		main_fm.add(exit_btn);
+		
+		JButton SnapshotBtn = B100_FrameParts.SnapshotBtn();
+		main_fm.add(SnapshotBtn);
+		//スナップショットボタン押下時の挙動
+		SnapshotBtn.addActionListener(new AbstractAction(){
+			public void actionPerformed(ActionEvent e){
+				B100_Snapshot.Snapshot(SnapshotBtn,"Corgi00入荷予定取込（データ内容確認）.png");
+			}
+		});
 		main_fm.add(entry_btn);
 		
 		JLabel LB_Msg 	= B100_FrameParts.JLabelSet( 10, 50,300,20,"以下のデータを取込もうとしています"	,11,0);

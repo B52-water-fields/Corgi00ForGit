@@ -57,6 +57,15 @@ public class WT200_OkuriMsSearchSubFm{
 		
 		OkuriMs_fm.add(OkuriMsUserinfo);
 		OkuriMs_fm.add(OkuriMsExit_btn);
+		
+		JButton OkuriMsSnapshotBtn = B100_FrameParts.SnapshotBtn();
+		OkuriMs_fm.add(OkuriMsSnapshotBtn);
+		//スナップショットボタン押下時の挙動
+		OkuriMsSnapshotBtn.addActionListener(new AbstractAction(){
+			public void actionPerformed(ActionEvent e){
+				B100_Snapshot.Snapshot(OkuriMsSnapshotBtn,"Corgi00出荷明細検索.png");
+			}
+		});
 		OkuriMs_fm.add(OkuriMsEntry_btn);
 		
 		Object[][] DefinitionRt = T100_OkuriMsRt.DefinitionRt();

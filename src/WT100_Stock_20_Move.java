@@ -76,6 +76,15 @@ public class WT100_Stock_20_Move{
 		main_fm.add(userinfo);
 		main_fm.add(exit_btn);
 		
+		JButton SnapshotBtn = B100_FrameParts.SnapshotBtn();
+		main_fm.add(SnapshotBtn);
+		//スナップショットボタン押下時の挙動
+		SnapshotBtn.addActionListener(new AbstractAction(){
+			public void actionPerformed(ActionEvent e){
+				B100_Snapshot.Snapshot(SnapshotBtn,"Corgi00在庫移動.png");
+			}
+		});
+		
 		/*移動商品情報*/
 		JLabel LB_ClCd						= B100_FrameParts.JLabelSet(		  0, 50,100,20,"荷主:"				,11,1);
 		JLabel LB_WhCd						= B100_FrameParts.JLabelSet(		  0, 75,100,20,"倉庫:"				,11,1);
@@ -531,6 +540,15 @@ public class WT100_Stock_20_Move{
 		
 		Loc_fm.add(LocUserinfo);
 		Loc_fm.add(LocExit_btn);
+		
+		JButton LocSnapshotBtn = B100_FrameParts.SnapshotBtn();
+		Loc_fm.add(LocSnapshotBtn);
+		//スナップショットボタン押下時の挙動
+		LocSnapshotBtn.addActionListener(new AbstractAction(){
+			public void actionPerformed(ActionEvent e){
+				B100_Snapshot.Snapshot(LocSnapshotBtn,"Corgi00在庫調整(ロケ検索).png");
+			}
+		});
 		Loc_fm.add(LocEntry_btn);
 		JLabel LB_SearchLoc					= B100_FrameParts.JLabelSet(		  0, 50,130,20,"ロケーション:"		,11,1);
 		JLabel LB_SearchLocName				= B100_FrameParts.JLabelSet(		  0, 75,130,20,"ロケーション名:"	,11,1);

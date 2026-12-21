@@ -36,6 +36,15 @@ public class WM100_CarMst_00_Search{
 		main_fm.add(userinfo);
 		main_fm.add(exit_btn);
 		
+		JButton SnapshotBtn = B100_FrameParts.SnapshotBtn();
+		main_fm.add(SnapshotBtn);
+		//スナップショットボタン押下時の挙動
+		SnapshotBtn.addActionListener(new AbstractAction(){
+			public void actionPerformed(ActionEvent e){
+				B100_Snapshot.Snapshot(SnapshotBtn,"Corgi00車輛検索.png");
+			}
+		});
+		
 		Object[][] DefinitionRt	= M100_CarMstRt.DefinitionRt();
 		
 		//検索条件パネル

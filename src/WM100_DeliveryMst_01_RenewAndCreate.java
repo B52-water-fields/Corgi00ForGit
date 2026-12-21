@@ -41,6 +41,15 @@ public class WM100_DeliveryMst_01_RenewAndCreate{
 		
 		main_fm.add(userinfo);
 		main_fm.add(exit_btn);
+		
+		JButton SnapshotBtn = B100_FrameParts.SnapshotBtn();
+		main_fm.add(SnapshotBtn);
+		//スナップショットボタン押下時の挙動
+		SnapshotBtn.addActionListener(new AbstractAction(){
+			public void actionPerformed(ActionEvent e){
+				B100_Snapshot.Snapshot(SnapshotBtn,"Corgi00届先マスタ登録・更新.png");
+			}
+		});
 		if(!"JIS".equals(DepartmentCd)) {
 			main_fm.add(entry_btn);
 		}
@@ -279,6 +288,15 @@ public class WM100_DeliveryMst_01_RenewAndCreate{
 		
 		SameDelivery_fm.add(SameDelivery_userinfo);
 		SameDelivery_fm.add(SameDelivery_exit_btn);
+		
+		JButton SameDeliverySnapshotBtn = B100_FrameParts.SnapshotBtn();
+		SameDelivery_fm.add(SameDeliverySnapshotBtn);
+		//スナップショットボタン押下時の挙動
+		SameDeliverySnapshotBtn.addActionListener(new AbstractAction(){
+			public void actionPerformed(ActionEvent e){
+				B100_Snapshot.Snapshot(SameDeliverySnapshotBtn,"Corgi00届先マスタ登録・更新.png");
+			}
+		});
 		JLabel LB_Msg  = B100_FrameParts.JLabelSet(	10,40,300,20,"以下の届先と重複していませんか？" ,11,0);
 		SameDelivery_fm.add(LB_Msg);
 		

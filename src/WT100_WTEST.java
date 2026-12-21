@@ -39,6 +39,15 @@ public class WT100_WTEST{
 
 		main_fm.add(userinfo);
 		main_fm.add(exit_btn);
+		
+		JButton SnapshotBtn = B100_FrameParts.SnapshotBtn();
+		main_fm.add(SnapshotBtn);
+		//スナップショットボタン押下時の挙動
+		SnapshotBtn.addActionListener(new AbstractAction(){
+			public void actionPerformed(ActionEvent e){
+				B100_Snapshot.Snapshot(SnapshotBtn,"Corgi00在庫移動検索.png");
+			}
+		});
 
 		//検索条件パネル
 		JPanel PN_Search = B100_FrameParts.JPanelSet(10,40,1210,470,"White");

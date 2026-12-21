@@ -56,6 +56,15 @@ public class WT200_StockSearchSubFm{
 		
 		Stock_fm.add(StockUserinfo);
 		Stock_fm.add(StockExit_btn);
+		
+		JButton StockSnapshotBtn = B100_FrameParts.SnapshotBtn();
+		Stock_fm.add(StockSnapshotBtn);
+		//スナップショットボタン押下時の挙動
+		StockSnapshotBtn.addActionListener(new AbstractAction(){
+			public void actionPerformed(ActionEvent e){
+				B100_Snapshot.Snapshot(StockSnapshotBtn,"Corgi00在庫検索.png");
+			}
+		});
 		Stock_fm.add(StockEntry_btn);
 		
 		Object[][] DefinitionRt	= T100_StockRt.DefinitionRt();

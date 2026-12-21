@@ -38,6 +38,15 @@ public class WM100_Course_02ExcelEntry{
 		
 		main_fm.add(userinfo);
 		main_fm.add(exit_btn);
+		
+		JButton SnapshotBtn = B100_FrameParts.SnapshotBtn();
+		main_fm.add(SnapshotBtn);
+		//スナップショットボタン押下時の挙動
+		SnapshotBtn.addActionListener(new AbstractAction(){
+			public void actionPerformed(ActionEvent e){
+				B100_Snapshot.Snapshot(SnapshotBtn,"Corgi00コースマスタ登録（エクセル）.png");
+			}
+		});
 		main_fm.add(entry_btn);
 		
 		String SheetName = "";
@@ -99,6 +108,15 @@ public class WM100_Course_02ExcelEntry{
 		
 		main_fm.add(userinfo);
 		main_fm.add(exit_btn);
+		
+		JButton SnapshotBtn = B100_FrameParts.SnapshotBtn();
+		main_fm.add(SnapshotBtn);
+		//スナップショットボタン押下時の挙動
+		SnapshotBtn.addActionListener(new AbstractAction(){
+			public void actionPerformed(ActionEvent e){
+				B100_Snapshot.Snapshot(SnapshotBtn,"Corgi00コースマスタ登録（エクセル）.png");
+			}
+		});
 		main_fm.add(entry_btn);
 		
 		Object[][] RtCourseMSTRt	= M100_CourseMSTRt.RtCourseMSTRt();

@@ -61,6 +61,15 @@ public class WM100_MyDriverList_01_RenewAndCreate{
 		
 		main_fm.add(userinfo);
 		main_fm.add(exit_btn);
+		
+		JButton SnapshotBtn = B100_FrameParts.SnapshotBtn();
+		main_fm.add(SnapshotBtn);
+		//スナップショットボタン押下時の挙動
+		SnapshotBtn.addActionListener(new AbstractAction(){
+			public void actionPerformed(ActionEvent e){
+				B100_Snapshot.Snapshot(SnapshotBtn,"Corgi00俺の構成員登録・更新.png");
+			}
+		});
 		main_fm.add(entry_btn);
 		
 		Object[][] RtMyDriverListRt	= M100_MyDriverListRt.RtMyDriverListRt();

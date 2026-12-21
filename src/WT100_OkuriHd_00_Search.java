@@ -90,6 +90,15 @@ public class WT100_OkuriHd_00_Search{
         JButton exit_btn = B100_FrameParts.ExitBtn();
         main_fm.add(userinfo);
         main_fm.add(exit_btn);
+        
+        JButton SnapshotBtn = B100_FrameParts.SnapshotBtn();
+        main_fm.add(SnapshotBtn);
+        //スナップショットボタン押下時の挙動
+        SnapshotBtn.addActionListener(new AbstractAction(){
+        	public void actionPerformed(ActionEvent e){
+        		B100_Snapshot.Snapshot(SnapshotBtn,"Corgi00送り状検索.png");
+        	}
+        });
 
         //検索条件パネル
         JPanel PN_Search = B100_FrameParts.JPanelSet(10,40,1160,325,"White");

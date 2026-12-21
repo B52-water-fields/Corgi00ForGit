@@ -73,6 +73,15 @@ public class WT100_Stock_10_Adjust{
 		
 		main_fm.add(userinfo);
 		main_fm.add(exit_btn);
+		
+		JButton SnapshotBtn = B100_FrameParts.SnapshotBtn();
+		main_fm.add(SnapshotBtn);
+		//スナップショットボタン押下時の挙動
+		SnapshotBtn.addActionListener(new AbstractAction(){
+			public void actionPerformed(ActionEvent e){
+				B100_Snapshot.Snapshot(SnapshotBtn,"Corgi00在庫調整.png");
+			}
+		});
 		main_fm.add(entry_btn);
 
 		JLabel LB_ClCd									= B100_FrameParts.JLabelSet(					  0, 50,150,20,"荷主:"				,11,1);
@@ -412,6 +421,15 @@ public class WT100_Stock_10_Adjust{
 		
 		Loc_fm.add(LocUserinfo);
 		Loc_fm.add(LocExit_btn);
+		
+		JButton LocSnapshotBtn = B100_FrameParts.SnapshotBtn();
+		Loc_fm.add(LocSnapshotBtn);
+		//スナップショットボタン押下時の挙動
+		LocSnapshotBtn.addActionListener(new AbstractAction(){
+			public void actionPerformed(ActionEvent e){
+				B100_Snapshot.Snapshot(LocSnapshotBtn,"Corgi00在庫調整(ロケ検索).png");
+			}
+		});
 		Loc_fm.add(LocEntry_btn);
 		JLabel LB_SearchLoc					= B100_FrameParts.JLabelSet(		  0, 50,130,20,"ロケーション:"		,11,1);
 		JLabel LB_SearchLocName				= B100_FrameParts.JLabelSet(		  0, 75,130,20,"ロケーション名:"	,11,1);
@@ -484,6 +502,15 @@ public class WT100_Stock_10_Adjust{
 		
 		Item_fm.add(ItemUserinfo);
 		Item_fm.add(ItemExit_btn);
+		
+		JButton ItemSnapshotBtn = B100_FrameParts.SnapshotBtn();
+		Item_fm.add(ItemSnapshotBtn);
+		//スナップショットボタン押下時の挙動
+		ItemSnapshotBtn.addActionListener(new AbstractAction(){
+			public void actionPerformed(ActionEvent e){
+				B100_Snapshot.Snapshot(ItemSnapshotBtn,"Corgi00在庫調整(商品検索).png");
+			}
+		});
 		Item_fm.add(ItemEntry_btn);
 		JLabel LB_SearchItemCd  						= B100_FrameParts.JLabelSet(		  0, 50,130,20,"商品コード:"			,11,1);
 		JLabel LB_SearchItemName  						= B100_FrameParts.JLabelSet(		  0, 75,130,20,"商品名:"				,11,1);

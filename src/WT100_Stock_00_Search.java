@@ -425,6 +425,15 @@ public class WT100_Stock_00_Search{
 		
 		LookUp_fm.add(LookUpUserinfo);
 		LookUp_fm.add(LookUpExit_btn);
+		
+		JButton LookUpSnapshotBtn = B100_FrameParts.SnapshotBtn();
+		LookUp_fm.add(LookUpSnapshotBtn);
+		//スナップショットボタン押下時の挙動
+		LookUpSnapshotBtn.addActionListener(new AbstractAction(){
+			public void actionPerformed(ActionEvent e){
+				B100_Snapshot.Snapshot(LookUpSnapshotBtn,"Corgi00在庫検索(詳細表示).png");
+			}
+		});
 		LookUp_fm.add(LookUpAdjust_btn);
 		
 		JLabel LB_LookUpWh					= B100_FrameParts.JLabelSet(  0, 50,130,20,RtStockRt[T100_StockRt.ColWhCd][3]			+":"	,11,1);

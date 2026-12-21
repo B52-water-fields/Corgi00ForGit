@@ -42,6 +42,15 @@ public class WM100_CautionMst_01_RenewAndCreate{
 		
 		main_fm.add(userinfo);
 		main_fm.add(exit_btn);
+		
+		JButton SnapshotBtn = B100_FrameParts.SnapshotBtn();
+		main_fm.add(SnapshotBtn);
+		//スナップショットボタン押下時の挙動
+		SnapshotBtn.addActionListener(new AbstractAction(){
+			public void actionPerformed(ActionEvent e){
+				B100_Snapshot.Snapshot(SnapshotBtn,"Corgi00届先注意事項マスタ登録・更新.png");
+			}
+		});
 		main_fm.add(entry_btn);
 		
 		Object[][] RtCautionMstRt = M100_CautionMstRt.RtCautionMstRt();
@@ -204,10 +213,19 @@ public class WM100_CautionMst_01_RenewAndCreate{
 		/*----------------------------------------------------------
 		荷主Grp検索
 		----------------------------------------------------------*/
-		final JFrame  ClGrpSearch_fm = B100_FrameParts.FrameCreate(x+20,y+20,500,500,"Corgi00届先注意事項マスタ登録・更新(荷主Grp検索)　WM100_CautionMst_01_RenewAndCreate","");
+		final JFrame  ClGrpSearch_fm = B100_FrameParts.FrameCreate(x+20,y+20,600,500,"Corgi00届先注意事項マスタ登録・更新(荷主Grp検索)　WM100_CautionMst_01_RenewAndCreate","");
 		JButton  ClGrpSearchexit_btn = B100_FrameParts.ExitBtn();
 		
 		ClGrpSearch_fm.add(ClGrpSearchexit_btn);
+		
+		JButton ClGrpSearchSnapshotBtn = B100_FrameParts.SnapshotBtn();
+		ClGrpSearch_fm.add(ClGrpSearchSnapshotBtn);
+		//スナップショットボタン押下時の挙動
+		ClGrpSearchSnapshotBtn.addActionListener(new AbstractAction(){
+			public void actionPerformed(ActionEvent e){
+				B100_Snapshot.Snapshot(ClGrpSearchSnapshotBtn,"Corgi00届先注意事項マスタ登録・更新(荷主Grp検索).png");
+			}
+		});
 		
 		//編集可能カラムの指定
 		B100_TableControl.RenewTgt = new int[1];
@@ -388,10 +406,19 @@ public class WM100_CautionMst_01_RenewAndCreate{
 		届先検索
 		----------------------------------------------------------*/
 		
-		final JFrame DeliverySearch_fm = B100_FrameParts.FrameCreate(x+20,y+20,500,500,"Corgi00届先注意事項マスタ登録・更新(届先検索)　WM100_CautionMst_01_RenewAndCreate","");
+		final JFrame DeliverySearch_fm = B100_FrameParts.FrameCreate(x+20,y+20,600,500,"Corgi00届先注意事項マスタ登録・更新(届先検索)　WM100_CautionMst_01_RenewAndCreate","");
 		JButton  DeliverySearchexit_btn = B100_FrameParts.ExitBtn();
 		
 		DeliverySearch_fm.add(DeliverySearchexit_btn);
+		
+		JButton DeliverySearchSnapshotBtn = B100_FrameParts.SnapshotBtn();
+		DeliverySearch_fm.add(DeliverySearchSnapshotBtn);
+		//スナップショットボタン押下時の挙動
+		DeliverySearchSnapshotBtn.addActionListener(new AbstractAction(){
+			public void actionPerformed(ActionEvent e){
+				B100_Snapshot.Snapshot(DeliverySearchSnapshotBtn,"Corgi00届先注意事項マスタ登録・更新(届先検索).png");
+			}
+		});
 		
 		DeliverySearchexit_btn.addActionListener(new AbstractAction(){
 			public void actionPerformed(ActionEvent e){

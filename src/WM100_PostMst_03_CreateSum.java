@@ -30,6 +30,15 @@ public class WM100_PostMst_03_CreateSum{
 		
 		main_fm.add(userinfo);
 		main_fm.add(exit_btn);
+		
+		JButton SnapshotBtn = B100_FrameParts.SnapshotBtn();
+		main_fm.add(SnapshotBtn);
+		//スナップショットボタン押下時の挙動
+		SnapshotBtn.addActionListener(new AbstractAction(){
+			public void actionPerformed(ActionEvent e){
+				B100_Snapshot.Snapshot(SnapshotBtn,"Corgi00郵便番号一括登録.png");
+			}
+		});
 		main_fm.add(entry_btn);
 		
 		JLabel LB_EntryPost = B100_FrameParts.JLabelSet(				 10,40,100,20,"郵便番号"  ,11,2);
@@ -186,6 +195,15 @@ public class WM100_PostMst_03_CreateSum{
 			
 			main_fm.add(userinfo);
 			main_fm.add(exit_btn);
+			
+			JButton SnapshotBtn = B100_FrameParts.SnapshotBtn();
+			main_fm.add(SnapshotBtn);
+			//スナップショットボタン押下時の挙動
+			SnapshotBtn.addActionListener(new AbstractAction(){
+				public void actionPerformed(ActionEvent e){
+					B100_Snapshot.Snapshot(SnapshotBtn,"Corgi00郵便番号登録（エクセル）.png");
+				}
+			});
 			main_fm.add(entry_btn);
 			
 			JLabel LB_SheetList	= B100_FrameParts.JLabelSet(	10, 40,300,20,"以下のデータを登録しようとしています",11,0);

@@ -33,6 +33,15 @@ public class WT100_Stock_32_InventryDataExcelEntry{
 		
 		main_fm.add(userinfo);
 		main_fm.add(exit_btn);
+		
+		JButton SnapshotBtn = B100_FrameParts.SnapshotBtn();
+		main_fm.add(SnapshotBtn);
+		//スナップショットボタン押下時の挙動
+		SnapshotBtn.addActionListener(new AbstractAction(){
+			public void actionPerformed(ActionEvent e){
+				B100_Snapshot.Snapshot(SnapshotBtn,"Corgi00棚卸情報登録（エクセル）.png");
+			}
+		});
 		main_fm.add(entry_btn);
 		
 		String SheetName = "";
@@ -93,6 +102,15 @@ public class WT100_Stock_32_InventryDataExcelEntry{
 		
 		main_fm.add(userinfo);
 		main_fm.add(exit_btn);
+		
+		JButton SnapshotBtn = B100_FrameParts.SnapshotBtn();
+		main_fm.add(SnapshotBtn);
+		//スナップショットボタン押下時の挙動
+		SnapshotBtn.addActionListener(new AbstractAction(){
+			public void actionPerformed(ActionEvent e){
+				B100_Snapshot.Snapshot(SnapshotBtn,"Corgi00棚卸情報登録（エクセル）.png");
+			}
+		});
 		main_fm.add(entry_btn);
 		
 		Object[][] RtStockInventory	= WT100_Stock_30_Inventory.RtStockInventory();

@@ -42,6 +42,15 @@ public class WT200_ItemSearchSubFm{
 		
 		Item_fm.add(ItemUserinfo);
 		Item_fm.add(ItemExit_btn);
+		
+		JButton ItemSnapshotBtn = B100_FrameParts.SnapshotBtn();
+		Item_fm.add(ItemSnapshotBtn);
+		//スナップショットボタン押下時の挙動
+		ItemSnapshotBtn.addActionListener(new AbstractAction(){
+			public void actionPerformed(ActionEvent e){
+				B100_Snapshot.Snapshot(ItemSnapshotBtn,"Corgi00商品検索.png");
+			}
+		});
 		Item_fm.add(ItemEntry_btn);
 		
 		Object[][] DefinitionRt = M100_ItemMstRt.DefinitionRt();

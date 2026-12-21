@@ -38,6 +38,15 @@ public class WM100_DeliveryComversionMst_02_ExcelEntry{
 		
 		main_fm.add(userinfo);
 		main_fm.add(exit_btn);
+		
+		JButton SnapshotBtn = B100_FrameParts.SnapshotBtn();
+		main_fm.add(SnapshotBtn);
+		//スナップショットボタン押下時の挙動
+		SnapshotBtn.addActionListener(new AbstractAction(){
+			public void actionPerformed(ActionEvent e){
+				B100_Snapshot.Snapshot(SnapshotBtn,"Corgi00届先変換マスタ登録（エクセル）.png");
+			}
+		});
 		main_fm.add(entry_btn);
 		
 		final String[] SheetList = B100_ExcelControl.ExcelSheetList(TgtFilePath);
@@ -93,6 +102,15 @@ public class WM100_DeliveryComversionMst_02_ExcelEntry{
 		
 		main_fm.add(userinfo);
 		main_fm.add(exit_btn);
+		
+		JButton SnapshotBtn = B100_FrameParts.SnapshotBtn();
+		main_fm.add(SnapshotBtn);
+		//スナップショットボタン押下時の挙動
+		SnapshotBtn.addActionListener(new AbstractAction(){
+			public void actionPerformed(ActionEvent e){
+				B100_Snapshot.Snapshot(SnapshotBtn,"Corgi00届先変換マスタ登録（エクセル）.png");
+			}
+		});
 		main_fm.add(entry_btn);
 		
 		Object[][] RtDeliveryComversionMstRt = M100_DeliveryComversionMstRt.RtDeliveryComversionMstRt();
