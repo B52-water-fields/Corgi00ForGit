@@ -21,6 +21,17 @@ public class A00001_MstMain{
 		JLabel userinfo = B100_FrameParts.UserInfo();
 		JButton exit_btn = B100_FrameParts.ExitBtn();
 		
+		
+		JButton SnapshotBtn = B100_FrameParts.SnapshotBtn();
+		main_fm.add(SnapshotBtn);
+		//スナップショットボタン押下時の挙動
+		SnapshotBtn.addActionListener(new AbstractAction(){
+			public void actionPerformed(ActionEvent e){
+				B100_Snapshot.Snapshot(SnapshotBtn,"Corgi00マスタメニュー.png");
+			}
+		});
+		
+		
 		//荷主設定パネル
 		JPanel PN_AboutClient 	= B100_FrameParts.JPanelSet(		 10, 40,740,235,"White");
 		JLabel LB_AboutClient 	= B100_FrameParts.JLabelSet(		 10,  0,150,20,"荷主毎設定",11,0);
