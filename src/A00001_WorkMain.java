@@ -66,8 +66,12 @@ public class A00001_WorkMain{
 		PN_AboutDeliveryPlan.add(LB_AboutDeliveryPlan);
 		
 		//出荷指示一括登録
-		JButton OkuriSomeEntry = B100_FrameParts.BtnSet(					 20, 25,120,20,"出荷指示一括登録",9);
+		JButton OkuriSomeEntry = B100_FrameParts.BtnSet(					 20, 25,120,20,"指示一括登録",9);
 		PN_AboutDeliveryPlan.add(OkuriSomeEntry);
+		
+		//出荷指示一括（任意）登録
+		JButton OkuriAnySomeEntry = B100_FrameParts.BtnSet(				 20, 50,120,20,"指示一括(任意)登録",9);
+		PN_AboutDeliveryPlan.add(OkuriAnySomeEntry);
 		
 		/*************************************/
 		/*************************************/
@@ -271,6 +275,17 @@ public class A00001_WorkMain{
 				main_fm.setVisible(false);
 				main_fm.dispose();
 				WT100_OkuriData_04_SomeEntry.OkuriDataSomeEntry(0,0);
+			}
+		});
+		//出荷指示一括（任意）登録
+		OkuriAnySomeEntry.addActionListener(new AbstractAction(){
+			public void actionPerformed(ActionEvent e){
+				SetX=main_fm.getX();
+				SetY=main_fm.getY();
+
+				main_fm.setVisible(false);
+				main_fm.dispose();
+				WT100_Okuridata_10_AnySomeEntry.OkuridataAnySomeEntry(0,0);
 			}
 		});
 		

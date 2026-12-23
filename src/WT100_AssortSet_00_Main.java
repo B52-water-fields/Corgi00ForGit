@@ -154,6 +154,10 @@ public class WT100_AssortSet_00_Main{
 			}
 		});
 		
+		ArrayList<String> DeliCdList	= new ArrayList<String>();
+		ArrayList<String> DeliNameList	= new ArrayList<String>();
+		ArrayList<String> DeliAddList	= new ArrayList<String>();
+		
 		//検索条件パネル
 		JPanel PN_Search = B100_FrameParts.JPanelSet(10,40,1160,250,"White");
 		JLabel PN_SearchLabel = B100_FrameParts.JLabelSet(0,0,200,20,"配車対象_絞込条件",11,0);
@@ -161,6 +165,14 @@ public class WT100_AssortSet_00_Main{
 		main_fm.add(PN_Search);
 		
 		Object[][] OkuriHdRt = OkuriHdRt(TgtPlandate,TgtWhCd,TgtClGpCD);
+		
+		final Object[][] SetData = new Object[OkuriHdRt.length][T100_OkuriHdRt.RtOkuriHdRt().length+5];
+		
+		for(int i01=0;i01<OkuriHdRt.length;i01++) {
+			for(int i02=0;i02<OkuriHdRt[i01].length;i02++) {
+				SetData[i01][i02]	= OkuriHdRt[i01][i02];
+			}
+		}
 		
 		RenewFg = true;
 		main_fm.setVisible(true);
