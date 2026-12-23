@@ -155,8 +155,42 @@ public class WT100_OkuriData_04_SomeEntry{
 		main_fm.add(SPHdCom);
 		main_fm.add(SPMsCom);
 		
+		//CSV取込ボタン
+		JButton CsvGetBtn = B100_FrameParts.BtnSet(			 30,655,100,20,"csv取込"		,11);
+		main_fm.add(CsvGetBtn);
+		
+		//Excel取込ボタン
+		JButton ExcelGetBtn = B100_FrameParts.BtnSet(			150,655,100,20,"Excel取込"		,11);
+		main_fm.add(ExcelGetBtn);
+		
+		//一回全消去ボタン
+		JButton AllClearBtn = B100_FrameParts.BtnSet(			270,655,100,20,"一回全消去"		,11);
+		main_fm.add(AllClearBtn);
+		
 		RenewFg = true;
 		main_fm.setVisible(true);
+		
+		//一回全消去ボタン押下時の挙動
+		AllClearBtn.addActionListener(new AbstractAction(){
+			public void actionPerformed(ActionEvent e){
+				if(RenewFg) {
+					RenewFg	= false;
+					
+					TB_ClDeliNo.setText("");
+					TB_ClDeCd.setText("");
+					TB_ClItemCd.setText("");
+					TB_lot.setText("");
+					TB_ExpDate.setText("");
+					TB_PlanQty.setText("");
+					TB_HdCom.setText("");
+					TB_MsCom.setText("");
+					
+					RenewFg	= true;
+				}
+			}
+		});
+		
+		
 		//登録ボタン押下時の挙動
 		entry_btn.addActionListener(new AbstractAction(){
 			public void actionPerformed(ActionEvent e){
@@ -249,7 +283,7 @@ public class WT100_OkuriData_04_SomeEntry{
 
 				main_fm.setVisible(false);
 				main_fm.dispose();
-				WT100_OkuriHd_00_Search.OkuriHdSearch(0,0);
+				A00001_WorkMain.WorkMain(0,0);
 			}
 		});
 	}
