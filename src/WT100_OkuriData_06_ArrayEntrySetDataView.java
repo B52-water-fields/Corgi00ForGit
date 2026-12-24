@@ -15,7 +15,7 @@ import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumn;
 
 public class WT100_OkuriData_06_ArrayEntrySetDataView{
-	//送り状データ登録する エラーチェックは済んでいいる前提
+	//送り状データ登録する エラーチェックは済んでいる前提
 	static final int Colcl_cd					=  0;
 	static final int ColInvoiceWHCD			=  1;
 	static final int ColOkuriNo				=  2;
@@ -532,6 +532,13 @@ public class WT100_OkuriData_06_ArrayEntrySetDataView{
 		ArrayList<String> CheckArray_ClDeliCd				= new ArrayList<String>();
 		ArrayList<String> CheckArray_MsTildFG				= new ArrayList<String>();
 		
+		ArrayList<String> CheckArray_DeliName				= new ArrayList<String>();
+		ArrayList<String> CheckArray_DeliPost				= new ArrayList<String>();
+		ArrayList<String> CheckArray_DeliAdd				= new ArrayList<String>();
+		ArrayList<String> CheckArray_DeliTel				= new ArrayList<String>();
+		ArrayList<String> CheckArray_DeliFax				= new ArrayList<String>();
+		ArrayList<String> CheckArray_DeliMail				= new ArrayList<String>();
+		
 		ArrayList<Integer> 	TotalCsCount			= new ArrayList<Integer>();		//伝票個口数
 		ArrayList<Integer> 	TotalBaraFg				= new ArrayList<Integer>();		//伝票内バラ有無
 		ArrayList<Float> 	TotalWeight				= new ArrayList<Float>();		//伝票重量
@@ -564,6 +571,12 @@ public class WT100_OkuriData_06_ArrayEntrySetDataView{
 							&&CheckArray_DeliCd.get(i01).equals(SetData[i][ColDeliCd])
 							&&CheckArray_ClDeliCd.get(i01).equals(SetData[i][ColClDeliCd])
 							&&CheckArray_MsTildFG.get(i01).equals(SetData[i][ColMsTildFG])
+							&&CheckArray_DeliName.get(i01).equals(SetData[i][ColDeliName01]+SetData[i][ColDeliName02]+SetData[i][ColDeliName03])
+							&&CheckArray_DeliPost.get(i01).equals(SetData[i][ColDeliPost])
+							&&CheckArray_DeliAdd.get(i01).equals(SetData[i][ColDeliAdd01]+SetData[i][ColDeliAdd02]+SetData[i][ColDeliAdd03])
+							&&CheckArray_DeliTel.get(i01).equals(SetData[i][ColDeliTel])
+							&&CheckArray_DeliFax.get(i01).equals(SetData[i][ColDeliFax])
+							&&CheckArray_DeliMail.get(i01).equals(SetData[i][ColDeliMail])
 							) {
 						
 						UhHitFg=false;
@@ -597,6 +610,13 @@ public class WT100_OkuriData_06_ArrayEntrySetDataView{
 				CheckArray_DeliCd.add(SetData[i][ColDeliCd]);
 				CheckArray_ClDeliCd.add(SetData[i][ColClDeliCd]);
 				CheckArray_MsTildFG.add(SetData[i][ColMsTildFG]);
+				CheckArray_DeliName.add(SetData[i][ColDeliName01]+SetData[i][ColDeliName02]+SetData[i][ColDeliName03]);
+				CheckArray_DeliPost.add(SetData[i][ColDeliPost]);
+				CheckArray_DeliAdd.add(SetData[i][ColDeliAdd01]+SetData[i][ColDeliAdd02]+SetData[i][ColDeliAdd03]);
+				CheckArray_DeliTel.add(SetData[i][ColDeliTel]);
+				CheckArray_DeliFax.add(SetData[i][ColDeliFax]);
+				CheckArray_DeliMail.add(SetData[i][ColDeliMail]);
+				
 				
 				if(!"".equals(SetData[i][ColOkuriNo])) {
 					DeleteOkurino.add(SetData[i][ColOkuriNo]);
@@ -811,6 +831,12 @@ public class WT100_OkuriData_06_ArrayEntrySetDataView{
 						&&CheckArray_DeliCd.get(i01).equals(SetData[i][ColDeliCd])
 						&&CheckArray_ClDeliCd.get(i01).equals(SetData[i][ColClDeliCd])
 						&&CheckArray_MsTildFG.get(i01).equals(SetData[i][ColMsTildFG])
+						&&CheckArray_DeliName.get(i01).equals(SetData[i][ColDeliName01]+SetData[i][ColDeliName02]+SetData[i][ColDeliName03])
+						&&CheckArray_DeliPost.get(i01).equals(SetData[i][ColDeliPost])
+						&&CheckArray_DeliAdd.get(i01).equals(SetData[i][ColDeliAdd01]+SetData[i][ColDeliAdd02]+SetData[i][ColDeliAdd03])
+						&&CheckArray_DeliTel.get(i01).equals(SetData[i][ColDeliTel])
+						&&CheckArray_DeliFax.get(i01).equals(SetData[i][ColDeliFax])
+						&&CheckArray_DeliMail.get(i01).equals(SetData[i][ColDeliMail])
 						) {
 					
 					if(UhHitFg) {
@@ -827,9 +853,13 @@ public class WT100_OkuriData_06_ArrayEntrySetDataView{
 						HdSet_SPTimeFG[i01]				= SetData[i][ColSPTimeFG];
 						HdSet_SPTimeStr[i01]			= SetData[i][ColSPTimeStr];
 						HdSet_SPTimeEnd[i01]			= SetData[i][ColSPTimeEnd];
-						HdSet_TotalWeight[i01]			= SetData[i][ColTotalWeight];
-						HdSet_TotalSize[i01]			= SetData[i][ColTotalSize];
-						HdSet_TotalQty[i01]				= SetData[i][ColTotalQty];
+						HdSet_TotalWeight[i01]			= ""+TotalWeight.get(i01);
+						HdSet_TotalSize[i01]			= ""+TotalSize.get(i01);
+						if(TotalCsCount.get(i01)==0) {
+							HdSet_TotalQty[i01]				= "1";
+						}else {
+							HdSet_TotalQty[i01]				= ""+TotalCsCount.get(i01);
+						}
 						HdSet_DeliveryTypeCd[i01]		= SetData[i][ColDeliveryTypeCd];
 						HdSet_DeliTypeName[i01]			= SetData[i][ColDeliTypeName];
 						HdSet_DeliveryTypeCd02[i01]		= SetData[i][ColDeliveryTypeCd02];

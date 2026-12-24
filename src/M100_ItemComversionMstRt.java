@@ -27,7 +27,7 @@ public class M100_ItemComversionMstRt{
 	String GetCLName01		= (String)ItemComversionMstRt[i][M100_ItemComversionMstRt.ColCLName01];		//荷主名
 	String GetClItemCd		= (String)ItemComversionMstRt[i][M100_ItemComversionMstRt.ColClItemCd];		//荷主商品コード
 	String GetItemCd		= (String)ItemComversionMstRt[i][M100_ItemComversionMstRt.ColItemCd];		//変換先商品コード
-	String GetPackingType	= (int)ItemComversionMstRt[i][M100_ItemComversionMstRt.ColPackingType];		//荷姿タイプ
+	int GetPackingType		= (int)ItemComversionMstRt[i][M100_ItemComversionMstRt.ColPackingType];		//荷姿タイプ
 	String GetItemName01	= (String)ItemComversionMstRt[i][M100_ItemComversionMstRt.ColItemName01];	//商品表記名
 	String GetItemName02	= (String)ItemComversionMstRt[i][M100_ItemComversionMstRt.ColItemName02];	//商品正式名
 	String GetItemName03	= (String)ItemComversionMstRt[i][M100_ItemComversionMstRt.ColItemName03];	//商品略名
