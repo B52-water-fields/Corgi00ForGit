@@ -383,67 +383,68 @@ public class WT100_WarehouseHistorySearch{
 						JOptionPane.showMessageDialog(null, "出力対象範囲が取得できぬ");
 					}else {
 						String Selected = B100_FolderSelect.FolderSelect("出力先選択");
-						String NowDTM=B100_DateTimeControl.dtmString2(B100_DateTimeControl.dtm()[1])[1].replace(" ", "").replace("/", "").replace(":", "");
-						String FileName = NowDTM+"在庫履歴結果"+StrDate.replace("/", "")+"～"+EndDate.replace("/", "")+".xlsx";
-						String ArrivalSheet_name 		= "入荷実績";
-						String ShipPlovisionSheet_name 	= "出荷実績";
-						String AdjustSheet_name 		= "調整実績";
-						
-						String FP = Selected+"\\"+FileName;
-						
-						Object[][] ArrivalMsRt		= ArrivalMsRt(StrDate,EndDate,TgtItem);
-						Object[][] ShipPlovisionRt	= ShipPlovisionRt(StrDate,EndDate,TgtItem);
-						Object[][] AdjustRt			= AdjustRt(StrDate,EndDate,TgtItem);
-						
-						
-						Object[][] RtArrivalMsRt		= T100_ArrivalMsRt.RtArrivalMsRt();
-						Object[][] RtShipPlovisionRt	= T100_ShipPlovisionRt.RtShipPlovisionRt();
-						Object[][] RtAdjustRt			= T100_StockAdjustRt.RtAdjustRt();
-						
-						String[][] OutDataArrivalMsRt		= new String[1+ArrivalMsRt.length][RtArrivalMsRt.length];
-						String[][] OutDataShipPlovisionRt	= new String[1+ShipPlovisionRt.length][RtShipPlovisionRt.length];
-						String[][] OutDataAdjustRt			= new String[1+AdjustRt.length][RtAdjustRt.length];
-						
-						//ヘッダ部
-						for(int i=0;i<RtArrivalMsRt.length;i++){
-							OutDataArrivalMsRt[0][i]		= (String)RtArrivalMsRt[i][3];
-						}
-						for(int i=0;i<RtShipPlovisionRt.length;i++){
-							OutDataShipPlovisionRt[0][i]	= (String)RtShipPlovisionRt[i][3];
-						}
-						for(int i=0;i<RtAdjustRt.length;i++){
-							OutDataAdjustRt[0][i]			= (String)RtAdjustRt[i][3];
-						}
-						//データ部
-						for(int i=0;i<ArrivalMsRt.length;i++){
-							for(int i01=0;i01<ArrivalMsRt[i].length;i01++){
-								OutDataArrivalMsRt[i+1][i01]	= (""+ArrivalMsRt[i][i01]).replace(",", "").replace("\n", "")+"";;
+						if(null!=Selected) {
+							String NowDTM=B100_DateTimeControl.dtmString2(B100_DateTimeControl.dtm()[1])[1].replace(" ", "").replace("/", "").replace(":", "");
+							String FileName = NowDTM+"在庫履歴結果"+StrDate.replace("/", "")+"～"+EndDate.replace("/", "")+".xlsx";
+							String ArrivalSheet_name 		= "入荷実績";
+							String ShipPlovisionSheet_name 	= "出荷実績";
+							String AdjustSheet_name 		= "調整実績";
+							
+							String FP = Selected+"\\"+FileName;
+							
+							Object[][] ArrivalMsRt		= ArrivalMsRt(StrDate,EndDate,TgtItem);
+							Object[][] ShipPlovisionRt	= ShipPlovisionRt(StrDate,EndDate,TgtItem);
+							Object[][] AdjustRt			= AdjustRt(StrDate,EndDate,TgtItem);
+							
+							
+							Object[][] RtArrivalMsRt		= T100_ArrivalMsRt.RtArrivalMsRt();
+							Object[][] RtShipPlovisionRt	= T100_ShipPlovisionRt.RtShipPlovisionRt();
+							Object[][] RtAdjustRt			= T100_StockAdjustRt.RtAdjustRt();
+							
+							String[][] OutDataArrivalMsRt		= new String[1+ArrivalMsRt.length][RtArrivalMsRt.length];
+							String[][] OutDataShipPlovisionRt	= new String[1+ShipPlovisionRt.length][RtShipPlovisionRt.length];
+							String[][] OutDataAdjustRt			= new String[1+AdjustRt.length][RtAdjustRt.length];
+							
+							//ヘッダ部
+							for(int i=0;i<RtArrivalMsRt.length;i++){
+								OutDataArrivalMsRt[0][i]		= (String)RtArrivalMsRt[i][3];
+							}
+							for(int i=0;i<RtShipPlovisionRt.length;i++){
+								OutDataShipPlovisionRt[0][i]	= (String)RtShipPlovisionRt[i][3];
+							}
+							for(int i=0;i<RtAdjustRt.length;i++){
+								OutDataAdjustRt[0][i]			= (String)RtAdjustRt[i][3];
+							}
+							//データ部
+							for(int i=0;i<ArrivalMsRt.length;i++){
+								for(int i01=0;i01<ArrivalMsRt[i].length;i01++){
+									OutDataArrivalMsRt[i+1][i01]	= (""+ArrivalMsRt[i][i01]).replace(",", "").replace("\n", "")+"";;
+								}
+							}
+							for(int i=0;i<ShipPlovisionRt.length;i++){
+								for(int i01=0;i01<ShipPlovisionRt[i].length;i01++){
+									OutDataShipPlovisionRt[i+1][i01]	= (""+ShipPlovisionRt[i][i01]).replace(",", "").replace("\n", "")+"";;
+								}
+							}
+							for(int i=0;i<AdjustRt.length;i++){
+								for(int i01=0;i01<AdjustRt[i].length;i01++){
+									OutDataAdjustRt[i+1][i01]	= (""+AdjustRt[i][i01]).replace(",", "").replace("\n", "")+"";;
+								}
+							}
+							
+							B100_ExcelControl.EXCELL_DATA_SET(FP,ArrivalSheet_name		,OutDataArrivalMsRt 	,0,0);
+							B100_ExcelControl.EXCELL_DATA_SET(FP,ShipPlovisionSheet_name	,OutDataShipPlovisionRt ,0,0);
+							B100_ExcelControl.EXCELL_DATA_SET(FP,AdjustSheet_name			,OutDataAdjustRt 		,0,0);
+							
+							//ファイル開く
+							File file = new File(FP);
+							Desktop desktop = Desktop.getDesktop();
+							try {
+								desktop.open(file);
+							} catch (IOException e1) {
+								e1.printStackTrace();
 							}
 						}
-						for(int i=0;i<ShipPlovisionRt.length;i++){
-							for(int i01=0;i01<ShipPlovisionRt[i].length;i01++){
-								OutDataShipPlovisionRt[i+1][i01]	= (""+ShipPlovisionRt[i][i01]).replace(",", "").replace("\n", "")+"";;
-							}
-						}
-						for(int i=0;i<AdjustRt.length;i++){
-							for(int i01=0;i01<AdjustRt[i].length;i01++){
-								OutDataAdjustRt[i+1][i01]	= (""+AdjustRt[i][i01]).replace(",", "").replace("\n", "")+"";;
-							}
-						}
-						
-						B100_ExcelControl.EXCELL_DATA_SET(FP,ArrivalSheet_name		,OutDataArrivalMsRt 	,0,0);
-						B100_ExcelControl.EXCELL_DATA_SET(FP,ShipPlovisionSheet_name	,OutDataShipPlovisionRt ,0,0);
-						B100_ExcelControl.EXCELL_DATA_SET(FP,AdjustSheet_name			,OutDataAdjustRt 		,0,0);
-						
-						//ファイル開く
-						File file = new File(FP);
-						Desktop desktop = Desktop.getDesktop();
-						try {
-							desktop.open(file);
-						} catch (IOException e1) {
-							e1.printStackTrace();
-						}
-						
 					}
 					
 					RenewFg = true;

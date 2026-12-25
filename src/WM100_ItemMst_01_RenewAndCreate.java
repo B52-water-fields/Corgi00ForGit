@@ -13,6 +13,7 @@ import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JTextField;
+import javax.swing.table.DefaultTableModel;
 
 public class WM100_ItemMst_01_RenewAndCreate{
 	static int SetX;
@@ -41,6 +42,8 @@ public class WM100_ItemMst_01_RenewAndCreate{
 			}
 		});
 		main_fm.add(entry_btn);
+		
+		Object[] LocSearchSubFm		= WT200_LocSearchSubFm.LocSearchSubFm(x+10,y+10,A00000_Main.ClWh,A00000_Main.ClCd,"");
 		
 		Object[][] RtItemMstRt	= M100_ItemMstRt.RtItemMstRt();
 		
@@ -76,7 +79,7 @@ public class WM100_ItemMst_01_RenewAndCreate{
 
 		JLabel LB_ItemWeight			= B100_FrameParts.JLabelSet( 210,205,100,20,(String)RtItemMstRt[M100_ItemMstRt.ColItemWeight][3]			+":"	,10,1);
 		JLabel LB_CtWeight				= B100_FrameParts.JLabelSet( 210,230,100,20,(String)RtItemMstRt[M100_ItemMstRt.ColCtWeight][3]			+":"	,10,1);
-		JLabel LB_CsWeight				= B100_FrameParts.JLabelSet( 210,255,100,20,(String)RtItemMstRt[M100_ItemMstRt.ColCtWeight][3]			+":"	,10,1);
+		JLabel LB_CsWeight				= B100_FrameParts.JLabelSet( 210,255,100,20,(String)RtItemMstRt[M100_ItemMstRt.ColCsWeight][3]			+":"	,10,1);
 		JLabel LB_PlWeight				= B100_FrameParts.JLabelSet( 210,280,100,20,(String)RtItemMstRt[M100_ItemMstRt.ColPlWeight][3]			+":"	,10,1);
 
 		JLabel LB_CtQty					= B100_FrameParts.JLabelSet(  10,230,100,20,(String)RtItemMstRt[M100_ItemMstRt.ColCtQty][3]				+":"	,10,1);
@@ -183,6 +186,8 @@ public class WM100_ItemMst_01_RenewAndCreate{
 		final JTextField  TB_ItemImageEntryPath04 	= B100_FrameParts.JTextFieldSet( 860,350,250,20,"",11,0);			//画像パス04 
 		final JTextField  TB_ItemImageEntryPath05 	= B100_FrameParts.JTextFieldSet(1120,350,250,20,"",11,0);			//画像パス04 
 		
+
+		JButton LocSerchBtn = B100_FrameParts.BtnSet(			 	820,25, 80,20,"ロケ検索",11);	//ロケ検索ボタン
 		
 		JButton ItemImage01Btn = B100_FrameParts.BtnSet(			 				  80,325, 80,20,"画像01選択",9);	//画像選択ボタン01
 		final JTextField  TB_ItemImagePath01	= B100_FrameParts.JTextFieldSet(	 170,325,160,20,"",11,0);			//画像パス01
@@ -407,6 +412,7 @@ public class WM100_ItemMst_01_RenewAndCreate{
 			TB_ItemCd.setText(TgtItemCd);
 			TB_ItemCd.setEnabled(false);
 			LB_ClItemCd.requestFocusInWindow();
+			main_fm.add(LocSerchBtn);
 		}else {
 			TB_ItemCd.setEnabled(true);
 			//商品コードが指定されていなければ荷主商品コード意外全ての入力項目入力不可
@@ -903,6 +909,28 @@ public class WM100_ItemMst_01_RenewAndCreate{
 			}
 		});
 		
+		//ロケ検索ボタン押下時の挙動
+		LocSerchBtn.addActionListener(new AbstractAction(){
+			public void actionPerformed(ActionEvent e){
+				((JFrame)LocSearchSubFm[WT200_LocSearchSubFm.RtJFrame]).setVisible(true);
+			}
+		});
+		
+		//ロケ検索Entryボタン押下時の挙動
+		((JButton)LocSearchSubFm[WT200_LocSearchSubFm.EntryBtn]).addActionListener(new AbstractAction(){
+			public void actionPerformed(ActionEvent e){
+				int RowCount	= ((DefaultTableModel)LocSearchSubFm[WT200_LocSearchSubFm.RtDefaultTableModel]).getRowCount();
+				String SetLoc = "";
+				for(int i=0;i<RowCount;i++) {
+					if((boolean)((DefaultTableModel)LocSearchSubFm[WT200_LocSearchSubFm.RtDefaultTableModel]).getValueAt(i, 0)) {
+						SetLoc = ""+((DefaultTableModel)LocSearchSubFm[WT200_LocSearchSubFm.RtDefaultTableModel]).getValueAt(i, 1+M100_LocationMstRt.ColLoc);
+					}
+				}
+				((JFrame)LocSearchSubFm[WT200_LocSearchSubFm.RtJFrame]).setVisible(false);
+				TB_RecomendLoc.setText(SetLoc);
+			}
+		});
+		
 		//登録ボタン押下時の挙動
 		entry_btn.addActionListener(new AbstractAction(){
 			public void actionPerformed(ActionEvent e){
@@ -1253,6 +1281,9 @@ public class WM100_ItemMst_01_RenewAndCreate{
 					}
 					
 					A100_InsertUpdateSQL.RUN_SQLS_EU(tgt_table, field_name, entry_data, judg_field, judg_data, non_msg_fg,TgtDB);
+					((JFrame)LocSearchSubFm[WT200_LocSearchSubFm.RtJFrame]).setVisible(false);
+					((JFrame)LocSearchSubFm[WT200_LocSearchSubFm.RtJFrame]).dispose();
+					
 					SetX=main_fm.getX();
 					SetY=main_fm.getY();
 	
@@ -1272,6 +1303,9 @@ public class WM100_ItemMst_01_RenewAndCreate{
 				String GetClGpCd = B100_DefaultVariable.ClGpList[1][TB_ClGpCd.getSelectedIndex()];
 				String GetItemCd = TB_ItemCd.getText();	if(null==GetItemCd) {GetItemCd="";}
 				if(!"".equals(GetItemCd)) {
+					((JFrame)LocSearchSubFm[WT200_LocSearchSubFm.RtJFrame]).setVisible(false);
+					((JFrame)LocSearchSubFm[WT200_LocSearchSubFm.RtJFrame]).dispose();
+					
 					SetX=main_fm.getX();
 					SetY=main_fm.getY();
 	
@@ -1284,6 +1318,9 @@ public class WM100_ItemMst_01_RenewAndCreate{
 		
 		NewEntryBtn.addActionListener(new AbstractAction(){
 			public void actionPerformed(ActionEvent e){
+				((JFrame)LocSearchSubFm[WT200_LocSearchSubFm.RtJFrame]).setVisible(false);
+				((JFrame)LocSearchSubFm[WT200_LocSearchSubFm.RtJFrame]).dispose();
+				
 				SetX=main_fm.getX();
 				SetY=main_fm.getY();
 
@@ -1296,6 +1333,9 @@ public class WM100_ItemMst_01_RenewAndCreate{
 		//EXITボタン押下時の挙動
 		exit_btn.addActionListener(new AbstractAction(){
 			public void actionPerformed(ActionEvent e){
+				((JFrame)LocSearchSubFm[WT200_LocSearchSubFm.RtJFrame]).setVisible(false);
+				((JFrame)LocSearchSubFm[WT200_LocSearchSubFm.RtJFrame]).dispose();
+				
 				SetX=main_fm.getX();
 				SetY=main_fm.getY();
 

@@ -15,10 +15,49 @@ public class WT100_AssortSet_00_Main{
 	static int SetY;
 	static boolean RenewFg;
 	
-	static final int ColTgtFg			= 0;
-	static final int ColTgtDeliCd		= 1;
-	static final int ColTgtDeliName	= 2;
-	static final int ColTgtDeliAdd	= 3;
+	static final int ColTgtFg					= 0;
+	static final int ColTgtDeliCd				= 1;
+	static final int ColTgtDeliName			= 2;
+	static final int ColTgtDeliAdd			= 3;
+	static final int ColTgtWeight				= 4;
+	static final int ColTgtSize				= 5;
+	static final int ColTgtQty					= 6;
+	static final int ColTgtSetCourseCd		= 7;
+	static final int ColTgtSetCourseName		= 8;
+	static final int ColTgtSetCourseEda		= 9;
+	static final int ColTgtSetCourseGpCd		=10;
+	static final int ColTgtSetCourseGpName	=11;
+	static final int ColTgtDeliPost			=12;
+	static final int ColTgtDeliJIS			=13;
+	static final int ColTgtSeq					=14;
+	
+	
+	static final int ColSourceBefoureSetKey		= 0;
+	static final int ColSourceAfterSetKey		= 1;
+
+
+	private static Object[][] RtAssortSetMainTgtData(){
+		Object[][] Rt	= {
+				 {"TgtFg"				,ColTgtFg						,"String"		,"Fg"				,""		}
+				,{"TgtDeliCd"			,ColTgtDeliCd					,"String"		,"届先CD"			,""		}
+				,{"TgtDeliName"			,ColTgtDeliName				,"String"		,"届先名"			,""		}
+				,{"TgtDeliAdd"			,ColTgtDeliAdd				,"String"		,"住所"				,""		}
+				,{"TgtWeight"			,ColTgtWeight					,"float"		,"総重量"			,""		}
+				,{"TgtSize"				,ColTgtSize					,"float"		,"総サイズ"			,""		}
+				,{"TgtQty"				,ColTgtQty						,"int"			,"総個数"			,""		}
+				,{"TgtSetCourseCd"		,ColTgtSetCourseCd			,"String"		,"コースCD"			,""		}
+				,{"TgtSetCourseName"	,ColTgtSetCourseName			,"String"		,"コース名"			,""		}
+				,{"TgtSetCourseEda"		,ColTgtSetCourseEda			,"String"		,"コース枝番"		,""		}
+				,{"TgtSetCourseGpCd"	,ColTgtSetCourseGpCd			,"String"		,"コースグループCD"	,""		}
+				,{"TgtSetCourseGpName"	,ColTgtSetCourseGpName		,"String"		,"コースグループ名"	,""		}
+				,{"TgtDeliPost"			,ColTgtDeliPost				,"String"		,"郵便番号"			,""		}
+				,{"TgtDeliJIS"			,ColTgtDeliJIS				,"String"		,"市区町村CD"		,""		}
+				,{"TgtSeq"				,ColTgtSeq						,"int"			,"配車KEY"			,"Key"	}
+				};
+		Rt = B100_LanguageControl.RtControl(Rt);
+		return Rt;
+	}
+	
 	
 	public static void AssortSet(int x,int y) {
 		A00000_Main.LoginCheck();
@@ -26,7 +65,7 @@ public class WT100_AssortSet_00_Main{
 		if(0==SetY) {SetY=100;}
 		if(x==0) {x=SetX;}
 		if(y==0) {y=SetY;}
-		RenewFg = false;
+		
 		//出荷予定日と倉庫を絞り込んで対象候補絞る
 		RenewFg = false;
 		final JFrame main_fm = B100_FrameParts.FrameCreate(x+10,y+10,600,300,"Corgi00一時配車（コース設定）　WT100_AssortSet_00_Main","HS");
@@ -109,7 +148,7 @@ public class WT100_AssortSet_00_Main{
 					main_fm.setVisible(false);
 					main_fm.dispose();
 					
-					TgtSelect(0,0,TgtPlandate,TgtWhCd,TgtClGpCD);
+					AssortSetMain(0,0,TgtPlandate,TgtWhCd,TgtClGpCD);
 					
 					RenewFg = true;
 				}
@@ -130,8 +169,7 @@ public class WT100_AssortSet_00_Main{
 
 	}
 	
-	private static void TgtSelect(int x,int y,String TgtPlandate,String TgtWhCd,String TgtClGpCD) {
-		
+	private static void AssortSetMain(int x,int y,String TgtPlandate,String TgtWhCd,String TgtClGpCD) {
 		RenewFg = false;
 		String TomorrowDate = B100_DateTimeControl.dtmString2(B100_DateTimeControl.ndate_after(B100_DateTimeControl.dtm()[1],1))[0];
 		if(null==TgtPlandate	|| "".equals(TgtPlandate	)) {TgtPlandate	= TomorrowDate;}
@@ -164,9 +202,20 @@ public class WT100_AssortSet_00_Main{
 		PN_Search.add(PN_SearchLabel);
 		main_fm.add(PN_Search);
 		
-		Object[][] OkuriHdRt = OkuriHdRt(TgtPlandate,TgtWhCd,TgtClGpCD);
+		Object[][] OkuriHdRt 	= OkuriHdRt(TgtPlandate,TgtWhCd,TgtClGpCD);
+		Object[][] RtOkuriHdRt	= T100_OkuriHdRt.RtOkuriHdRt();
 		
-		final Object[][] SetData = new Object[OkuriHdRt.length][T100_OkuriHdRt.RtOkuriHdRt().length+5];
+		final Object[][] SetData = new Object[OkuriHdRt.length][RtOkuriHdRt.length+2];
+		
+		ArrayList<String> TgtDeliCd			= new ArrayList<String>();
+		ArrayList<Float> TTgtWeight			= new ArrayList<Float>();
+		ArrayList<Float> TTgtSize			= new ArrayList<Float>();
+		ArrayList<Integer> TgtQty			= new ArrayList<Integer>();
+		ArrayList<String> TgtSetCourseCd	= new ArrayList<String>();
+		ArrayList<String> TgtSetCourseEda	= new ArrayList<String>();
+		ArrayList<String> TgtSetCourseGpCd	= new ArrayList<String>();
+		ArrayList<String> TgtSeq			= new ArrayList<String>();
+		
 		
 		for(int i01=0;i01<OkuriHdRt.length;i01++) {
 			for(int i02=0;i02<OkuriHdRt[i01].length;i02++) {

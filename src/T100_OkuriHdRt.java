@@ -437,7 +437,10 @@ public class T100_OkuriHdRt{
 	
 	static final int ColCLName01				=  99;	//荷主名
 	static final int ColClGpCD					= 100;	//荷主グループCD
-	static final int ColCLGpName01				= 101;	//荷主グループ標記名
+	static final int ColCLGpName01			= 101;	//荷主グループ標記名
+	
+	static final int ColCourseGpName			= 102;	//コースグループ名
+	static final int ColCourseName			= 103;	//一次配車コース名
 	
 	//検索値カラム
 	static final int ColSearchInvoiceWHCD			=   0;
@@ -661,6 +664,10 @@ public class T100_OkuriHdRt{
 						,{"CLName01"			,ColCLName01				,"String"	,"荷主名"						,""		,"Client Name"							,"货主名称"				,"Tên chủ hàng"}
 						,{"ClGpCD"				,ColClGpCD					,"String"	,"荷主グループCD"				,""		,"Client Group Code"					,"货主组代码"				,"Mã nhóm chủ hàng"}
 						,{"CLGpName01"			,ColCLGpName01			,"String"	,"荷主グループ標記名"			,""		,"Client Group Display Name"			,"货主组显示名称"			,"Tên hiển thị nhóm chủ hàng"}
+						
+						,{"CourseGpName"		,ColCourseGpName			,"String"	,"コースグループ名"				,""		,"Route Group Name"						,"配送路线组代码名称"		,"Tên nhóm tuyến"}
+						,{"CourseName"			,ColCourseName			,"String"	,"一次配車コース名"				,""		,"Primary Route Name"					,"一次配车路线代码名称"		,"Tên tuyến chính"}
+						
 						};
 		Rt = B100_LanguageControl.RtControl(Rt);
 		return Rt;
@@ -1831,8 +1838,9 @@ public class T100_OkuriHdRt{
 				+"Max(KT0010_OKURI_HD.Pit02) 				as Pit02,\n"				//一次配車払出ピット02
 				+"Max(KT0010_OKURI_HD.Pit03) 				as Pit03,\n"				//一次配車払出ピット03
 				+"Max(KT0010_OKURI_HD.Pit04) 				as Pit04,\n"				//一次配車払出ピット04
-				+"Max(KT0010_OKURI_HD.Pit05) 				as Pit05\n"				//一次配車払出ピット05
-				
+				+"Max(KT0010_OKURI_HD.Pit05) 				as Pit05,\n"				//一次配車払出ピット05
+				+"Max(KM0122_CourseGlpMST.CourseGpName) 	as CourseGpName,\n"			//コースグループ名
+				+"Max(KM0123_CourseMST.CourseName) 			as CourseName\n"			//一次配車コース名
 				+" from "+A00000_Main.MySqlDefaultSchemaNYANKO+".KT0010_OKURI_HD \n"
 				+" left outer join "+A00000_Main.MySqlDefaultSchemaNYANKO+".KT0011_OKURI_MS \n"
 				+" on(KT0010_OKURI_HD.cl_cd = KT0011_OKURI_MS.cl_cd"
@@ -1846,6 +1854,17 @@ public class T100_OkuriHdRt{
 				+ " left outer join "+A00000_Main.MySqlDefaultSchemaNYANKO+".KM0031_CLIENT_GROUP"
 				+ " on("
 				+ " KM0030_CLIENTMST.ClGpCd = KM0031_CLIENT_GROUP.ClGpCD"
+				+ ")\n"
+				+ " left outer join "+A00000_Main.MySqlDefaultSchemaNYANKO+".KM0122_CourseGlpMST"
+				+ " on("
+				+ " KT0010_OKURI_HD.InvoiceWHCD = KM0122_CourseGlpMST.WhCd"
+				+ " and KT0010_OKURI_HD.CourseGpCd = KM0122_CourseGlpMST.CourseGpCd"
+				+ ")\n"
+				+ " left outer join "+A00000_Main.MySqlDefaultSchemaNYANKO+".KM0123_CourseMST"
+				+ " on("
+				+ " KT0010_OKURI_HD.InvoiceWHCD = KM0123_CourseMST.WhCd"
+				+ " and KT0010_OKURI_HD.CourseGpCd = KM0123_CourseMST.CourseGpCd"
+				+ " and KT0010_OKURI_HD.CourseCD = KM0123_CourseMST.CourseCd"
 				+ ")\n"
 				+" where 1=1 \n"
 				;
