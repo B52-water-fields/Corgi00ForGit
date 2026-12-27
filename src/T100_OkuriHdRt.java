@@ -332,6 +332,9 @@ public class T100_OkuriHdRt{
 			String GetClGpCD				= (String)OkuriHdRt[i][T100_OkuriHdRt.ColClGpCD];				//荷主グループCD
 			String GetCLGpName01			= (String)OkuriHdRt[i][T100_OkuriHdRt.ColCLGpName01];			//荷主グループ標記名
 			
+			String GetCourseGpName			= (String)OkuriHdRt[i][T100_OkuriHdRt.ColCourseGpName];			//コースグループ名
+			String GetCourseName			= (String)OkuriHdRt[i][T100_OkuriHdRt.ColCourseName	];			//一次配車コース名
+			
 	*/
 	
 	//戻り値カラム

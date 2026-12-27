@@ -127,7 +127,7 @@ public class WT100_Arrival_40_ObjectEntry{
 		NumberFormat ni = NumberFormat.getNumberInstance();
 		
 		RenewFg = false;
-		final JFrame main_fm = B100_FrameParts.FrameCreate(x,y,1300,800,"Corgi00入荷実績登録（エクセル）WT100_Arrival_31_ExcelEntryInPut","NK");
+		final JFrame main_fm = B100_FrameParts.FrameCreate(x,y,1300,800,"Corgi00入荷実績登録 WT100_Arrival_40_ObjectEntry","NK");
 		JLabel userinfo = B100_FrameParts.UserInfo();
 		JButton exit_btn = B100_FrameParts.ExitBtn();
 		JButton entry_btn = B100_FrameParts.EntryBtn();
@@ -140,7 +140,7 @@ public class WT100_Arrival_40_ObjectEntry{
 		//スナップショットボタン押下時の挙動
 		SnapshotBtn.addActionListener(new AbstractAction(){
 			public void actionPerformed(ActionEvent e){
-				B100_Snapshot.Snapshot(SnapshotBtn,"Corgi00入荷実績登録（エクセル）.png");
+				B100_Snapshot.Snapshot(SnapshotBtn,"Corgi00入荷実績登録.png");
 			}
 		});
 		main_fm.add(entry_btn);

@@ -3,7 +3,6 @@ import java.awt.Font;
 import java.awt.event.ActionEvent;
 import java.io.File;
 import java.io.IOException;
-import java.text.NumberFormat;
 import java.util.ArrayList;
 
 import javax.swing.AbstractAction;
@@ -963,68 +962,12 @@ public class WT100_OkuriHd_00_Search{
 							OnFg = true;
 						}
 					}
-					Object[][] OkuriMsRt = OkuriMsRt(TgtClCd,TgtOkuriNo);
 					
-					int RowCount = ((DefaultTableModel)OkuriMsSearchSubFm[WT200_OkuriMsSearchSubFm.RtDefaultTableModel]).getRowCount();
-					for(int i=0;i<RowCount;i++) {
-						((DefaultTableModel)OkuriMsSearchSubFm[WT200_OkuriMsSearchSubFm.RtDefaultTableModel]).removeRow(0);
-					}
-					for(int i=0;i<((Object[][])OkuriMsSearchSubFm[WT200_OkuriMsSearchSubFm.RtControlTgt])[0].length;i++) {
-						if(((Object[][])OkuriMsSearchSubFm[WT200_OkuriMsSearchSubFm.RtControlTgt])[0][i] instanceof JTextField) {
-							((JTextField)((Object[][])OkuriMsSearchSubFm[WT200_OkuriMsSearchSubFm.RtControlTgt])[0][i]).setText((String)((Object[][])OkuriMsSearchSubFm[WT200_OkuriMsSearchSubFm.RtControlTgt])[3][i]);
-						}
-						if(((Object[][])OkuriMsSearchSubFm[WT200_OkuriMsSearchSubFm.RtControlTgt])[0][i] instanceof JFormattedTextField) {
-							((JFormattedTextField)((Object[][])OkuriMsSearchSubFm[WT200_OkuriMsSearchSubFm.RtControlTgt])[0][i]).setText((String)((Object[][])OkuriMsSearchSubFm[WT200_OkuriMsSearchSubFm.RtControlTgt])[3][i]);
-						}
-						if(((Object[][])OkuriMsSearchSubFm[WT200_OkuriMsSearchSubFm.RtControlTgt])[0][i] instanceof JComboBox) {
-							((JComboBox)((Object[][])OkuriMsSearchSubFm[WT200_OkuriMsSearchSubFm.RtControlTgt])[0][i]).setSelectedIndex((int)((Object[][])OkuriMsSearchSubFm[WT200_OkuriMsSearchSubFm.RtControlTgt])[3][i]);
-						}
-					}
-					NumberFormat ni = NumberFormat.getNumberInstance();
-					for(int i01=0;i01<OkuriMsRt.length;i01++) {
-						Object[] SetOb = new Object[OkuriMsRt[i01].length+1];
-						if(0==i01) {
-							SetOb[0] = true;
-							
-							for(int i=0;i<((Object[][])OkuriMsSearchSubFm[WT200_OkuriMsSearchSubFm.RtControlTgt])[0].length;i++) {
-								String WST = B100_TextControl.Trim(""+OkuriMsRt[0][i]);
-								
-								if(((Object[][])OkuriMsSearchSubFm[WT200_OkuriMsSearchSubFm.RtControlTgt])[0][i] instanceof JTextField) {
-									((JTextField)((Object[][])OkuriMsSearchSubFm[WT200_OkuriMsSearchSubFm.RtControlTgt])[0][i]).setText(WST);
-								}
-								if(((Object[][])OkuriMsSearchSubFm[WT200_OkuriMsSearchSubFm.RtControlTgt])[0][i] instanceof JFormattedTextField) {
-									if(null!=((Object[][])OkuriMsSearchSubFm[WT200_OkuriMsSearchSubFm.RtControlTgt])[2][i]) {
-										switch((String)((Object[][])OkuriMsSearchSubFm[WT200_OkuriMsSearchSubFm.RtControlTgt])[2][i]) {
-											case "YYYY/MM/DD":
-												WST = B100_TextControl.TextToDate(WST);
-												break;
-											case "#,###":
-												WST = ""+ni.format(B100_TextControl.TextToInt(WST));
-												break;
-											case "#,###.##":
-												WST = ""+ni.format(B100_TextControl.TextToFloat(WST));
-												break;
-											default:
-												break;
-										}
-									}
-									((JFormattedTextField)((Object[][])OkuriMsSearchSubFm[WT200_OkuriMsSearchSubFm.RtControlTgt])[0][i]).setText(WST);
-									
-								}
-								if(((Object[][])OkuriMsSearchSubFm[4])[0][i] instanceof JComboBox) {
-									((JComboBox)((Object[][])OkuriMsSearchSubFm[WT200_OkuriMsSearchSubFm.RtControlTgt])[0][i]).setSelectedIndex(B100_ArrayListControl.ArryListGetRow((String[])((Object[][])OkuriMsSearchSubFm[WT200_OkuriMsSearchSubFm.RtControlTgt])[2][i],WST,true));
-								}
-							}
-						}else {
-							SetOb[0] = false;
-						}
-						
-						for(int i02=0;i02<OkuriMsRt[i01].length;i02++) {
-							SetOb[1+i02] = "" + OkuriMsRt[i01][i02];
-						}
-						
-						((DefaultTableModel)OkuriMsSearchSubFm[WT200_OkuriMsSearchSubFm.RtDefaultTableModel]).addRow(SetOb);
-					}
+					//サブ画面表示内容更新
+					String CheckOkuriNo = "";
+					if(0<TgtOkuriNo.size()) {CheckOkuriNo=TgtOkuriNo.get(0);}
+					WT200_OkuriMsSearchSubFm.OkuriMsSearchSubFmControl(TgtClCd,CheckOkuriNo,OkuriMsSearchSubFm);
+					
 					if(OnFg) {
 						if(MsViewMode) {
 							((JFrame)OkuriMsSearchSubFm[WT200_OkuriMsSearchSubFm.RtJFrame]).setVisible(false);
