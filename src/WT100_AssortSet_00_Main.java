@@ -489,8 +489,8 @@ public class WT100_AssortSet_00_Main{
 		}
 		
 		//編集可能カラムの指定
-		B100_TableControl.RenewTgt = new int[1];
-		B100_TableControl.RenewTgt[0] = ColTgtMsFg;
+		B100_TableControl.RenewTgt = new int[3];
+		B100_TableControl.RenewTgt[0] = ColCourseListFg;
 
 		final DefaultTableModel CourseListFmTableModel = new B100_TableControl.MyTableModel01(columnNamesCourseList,0);
 		
@@ -533,6 +533,18 @@ public class WT100_AssortSet_00_Main{
 		JScrollPane scpnCourseList = B100_FrameParts.JScrollPaneSet(830,100,430,400,tbCourseList);
 		main_fm.add(scpnCourseList);
 		
+		//編集可能カラムの指定 1画面1テーブル想定で共通クラス作ってるので後で考える
+		B100_TableControl.RenewTgt = new int[7];
+		B100_TableControl.RenewTgt[0] = ColTgtFg;
+		B100_TableControl.RenewTgt[1] = ColTgtSetCourseCd;
+		B100_TableControl.RenewTgt[2] = ColTgtSetCourseEda;
+		
+		B100_TableControl.RenewTgt[3] = ColTgtMsFg;
+		B100_TableControl.RenewTgt[4] = ColTgtMsCourseCD;
+		B100_TableControl.RenewTgt[5] = ColTgtMsCourseCDEda;
+		
+		B100_TableControl.RenewTgt[6] = ColCourseListFg;
+		
 		
 		for(int i=0;i<TgtData.length;i++) {
 			MainFmTableModel.addRow(TgtData[i]);
@@ -551,8 +563,6 @@ public class WT100_AssortSet_00_Main{
 		}else {
 			B100_TableControl.AddSortOFF(tbCourseList,CourseListFmTableModel);
 		}
-		
-		
 		
         //送り状情報参照ボタン
 		JButton OkuriViewBtn = B100_FrameParts.BtnSet(				 10,720,100,20,"詳細情報"	,10);
@@ -844,6 +854,14 @@ public class WT100_AssortSet_00_Main{
 			Rt[i01][ColCourseListCourseGpCd]		= CourseListCourseGpCd.get(i01);
 			Rt[i01][ColCourseListCourseGpName]	= CourseListCourseGpName.get(i01);
 			Rt[i01][ColCourseListCourseCd]		= CourseListCourseCd.get(i01);
+			
+			if("".equals(CourseListCourseCd.get(i01))) {
+				Rt[i01][ColCourseListCourseName]	= "コース未設定";
+			}else {
+				if("".equals(CourseListCourseName.get(i01))) {
+					Rt[i01][ColCourseListCourseName]	= CourseListCourseCd.get(i01);
+				}
+			}
 		}
 		
 		
