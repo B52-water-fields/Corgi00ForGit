@@ -71,6 +71,19 @@ public class WT100_AssortSet_00_Main{
 	static final int ColTgtMsOkuriNo			=14;
 	static final int ColTgtMsSeq				=15;
 	
+
+	//割付コース一覧用
+	static final int ColCourseListFg				= 0;
+	static final int ColCourseListCourseName		= 1;
+	static final int ColCourseListCourseCDEda	= 2;
+	static final int ColCourseListDelicount		= 3;
+	static final int ColCourseListWeight			= 4;
+	static final int ColCourseListSize			= 5;
+	static final int ColCourseListQty				= 6;
+	static final int ColCourseListCourseGpCd		= 7;
+	static final int ColCourseListCourseGpName	= 8;
+	static final int ColCourseListCourseCd		= 9;
+	
 	static final int ColSourceSetKey		= 0;
 	
 	static int MaxSeq;
@@ -130,7 +143,22 @@ public class WT100_AssortSet_00_Main{
 		Rt = B100_LanguageControl.RtControl(Rt);
 		return Rt;
 	}
-	
+	private static Object[][] RtCourseList(){
+		Object[][] Rt	= {
+				 {"CourseListFg"				,ColCourseListFg				,"String"		,"Fg"						,""		}
+				,{"CourseListCourseName"		,ColCourseListCourseName		,"String"		,"コース名"					,""		}
+				,{"CourseListCourseCDEda"		,ColCourseListCourseCDEda	,"int"			,"コース枝番"				,"Key"	}
+				,{"CourseListDelicount"			,ColCourseListDelicount		,"int"			,"届先件数"					,""		}
+				,{"CourseListlWeight"			,ColCourseListWeight			,"float"		,"荷物重量(kg)"				,""		}
+				,{"CourseListlSize"				,ColCourseListSize			,"float"		,"荷物サイズ"				,""		}
+				,{"CourseListQty"				,ColCourseListQty				,"int"			,"個口数"					,""		}
+				,{"CourseListCourseGpCd"		,ColCourseListCourseGpCd		,"String"		,"コースグループCD"			,"Key"	}
+				,{"CourseListCourseGpName"		,ColCourseListCourseGpName	,"String"		,"コースグループ名"			,""		}
+				,{"CourseListCourseCd"			,ColCourseListCourseCd		,"String"		,"コースCD"					,"Key"	}
+				};
+		Rt = B100_LanguageControl.RtControl(Rt);
+		return Rt;
+	}
 	
 	
 	public static void AssortSet(int x,int y) {
@@ -253,7 +281,7 @@ public class WT100_AssortSet_00_Main{
 		if(null==TgtWhCd		|| "".equals(TgtWhCd		)) {TgtWhCd		= A00000_Main.ClWh;}
 		if(null==TgtClGpCD		|| "".equals(TgtClGpCD		)) {TgtClGpCD	= "";}
 		
-		final JFrame main_fm = B100_FrameParts.FrameCreate(x,y,1200,800,"Corgi00一時配車（コース設定）　WT100_AssortSet_00_Main","HS");
+		final JFrame main_fm = B100_FrameParts.FrameCreate(x,y,1300,800,"Corgi00一時配車（コース設定）　WT100_AssortSet_00_Main","HS");
 		JLabel userinfo = B100_FrameParts.UserInfo();
 		JButton exit_btn = B100_FrameParts.ExitBtn();
 		JButton entry_btn 		= B100_FrameParts.EntryBtn();
@@ -274,12 +302,55 @@ public class WT100_AssortSet_00_Main{
 		Object[] OkuriMsSearchSubFm	= WT200_OkuriMsSearchSubFm.OkuriMsSearchSubFm(x+10,y+10,"","","HS",false);
 		Object[][] CourseGlpMSTRt	= CourseGlpMSTRt(TgtWhCd);
 		
+		final String[][] SelectCoueseGlp	= new String[3][CourseGlpMSTRt.length+1];
+		SelectCoueseGlp[0][0]	= "未指定";
+		SelectCoueseGlp[1][0]	= "";
+		SelectCoueseGlp[2][0]	= "";
+		
+		for(int i=0;i<SelectCoueseGlp.length;i++) {
+			String GetWhCd			= (String)CourseGlpMSTRt[i][M100_CourseGlpMSTRt.ColWhCd];
+			String GetWHName		= (String)CourseGlpMSTRt[i][M100_CourseGlpMSTRt.ColWHName];
+			String GetCourseGpCd	= (String)CourseGlpMSTRt[i][M100_CourseGlpMSTRt.ColCourseGpCd];
+			String GetCourseGpName	= (String)CourseGlpMSTRt[i][M100_CourseGlpMSTRt.ColCourseGpName];
+			String GetEntryDate		= (String)CourseGlpMSTRt[i][M100_CourseGlpMSTRt.ColEntryDate];
+			String GetUpdateDate	= (String)CourseGlpMSTRt[i][M100_CourseGlpMSTRt.ColUpdateDate];
+			String GetEntryUser		= (String)CourseGlpMSTRt[i][M100_CourseGlpMSTRt.ColEntryUser];
+			String GetUpdateUser	= (String)CourseGlpMSTRt[i][M100_CourseGlpMSTRt.ColUpdateUser];
+			
+			SelectCoueseGlp[0][i+1]	= "("+GetCourseGpCd+")"+GetCourseGpName;
+			SelectCoueseGlp[1][i+1]	= GetCourseGpCd;
+			SelectCoueseGlp[2][i+1]	= GetCourseGpName;
+		}
 		
 		//検索条件パネル
-		JPanel PN_Search = B100_FrameParts.JPanelSet(10,40,1160, 50,"White");
-		JLabel PN_SearchLabel = B100_FrameParts.JLabelSet(0,0,200,20,"配車対象_表示絞込条件",11,0);
+		JPanel PN_Search = B100_FrameParts.JPanelSet(10,40,1260, 50,"White");
+		JLabel PN_SearchLabel = B100_FrameParts.JLabelSet(0,0,150,20,"配車対象_表示絞込条件",11,0);
 		PN_Search.add(PN_SearchLabel);
 		main_fm.add(PN_Search);
+		
+		JLabel LB_SearchPlandate	= B100_FrameParts.JLabelSet(150,  2,100,20,"出荷予定日:"		,10,1);
+		JLabel LB_SearchWhCd		= B100_FrameParts.JLabelSet(320,  2,100,20,"出荷倉庫:"			,10,1);
+		JLabel LB_SearchClGpCD		= B100_FrameParts.JLabelSet(670,  2,100,20,"荷主グループ:"		,10,1);
+		
+		final JFormattedTextField TB_SearchPlandate	= B100_FrameParts.JFormattedTextFieldSet(	250,  2, 70,20,TgtPlandate	,11,0,"YYYY/MM/DD");
+		final JComboBox TB_SearchWhCd				= B100_FrameParts.JComboBoxSet(				420,  2,250,20,B100_DefaultVariable.WhList[0],11);
+		final JComboBox TB_SearchClGpCD				= B100_FrameParts.JComboBoxSet(				770,  2,250,20,B100_DefaultVariable.SearchClGpList[0],11);
+		
+		TB_SearchWhCd.setSelectedIndex(B100_ArrayListControl.ArryListGetRow(B100_DefaultVariable.WhList[1],TgtWhCd,true));
+		TB_SearchClGpCD.setSelectedIndex(B100_ArrayListControl.ArryListGetRow(B100_DefaultVariable.SearchClGpList[1],TgtClGpCD,true));
+		
+		TB_SearchPlandate.setEnabled(false);
+		TB_SearchWhCd.setEnabled(false);
+		TB_SearchClGpCD.setEnabled(false);
+		
+		PN_Search.add(LB_SearchPlandate);
+		PN_Search.add(LB_SearchWhCd);
+		PN_Search.add(LB_SearchClGpCD);
+		
+		PN_Search.add(TB_SearchPlandate);
+		PN_Search.add(TB_SearchWhCd);
+		PN_Search.add(TB_SearchClGpCD);
+		
 		
 		final JCheckBox AnySelectMode	= B100_FrameParts.JCheckBoxSet(0,25,150,20,"複数選択モード",11);
 		PN_Search.add(AnySelectMode);
@@ -296,7 +367,8 @@ public class WT100_AssortSet_00_Main{
 			SetData[i01][OkuriHdRt[i01].length+ColSourceSetKey]	= "";
 		}
 		
-		Object[][] TgtData	= TgtDataCreate(SetData);
+		Object[][] TgtData		= TgtDataCreate(SetData);
+		Object[][] CourseData	= CourseDataCreate(SetData);
 		
 		Object[][] RtAssortSetMainTgtData=RtAssortSetMainTgtData();
 		String[] columnNames01 = new String[RtAssortSetMainTgtData.length];
@@ -353,9 +425,9 @@ public class WT100_AssortSet_00_Main{
 		JScrollPane scpn01 = B100_FrameParts.JScrollPaneSet(10,100,810,400,tb01);
 		main_fm.add(scpn01);
 		
-
 		
 		Object[][] RtAssortSetTgtDataMs=RtAssortSetTgtDataMs();
+		
 		String[] columnNamesTgtDataMs = new String[RtAssortSetTgtDataMs.length];
 		for(int i=0;i<RtAssortSetTgtDataMs.length;i++) {
 			columnNamesTgtDataMs[(int)RtAssortSetTgtDataMs[i][1]] = ""+RtAssortSetTgtDataMs[i][3];
@@ -408,6 +480,60 @@ public class WT100_AssortSet_00_Main{
 		JScrollPane scpnTgtDataMs = B100_FrameParts.JScrollPaneSet(10,510,810,200,tbTgtDataMs);
 		main_fm.add(scpnTgtDataMs);
 		
+
+		Object[][] RtCourseList	= RtCourseList();
+		
+		String[] columnNamesCourseList = new String[RtCourseList.length];
+		for(int i=0;i<RtCourseList.length;i++) {
+			columnNamesCourseList[(int)RtCourseList[i][1]] = ""+RtCourseList[i][3];
+		}
+		
+		//編集可能カラムの指定
+		B100_TableControl.RenewTgt = new int[1];
+		B100_TableControl.RenewTgt[0] = ColTgtMsFg;
+
+		final DefaultTableModel CourseListFmTableModel = new B100_TableControl.MyTableModel01(columnNamesCourseList,0);
+		
+		final JTable tbCourseList = new JTable(CourseListFmTableModel);
+		tbCourseList.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
+		tbCourseList.setRowHeight(20*A00000_Main.Mul/A00000_Main.Div);
+		tbCourseList.setFont(new Font(A00000_Main.DefaultFont, Font.PLAIN, 12*A00000_Main.Mul/A00000_Main.Div));
+		
+		DefaultTableColumnModel columnModelCourseList
+		= (DefaultTableColumnModel)tbCourseList.getColumnModel();
+		
+		//列幅初期設定 表示位置設定
+		column = null;
+		
+		column = columnModelCourseList.getColumn( 0);	column.setPreferredWidth( 30*A00000_Main.Mul/A00000_Main.Div);	//FG
+		
+		for(int i=1;i<RtCourseList.length;i++) {
+			boolean RenewTgtFg = false;
+			int SetCol = (int)RtCourseList[i][1];
+			for(int i01=0;i01<B100_TableControl.RenewTgt.length;i01++) {
+				if(B100_TableControl.RenewTgt[i01]==SetCol) {
+					RenewTgtFg = true;
+				}
+			}
+			if(RenewTgtFg) {
+				if("int".equals((String)RtCourseList[i][2])||"float".equals((String)RtCourseList[i][2])) {
+					column = columnModelCourseList.getColumn(SetCol);	column.setPreferredWidth( 70*A00000_Main.Mul/A00000_Main.Div);	column.setCellRenderer(B100_FrameParts.rightCellRendererEntry());
+				}else {
+					column = columnModelCourseList.getColumn(SetCol);	column.setPreferredWidth( 90*A00000_Main.Mul/A00000_Main.Div);	column.setCellRenderer(B100_FrameParts.leftCellRendererEntry());
+				}
+			}else {
+				if("int".equals((String)RtCourseList[i][2])||"float".equals((String)RtCourseList[i][2])) {
+					column = columnModelCourseList.getColumn(SetCol);	column.setPreferredWidth( 70*A00000_Main.Mul/A00000_Main.Div);	column.setCellRenderer(B100_FrameParts.rightCellRenderer());
+				}else {
+					column = columnModelCourseList.getColumn(SetCol);	column.setPreferredWidth( 90*A00000_Main.Mul/A00000_Main.Div);	column.setCellRenderer(B100_FrameParts.leftCellRenderer());
+				}
+			}
+		}
+		//スクロール用設定
+		JScrollPane scpnCourseList = B100_FrameParts.JScrollPaneSet(830,100,430,400,tbCourseList);
+		main_fm.add(scpnCourseList);
+		
+		
 		for(int i=0;i<TgtData.length;i++) {
 			MainFmTableModel.addRow(TgtData[i]);
 		}
@@ -416,6 +542,18 @@ public class WT100_AssortSet_00_Main{
 		}else {
 			B100_TableControl.AddSortOFF(tb01,MainFmTableModel);
 		}
+		
+		for(int i=0;i<CourseData.length;i++) {
+			CourseListFmTableModel.addRow(CourseData[i]);
+		}
+		if(0<CourseData.length) {
+			B100_TableControl.AddSortON(tbCourseList,CourseListFmTableModel);
+		}else {
+			B100_TableControl.AddSortOFF(tbCourseList,CourseListFmTableModel);
+		}
+		
+		
+		
         //送り状情報参照ボタン
 		JButton OkuriViewBtn = B100_FrameParts.BtnSet(				 10,720,100,20,"詳細情報"	,10);
 		main_fm.add(OkuriViewBtn);
@@ -613,6 +751,103 @@ public class WT100_AssortSet_00_Main{
 				AssortSet(0,0);
 			}
 		});
+	}
+	
+	private static Object[][] CourseDataCreate(Object[][] SetData){	
+		ArrayList<String> CourseListCourseGpCd		= new ArrayList<String>();
+		ArrayList<String> CourseListCourseCd		= new ArrayList<String>();
+		ArrayList<Integer> CourseListCourseCDEda	= new ArrayList<Integer>();
+		
+		ArrayList<String> CourseListCourseName		= new ArrayList<String>();
+		ArrayList<Integer> CourseListDelicount		= new ArrayList<Integer>();
+		ArrayList<Float> CourseListlWeight			= new ArrayList<Float>();
+		ArrayList<Float> CourseListlSize			= new ArrayList<Float>();
+		ArrayList<Integer> CourseListQty			= new ArrayList<Integer>();
+		ArrayList<String> CourseListCourseGpName	= new ArrayList<String>();
+		
+		for(int i=0;i<SetData.length;i++) {
+			float GetTotalWeight			= (float)SetData[i][T100_OkuriHdRt.ColTotalWeight];			//荷物重量(kg)
+			float GetTotalSize				= (float)SetData[i][T100_OkuriHdRt.ColTotalSize];				//荷物サイズ
+			int GetTotalQty					= (int)SetData[i][T100_OkuriHdRt.ColTotalQty];					//個口数
+			String GetCourseGpCd			= (String)SetData[i][T100_OkuriHdRt.ColCourseGpCd];			//コースグループコード
+			String GetCourseCD				= (String)SetData[i][T100_OkuriHdRt.ColCourseCD];				//一次配車コースコード
+			int GetCourseCDEda				= (int)SetData[i][T100_OkuriHdRt.ColCourseCDEda];				//一次配車コースコード枝番
+			String GetCourseGpName			= (String)SetData[i][T100_OkuriHdRt.ColCourseGpName];			//コースグループ名
+			String GetCourseName			= (String)SetData[i][T100_OkuriHdRt.ColCourseName	];			//一次配車コース名
+			
+			boolean UnHitFg = true;
+			for(int i01=0;i01<CourseListCourseGpCd.size();i01++) {
+				if(CourseListCourseGpCd.get(i01).equals(GetCourseGpCd)
+						&& CourseListCourseCd.get(i01).equals(GetCourseCD)
+						&& CourseListCourseCDEda.get(i01)==GetCourseCDEda
+						) {
+					CourseListlWeight.set(i01,CourseListlWeight.get(i01)+GetTotalWeight);
+					CourseListlSize.set(i01,CourseListlSize.get(i01)+GetTotalSize);
+					CourseListQty.set(i01,CourseListQty.get(i01)+GetTotalQty);
+					
+					UnHitFg = false;
+					i01=CourseListCourseGpCd.size()+1;
+				}
+			}
+			
+			if(UnHitFg) {
+				CourseListCourseGpCd.add(GetCourseGpCd);
+				CourseListCourseCd.add(GetCourseCD);
+				CourseListCourseCDEda.add(GetCourseCDEda);
+				
+				CourseListCourseName.add(GetCourseName);
+				CourseListDelicount.add(0);
+				CourseListlWeight.add(GetTotalWeight);
+				CourseListlSize.add(GetTotalSize);
+				CourseListQty.add(GetTotalQty);
+				CourseListCourseGpName.add(GetCourseGpName);
+			}
+		}
+		for(int i01=0;i01<CourseListCourseGpCd.size();i01++) {
+			int DeliCount = 0;
+			ArrayList<String> DeliList	= new ArrayList<String>();
+			
+			for(int i=0;i<SetData.length;i++) {
+				String GetCourseGpCd			= (String)SetData[i][T100_OkuriHdRt.ColCourseGpCd];			//コースグループコード
+				String GetCourseCD				= (String)SetData[i][T100_OkuriHdRt.ColCourseCD];				//一次配車コースコード
+				int GetCourseCDEda				= (int)SetData[i][T100_OkuriHdRt.ColCourseCDEda];				//一次配車コースコード枝番
+				String GetDeliCd				= (String)SetData[i][T100_OkuriHdRt.ColDeliCd];				//荷届先コード
+				String GetDeliDepartmentCd		= (String)SetData[i][T100_OkuriHdRt.ColDeliDepartmentCd];	//部署CD
+				
+				if(CourseListCourseGpCd.get(i01).equals(GetCourseGpCd)
+						&& CourseListCourseCd.get(i01).equals(GetCourseCD)
+						&& CourseListCourseCDEda.get(i01)==GetCourseCDEda
+						) {
+					if("".equals(GetDeliCd)||"JIS".equals(GetDeliDepartmentCd)) {
+						//届先が設定されていない又は市区町村コードで定義されている場合1伝票1届先扱いとする
+						DeliCount	=	DeliCount+1;
+					}else {
+						DeliList.add(GetDeliCd);
+					}
+				}
+				
+				DeliList	= B100_ArrayListControl.ArryListStringUniqueList(DeliList);
+				DeliCount	= DeliCount+DeliList.size();
+			}
+			
+			CourseListDelicount.set(i01,DeliCount);
+		}
+		Object[][] Rt	= new Object[CourseListCourseGpCd.size()][RtCourseList().length];
+		for(int i01=0;i01<CourseListCourseGpCd.size();i01++) {
+			Rt[i01][ColCourseListFg]				= false;
+			Rt[i01][ColCourseListCourseName]		= CourseListCourseName.get(i01);
+			Rt[i01][ColCourseListCourseCDEda]	= CourseListCourseCDEda.get(i01);
+			Rt[i01][ColCourseListDelicount]		= CourseListDelicount.get(i01);
+			Rt[i01][ColCourseListWeight]			= CourseListlWeight.get(i01);
+			Rt[i01][ColCourseListSize]			= CourseListlSize.get(i01);
+			Rt[i01][ColCourseListQty]				= CourseListQty.get(i01);
+			Rt[i01][ColCourseListCourseGpCd]		= CourseListCourseGpCd.get(i01);
+			Rt[i01][ColCourseListCourseGpName]	= CourseListCourseGpName.get(i01);
+			Rt[i01][ColCourseListCourseCd]		= CourseListCourseCd.get(i01);
+		}
+		
+		
+		return Rt;
 	}
 	
 	private static Object[][] TgtDataCreate(Object[][] SetData){
