@@ -13,6 +13,11 @@ public class B100_TableControl{
 	//RenewTgt列のみ編集可
 	static int[] RenewTgt;
 	
+	static int[] RenewTgtA;
+	static int[] RenewTgtB;
+	static int[] RenewTgtC;
+	static int[] RenewTgtD;
+	
 	//一列目意外編集不可
 	static class MyTableModel00 extends DefaultTableModel{
 		MyTableModel00(String[] columnNames, int rowNum){
@@ -56,6 +61,122 @@ public class B100_TableControl{
 			if(null==RenewTgt) {RenewTgt = new int[0];}
 			for(int i=0;i<RenewTgt.length;i++) {
 				if(RenewTgt[i]==column) {
+					Renew = true;
+				}
+			}
+			
+			if(Renew){
+				return true;
+			}else{
+				return false;
+			}
+		}
+	}
+	
+	//任意列意外編集不可
+	static class MyTableModel01A extends DefaultTableModel{
+		MyTableModel01A(String[] columnNames, int rowNum){
+			super(columnNames, rowNum);
+		}
+		//項目のクラス取得する
+		public Class getColumnClass(int col){
+			Object ob = getValueAt(0,col);
+			return ob.getClass();
+		}
+		//RenewTgt以外編集不可
+		public boolean isCellEditable(int row, int column) {
+			Object flag = this.getValueAt(0, column);
+			boolean Renew = false;
+			if(null==RenewTgtA) {RenewTgtA = new int[0];}
+			for(int i=0;i<RenewTgtA.length;i++) {
+				if(RenewTgtA[i]==column) {
+					Renew = true;
+				}
+			}
+			
+			if(Renew){
+				return true;
+			}else{
+				return false;
+			}
+		}
+	}
+	
+	//任意列意外編集不可
+	static class MyTableModel01B extends DefaultTableModel{
+		MyTableModel01B(String[] columnNames, int rowNum){
+			super(columnNames, rowNum);
+		}
+		//項目のクラス取得する
+		public Class getColumnClass(int col){
+			Object ob = getValueAt(0,col);
+			return ob.getClass();
+		}
+		//RenewTgt以外編集不可
+		public boolean isCellEditable(int row, int column) {
+			Object flag = this.getValueAt(0, column);
+			boolean Renew = false;
+			if(null==RenewTgtB) {RenewTgtB = new int[0];}
+			for(int i=0;i<RenewTgtB.length;i++) {
+				if(RenewTgtB[i]==column) {
+					Renew = true;
+				}
+			}
+			
+			if(Renew){
+				return true;
+			}else{
+				return false;
+			}
+		}
+	}
+	
+	//任意列意外編集不可
+	static class MyTableModel01C extends DefaultTableModel{
+		MyTableModel01C(String[] columnNames, int rowNum){
+			super(columnNames, rowNum);
+		}
+		//項目のクラス取得する
+		public Class getColumnClass(int col){
+			Object ob = getValueAt(0,col);
+			return ob.getClass();
+		}
+		//RenewTgt以外編集不可
+		public boolean isCellEditable(int row, int column) {
+			Object flag = this.getValueAt(0, column);
+			boolean Renew = false;
+			if(null==RenewTgtC) {RenewTgtC = new int[0];}
+			for(int i=0;i<RenewTgtC.length;i++) {
+				if(RenewTgtC[i]==column) {
+					Renew = true;
+				}
+			}
+			
+			if(Renew){
+				return true;
+			}else{
+				return false;
+			}
+		}
+	}
+	
+	//任意列意外編集不可
+	static class MyTableModel01D extends DefaultTableModel{
+		MyTableModel01D(String[] columnNames, int rowNum){
+			super(columnNames, rowNum);
+		}
+		//項目のクラス取得する
+		public Class getColumnClass(int col){
+			Object ob = getValueAt(0,col);
+			return ob.getClass();
+		}
+		//RenewTgt以外編集不可
+		public boolean isCellEditable(int row, int column) {
+			Object flag = this.getValueAt(0, column);
+			boolean Renew = false;
+			if(null==RenewTgtD) {RenewTgtD = new int[0];}
+			for(int i=0;i<RenewTgtD.length;i++) {
+				if(RenewTgtD[i]==column) {
 					Renew = true;
 				}
 			}
