@@ -12,6 +12,7 @@ import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
+import javax.swing.JTabbedPane;
 import javax.swing.JTable;
 import javax.swing.JTextField;
 import javax.swing.event.TableModelEvent;
@@ -203,10 +204,10 @@ public class WT100_AssortSet_00_Main{
 		String TomorrowDate = B100_DateTimeControl.dtmString2(B100_DateTimeControl.ndate_after(B100_DateTimeControl.dtm()[1],1))[0];
 		
 		//検索条件パネル
-		JPanel PN_Search = B100_FrameParts.JPanelSet(10,40,560,200,"White");
-		JLabel PN_SearchLabel = B100_FrameParts.JLabelSet(0,0,200,20,"配車対象_絞込条件",11,0);
-		PN_Search.add(PN_SearchLabel);
-		main_fm.add(PN_Search);
+		JPanel PN_Search00 = B100_FrameParts.JPanelSet(10,40,560,200,"White");
+		JLabel PN_Search00Label = B100_FrameParts.JLabelSet(0,0,200,20,"配車対象_絞込条件",11,0);
+		PN_Search00.add(PN_Search00Label);
+		main_fm.add(PN_Search00);
 		
 		JLabel LB_SearchPlandate	= B100_FrameParts.JLabelSet(  0, 50,150,20,"出荷予定日:"		,11,1);
 		JLabel LB_SearchWhCd		= B100_FrameParts.JLabelSet(  0, 75,150,20,"出荷倉庫:"			,11,1);
@@ -222,16 +223,16 @@ public class WT100_AssortSet_00_Main{
 		JButton TB_SearchPlandateAfterBtn   	= B100_FrameParts.BtnSet( 220, 50,40,10,"▲",6);
 	    JButton TB_SearchPlandateBeforeBtn   	= B100_FrameParts.BtnSet( 220, 60,40,10,"▼",6);
 	    
-	    PN_Search.add(LB_SearchPlandate);
-	    PN_Search.add(LB_SearchWhCd);
-	    PN_Search.add(LB_SearchClGpCD);
+	    PN_Search00.add(LB_SearchPlandate);
+	    PN_Search00.add(LB_SearchWhCd);
+	    PN_Search00.add(LB_SearchClGpCD);
 		
-	    PN_Search.add(TB_SearchPlandate);
-	    PN_Search.add(TB_SearchWhCd);
-	    PN_Search.add(TB_SearchClGpCD);
+	    PN_Search00.add(TB_SearchPlandate);
+	    PN_Search00.add(TB_SearchWhCd);
+	    PN_Search00.add(TB_SearchClGpCD);
 		
-	    PN_Search.add(TB_SearchPlandateAfterBtn);
-	    PN_Search.add(TB_SearchPlandateBeforeBtn);
+	    PN_Search00.add(TB_SearchPlandateAfterBtn);
+	    PN_Search00.add(TB_SearchPlandateBeforeBtn);
 	    
 	    TB_SearchPlandateAfterBtn.addActionListener(new AbstractAction(){
 			public void actionPerformed(ActionEvent e){
@@ -348,10 +349,23 @@ public class WT100_AssortSet_00_Main{
 		final ArrayList<String>	SelectCourseDelivery_DeliCd			= new ArrayList<String>();
 		
 		//検索条件パネル
-		JPanel PN_Search = B100_FrameParts.JPanelSet(10,40,1260, 50,"White");
-		JLabel PN_SearchLabel = B100_FrameParts.JLabelSet(0,0,150,20,"配車対象_表示絞込条件",11,0);
-		PN_Search.add(PN_SearchLabel);
-		main_fm.add(PN_Search);
+		JPanel PN_Search00 = B100_FrameParts.JPanelSet(10,40,1260, 50,"White");
+		JLabel PN_Search00Label = B100_FrameParts.JLabelSet(0,0,150,20,"配車対象_表示絞込条件",11,0);
+		PN_Search00.add(PN_Search00Label);
+		
+		JPanel PN_Search01 = B100_FrameParts.JPanelSet(10,40,1260, 50,"White");
+		JLabel PN_Search01Label = B100_FrameParts.JLabelSet(0,0,200,20,"配車対象_絞込条件",11,0);
+		PN_Search01.add(PN_Search01Label);
+		
+		JPanel PN_Search02 = B100_FrameParts.JPanelSet(10,40,1260, 50,"White");
+		JLabel PN_Search02Label = B100_FrameParts.JLabelSet(0,0,200,20,"配車対象_絞込条件",11,0);
+		PN_Search02.add(PN_Search02Label);
+		
+		String[] HdTabName 	= {"Main","Sub01","Sub02"};
+		JPanel[] HdSetPN		= {PN_Search00,PN_Search01,PN_Search02};
+		JTabbedPane HdTabPaneSet	= B100_FrameParts.TabPaneSet(10,20,1260,75,HdTabName,HdSetPN,"");
+		
+		main_fm.add(HdTabPaneSet);
 		
 		JLabel LB_SearchPlandate	= B100_FrameParts.JLabelSet(150,  2,100,20,"出荷予定日:"			,10,1);
 		JLabel LB_SearchWhCd		= B100_FrameParts.JLabelSet(320,  2,100,20,"出荷倉庫:"				,10,1);
@@ -372,35 +386,35 @@ public class WT100_AssortSet_00_Main{
 		TB_SearchWhCd.setEnabled(false);
 		TB_SearchClGpCD.setEnabled(false);
 		
-		PN_Search.add(LB_SearchPlandate);
-		PN_Search.add(LB_SearchWhCd);
-		PN_Search.add(LB_SearchClGpCD);
+		PN_Search00.add(LB_SearchPlandate);
+		PN_Search00.add(LB_SearchWhCd);
+		PN_Search00.add(LB_SearchClGpCD);
 		
-		PN_Search.add(LB_UseCoueseGlp);
+		PN_Search00.add(LB_UseCoueseGlp);
 		
-		PN_Search.add(TB_SearchPlandate);
-		PN_Search.add(TB_SearchWhCd);
-		PN_Search.add(TB_SearchClGpCD);
+		PN_Search00.add(TB_SearchPlandate);
+		PN_Search00.add(TB_SearchWhCd);
+		PN_Search00.add(TB_SearchClGpCD);
 		
-		PN_Search.add(TB_UseCoueseGlp);
+		PN_Search00.add(TB_UseCoueseGlp);
 		
 		//自動配車ボタン
 		JButton AutomaticDispatchBtn = B100_FrameParts.BtnSet(	950,25,100,20,"自動仕訳"	,10);
-		PN_Search.add(AutomaticDispatchBtn);
+		PN_Search00.add(AutomaticDispatchBtn);
 		
 		//JISCD仕訳ボタン
 		JButton JISDispatchBtn = B100_FrameParts.BtnSet(1070,25,100,20,"市区町村仕訳"	,10);
-		PN_Search.add(JISDispatchBtn);
+		PN_Search00.add(JISDispatchBtn);
 		
 		final JCheckBox AutomaticDispatchAll	= B100_FrameParts.JCheckBoxSet(680,25,250,20,"コース設定済みも自動配車で上書き",11);
-		PN_Search.add(AutomaticDispatchAll);
+		PN_Search00.add(AutomaticDispatchAll);
 		
 		
 		final JCheckBox AnySelectMode	= B100_FrameParts.JCheckBoxSet(0,25,150,20,"複数選択モード",11);
-		PN_Search.add(AnySelectMode);
+		PN_Search00.add(AnySelectMode);
 		
 		final JCheckBox AllSelect		= B100_FrameParts.JCheckBoxSet(160,25,150,20,"全件選択",11);
-		PN_Search.add(AllSelect);
+		PN_Search00.add(AllSelect);
 		
 		Object[][] OkuriHdRt 	= OkuriHdRt(TgtPlandate,TgtWhCd,TgtClGpCD);
 		Object[][] RtOkuriHdRt	= T100_OkuriHdRt.RtOkuriHdRt();
@@ -638,9 +652,16 @@ public class WT100_AssortSet_00_Main{
 		JButton OkuriEntryBtn = B100_FrameParts.BtnSet(			680,25,120,20,"伝票毎設定反映"	,10);
 		PN_MsControl.add(OkuriEntryBtn);
 		
-		
-		
 		main_fm.add(PN_MsControl);
+		
+		//コース制御パネル
+		JPanel PN_CourseControl = B100_FrameParts.JPanelSet(830,510,430,175,"White");
+		JLabel PN_CourseControlLabel	= B100_FrameParts.JLabelSet(  0,0,150,20,"コース設定制御",11,0);
+		PN_CourseControl.add(PN_CourseControlLabel);
+		
+		
+		main_fm.add(PN_CourseControl);
+
 		
 		RenewFg = true;
 		main_fm.setVisible(true);
@@ -688,45 +709,16 @@ public class WT100_AssortSet_00_Main{
 						}
 					}
 					
-					Object[][] TgtData		= TgtDataCreate(SetData);
-					Object[][] CourseData	= CourseDataCreate(SetData);
-					
-					RowCount	= MainFmTableModel.getRowCount(); 
-					for(int i=0;i<RowCount;i++) {
-						MainFmTableModel.removeRow(0);
-					}
-							
-					RowCount	= CourseListFmTableModel.getRowCount(); 
-					for(int i=0;i<RowCount;i++) {
-						CourseListFmTableModel.removeRow(0);
-					}
-					
-					for(int i=0;i<TgtData.length;i++) {
-						MainFmTableModel.addRow(TgtData[i]);
-					}
-					if(0<TgtData.length) {
-						B100_TableControl.AddSortON(tb01,MainFmTableModel);
-					}else {
-						B100_TableControl.AddSortOFF(tb01,MainFmTableModel);
-					}
-					
-					for(int i=0;i<CourseData.length;i++) {
-						CourseListFmTableModel.addRow(CourseData[i]);
-					}
-					if(0<CourseData.length) {
-						B100_TableControl.AddSortON(tbCourseList,CourseListFmTableModel);
-					}else {
-						B100_TableControl.AddSortOFF(tbCourseList,CourseListFmTableModel);
-					}
-					RowCount	= TgtDataMsFmTableModel.getRowCount();
-					for(int i=0;i<RowCount;i++) {
-						TgtDataMsFmTableModel.removeRow(0);
-					}
-					B100_TableControl.AddSortOFF(tbTgtDataMs,TgtDataMsFmTableModel);
-					AllSelect.setSelected(false);
-					MsAllSelect.setSelected(false);
-					TB_MsCourse.setText("");
-					TB_MsEa.setText("0");
+					//表示リフレッシュ
+					ViewRefresh(SetData
+							,MainFmTableModel
+							,CourseListFmTableModel
+							,TgtDataMsFmTableModel
+							,tb01
+							,tbCourseList
+							,tbTgtDataMs
+							,AllSelect,MsAllSelect,TB_MsCourse,TB_MsEa
+							,((JFrame)OkuriMsSearchSubFm[WT200_OkuriMsSearchSubFm.RtJFrame]));
 					
 					RenewFg = true;
 				}
@@ -1019,19 +1011,16 @@ public class WT100_AssortSet_00_Main{
 					}
 					
 					if(KickFg) {
-						RowCount = CourseListFmTableModel.getRowCount();
-						for(int i01=0;i01<RowCount;i01++) {
-							CourseListFmTableModel.removeRow(0);
-						}
-						Object[][] CourseData	= CourseDataCreate(SetData);
-						for(int i01=0;i01<CourseData.length;i01++) {
-							CourseListFmTableModel.addRow(CourseData[i01]);
-						}
-						if(0<CourseData.length) {
-							B100_TableControl.AddSortON(tbCourseList,CourseListFmTableModel);
-						}else {
-							B100_TableControl.AddSortOFF(tbCourseList,CourseListFmTableModel);
-						}
+						//表示リフレッシュ
+						ViewRefresh(SetData
+								,MainFmTableModel
+								,CourseListFmTableModel
+								,TgtDataMsFmTableModel
+								,tb01
+								,tbCourseList
+								,tbTgtDataMs
+								,AllSelect,MsAllSelect,TB_MsCourse,TB_MsEa
+								,((JFrame)OkuriMsSearchSubFm[WT200_OkuriMsSearchSubFm.RtJFrame]));
 					}
 					RenewFg = true;
 				}
@@ -1091,19 +1080,16 @@ public class WT100_AssortSet_00_Main{
 					}
 					
 					if(KickFg) {
-						RowCount = CourseListFmTableModel.getRowCount();
-						for(int i01=0;i01<RowCount;i01++) {
-							CourseListFmTableModel.removeRow(0);
-						}
-						Object[][] CourseData	= CourseDataCreate(SetData);
-						for(int i01=0;i01<CourseData.length;i01++) {
-							CourseListFmTableModel.addRow(CourseData[i01]);
-						}
-						if(0<CourseData.length) {
-							B100_TableControl.AddSortON(tbCourseList,CourseListFmTableModel);
-						}else {
-							B100_TableControl.AddSortOFF(tbCourseList,CourseListFmTableModel);
-						}
+						//表示リフレッシュ
+						ViewRefresh(SetData
+								,MainFmTableModel
+								,CourseListFmTableModel
+								,TgtDataMsFmTableModel
+								,tb01
+								,tbCourseList
+								,tbTgtDataMs
+								,AllSelect,MsAllSelect,TB_MsCourse,TB_MsEa
+								,((JFrame)OkuriMsSearchSubFm[WT200_OkuriMsSearchSubFm.RtJFrame]));
 					}
 					RenewFg = true;
 				}
@@ -1206,38 +1192,62 @@ public class WT100_AssortSet_00_Main{
 							if(blShift) {
 								MainFmTableModel.setValueAt(true, i, 0);
 							}
-							String CheckCourseGpCd	= ""+MainFmTableModel.getValueAt(i, ColTgtSetCourseGpCd);
-							String CheckCourseCd	= ""+MainFmTableModel.getValueAt(i, ColTgtSetCourseCd);
-							String CheckCourseEda	= ""+MainFmTableModel.getValueAt(i, ColTgtSetCourseEda);
-							String CheckStatus		= ""+MainFmTableModel.getValueAt(i, ColTgtStatus);
-							String CheckTgtSeq		= ""+MainFmTableModel.getValueAt(i, ColTgtSeq);
+							String CheckCourseGpCd		= B100_TextControl.Trim(""+MainFmTableModel.getValueAt(i, ColTgtSetCourseGpCd));
+							String CheckCourseCd		= B100_TextControl.Trim(""+MainFmTableModel.getValueAt(i, ColTgtSetCourseCd));
+							int CheckCourseEda			= B100_TextControl.TextToInt(""+MainFmTableModel.getValueAt(i, ColTgtSetCourseEda));
+							String CheckStatus			= B100_TextControl.Trim(""+MainFmTableModel.getValueAt(i, ColTgtStatus));
+							int CheckTgtSeq				= B100_TextControl.TextToInt(""+MainFmTableModel.getValueAt(i, ColTgtSeq));
+							String CheckCourseName		= B100_TextControl.Trim(""+MainFmTableModel.getValueAt(i, ColTgtSetCourseName));
+							String CheckCourseGpName	= B100_TextControl.Trim(""+MainFmTableModel.getValueAt(i, ColTgtSetCourseGpName));
 							
 							String SetCourseCd		= CheckCourseCd;
-							String SetCourseGpCd	= B100_DefaultVariable.SearchClGpList[1][TB_SearchClGpCD.getSelectedIndex()];
-							String SettCourseGpName	= B100_DefaultVariable.SearchClGpList[2][TB_SearchClGpCD.getSelectedIndex()];
-							String SetCourseName	= CheckCourseCd;
-							String SetCourseEda		= CheckCourseEda;
+							String SetCourseGpCd	= CheckCourseGpCd;
+							String SettCourseGpName	= CheckCourseGpName;
+							String SetCourseName	= CheckCourseName;
+							int SetCourseEda		= CheckCourseEda;
 							
 							if("0".equals(CheckStatus)) {
+								for(int i01=0;i01<SetData.length;i01++) {
+									String GetCourseGpCd			= B100_TextControl.Trim((String)SetData[i01][ColSourceSetCourseGpCd]);	
+									String GetCourseGpName			= B100_TextControl.Trim((String)SetData[i01][ColSourceSetCourseGpName]);
+									String GetCourseCD				= B100_TextControl.Trim((String)SetData[i01][ColSourceSetCourseCD]);
+									String GetCourseName			= B100_TextControl.Trim((String)SetData[i01][ColSourceSetCourseName]);
+									int GetCourseCDEda				= B100_TextControl.TextToInt(""+SetData[i01][ColSourceSetCourseCDEda]);
+									int GetTgtSeq					= B100_TextControl.TextToInt(""+SetData[i01][ColSourceSetKey]);
+									
+									if(CheckTgtSeq==GetTgtSeq) {
+										if(SetCourseCd.equals(GetCourseCD)) {
+											
+										}else {
+											SetCourseName		= SetCourseCd;
+											SetCourseGpCd		= SelectCoueseGlp[1][TB_UseCoueseGlp.getSelectedIndex()];
+											SettCourseGpName	= SelectCoueseGlp[2][TB_UseCoueseGlp.getSelectedIndex()];
+										}
+									}
+								}
+								
 								for(int i01=0;i01<SelectCourse_CourseCd.size();i01++) {
 									if(SelectCourse_CourseCd.get(i01).equals(CheckCourseCd)) {
 										SetCourseGpCd		= SelectCourse_CourseGlpCd.get(i01);
 										SettCourseGpName	= SelectCourse_CourseGlpName.get(i01);
 										SetCourseName		= SelectCourse_CourseName.get(i01);
+										SetCourseGpCd		= SelectCoueseGlp[1][TB_UseCoueseGlp.getSelectedIndex()];
+										SettCourseGpName	= SelectCoueseGlp[2][TB_UseCoueseGlp.getSelectedIndex()];
 										
 										i01=SelectCourse_CourseCd.size()+1;
 									}
 								}
+								
 							}else {
 								for(int i01=0;i01<SetData.length;i01++) {
-									String GetCourseGpCd			= (String)SetData[i01][T100_OkuriHdRt.ColCourseGpCd];	
-									String GetCourseGpName			= (String)SetData[i01][T100_OkuriHdRt.ColCourseGpName];
-									String GetCourseCD				= (String)SetData[i01][T100_OkuriHdRt.ColCourseCD];
-									String GetCourseName			= (String)SetData[i01][T100_OkuriHdRt.ColCourseName];
-									String GetCourseCDEda			= ""+(int)SetData[i01][T100_OkuriHdRt.ColCourseCDEda];
-									String GetTgtSeq				= ""+(int)SetData[i01][ColSourceSetKey];
-									if(CheckTgtSeq.equals(GetTgtSeq)) {
-										if(CheckCourseGpCd.equals(GetCourseGpCd)&&CheckCourseCd.equals(GetCourseCD)&&CheckCourseEda.equals(GetCourseCDEda)) {
+									String GetCourseGpCd			= B100_TextControl.Trim((String)SetData[i01][T100_OkuriHdRt.ColCourseGpCd]);	
+									String GetCourseGpName			= B100_TextControl.Trim((String)SetData[i01][T100_OkuriHdRt.ColCourseGpName]);
+									String GetCourseCD				= B100_TextControl.Trim((String)SetData[i01][T100_OkuriHdRt.ColCourseCD]);
+									String GetCourseName			= B100_TextControl.Trim((String)SetData[i01][T100_OkuriHdRt.ColCourseName]);
+									int GetCourseCDEda				= B100_TextControl.TextToInt(""+SetData[i01][T100_OkuriHdRt.ColCourseCDEda]);
+									int GetTgtSeq					= B100_TextControl.TextToInt(""+SetData[i01][ColSourceSetKey]);
+									if(CheckTgtSeq==GetTgtSeq) {
+										if(CheckCourseGpCd.equals(GetCourseGpCd)&&CheckCourseCd.equals(GetCourseCD)&&CheckCourseEda==GetCourseCDEda) {
 											
 										}else {
 											JOptionPane.showMessageDialog(null, "配車済みなのでコース変更は無理やから元戻すで");
@@ -1251,18 +1261,25 @@ public class WT100_AssortSet_00_Main{
 									
 								}
 							}
+							
+							if("".equals(SetCourseCd)) {
+								SetCourseGpCd		= "";
+								SettCourseGpName	= "";
+								SetCourseName		= "";
+								SetCourseEda		= 0;
+							}
 							MainFmTableModel.setValueAt(SetCourseGpCd		, i, ColTgtSetCourseGpCd);
 							MainFmTableModel.setValueAt(SettCourseGpName	, i, ColTgtSetCourseGpName);
 							MainFmTableModel.setValueAt(SetCourseCd			, i, ColTgtSetCourseCd);
 							MainFmTableModel.setValueAt(SetCourseName		, i, ColTgtSetCourseName);
 							MainFmTableModel.setValueAt(SetCourseEda		, i, ColTgtSetCourseEda);
+							
 							boolean RenewCheck = false;
 							for(int i01=0;i01<SetData.length;i01++) {
-								if(CheckTgtSeq.equals(""+SetData[i01][ColSourceSetKey])) {
-									
+								if(CheckTgtSeq==B100_TextControl.TextToInt(""+SetData[i01][ColSourceSetKey])) {
 									if(SetCourseGpCd.equals((String)SetData[i01][ColSourceSetCourseGpCd])
 											&& SetCourseCd.equals((String)SetData[i01][ColSourceSetCourseCD])
-											&& SetCourseEda.equals(""+SetData[i01][ColSourceSetCourseCDEda])
+											&& SetCourseEda==B100_TextControl.TextToInt(""+SetData[i01][ColSourceSetCourseCDEda])
 											) {
 									}else {
 										SetData[i01][ColSourceSetCourseGpCd]		= SetCourseGpCd;
@@ -1413,19 +1430,48 @@ public class WT100_AssortSet_00_Main{
 							}
 							WT200_OkuriMsSearchSubFm.RenewFg = true;
 							
-							String CheckCourseGpCd	= ""+TgtDataMsFmTableModel.getValueAt(i, ColTgtMsCourseGpCd);
-							String CheckCourseCd	= ""+TgtDataMsFmTableModel.getValueAt(i, ColTgtMsCourseCD);
-							String CheckCourseEda	= ""+TgtDataMsFmTableModel.getValueAt(i, ColTgtMsCourseCDEda);
-							String CheckStatus		= ""+TgtDataMsFmTableModel.getValueAt(i, ColTgtMstStatus);
-							String CheckTgtSeq		= ""+TgtDataMsFmTableModel.getValueAt(i, ColTgtMsSeq);
+							String CheckOkurino			= B100_TextControl.Trim(""+TgtDataMsFmTableModel.getValueAt(i, ColTgtMsOkuriNo));	
+							String CheckInvoiceWhCd		= B100_TextControl.Trim(""+TgtDataMsFmTableModel.getValueAt(i, ColTgtMsInvoiceWhCd));	
+							String CheckClCd			= B100_TextControl.Trim(""+TgtDataMsFmTableModel.getValueAt(i, ColTgtMsClCd));	
+							String CheckCourseGpCd		= B100_TextControl.Trim(""+TgtDataMsFmTableModel.getValueAt(i, ColTgtMsCourseGpCd));	
+							String CheckCourseCd		= B100_TextControl.Trim(""+TgtDataMsFmTableModel.getValueAt(i, ColTgtMsCourseCD));	
+							int CheckCourseEda			= B100_TextControl.TextToInt(""+TgtDataMsFmTableModel.getValueAt(i, ColTgtMsCourseCDEda));	
+							int CheckStatus				= B100_TextControl.TextToInt(""+TgtDataMsFmTableModel.getValueAt(i, ColTgtMstStatus));	
+							int CheckTgtSeq				= B100_TextControl.TextToInt(""+TgtDataMsFmTableModel.getValueAt(i, ColTgtMsSeq));	
+							String CheckCourseName		= B100_TextControl.Trim(""+TgtDataMsFmTableModel.getValueAt(i, ColTgtMsCourseName));	
+							String CheckCourseGpName	= B100_TextControl.Trim(""+TgtDataMsFmTableModel.getValueAt(i, ColTgtMsCourseGpName));	
 							
-							String SetCourseCd		= CheckCourseCd;
-							String SetCourseGpCd	= B100_DefaultVariable.SearchClGpList[1][TB_SearchClGpCD.getSelectedIndex()];
-							String SettCourseGpName	= B100_DefaultVariable.SearchClGpList[2][TB_SearchClGpCD.getSelectedIndex()];
-							String SetCourseName	= CheckCourseCd;
-							String SetCourseEda		= CheckCourseEda;
+							String SetCourseCd			= CheckCourseCd;
+							String SetCourseGpCd		= CheckCourseGpCd;
+							String SettCourseGpName		= CheckCourseGpName;
+							String SetCourseName		= CheckCourseName;
+							int SetCourseEda			= CheckCourseEda;
 							
-							if("0".equals(CheckStatus)) {
+							if(0==CheckStatus) {
+								for(int i01=0;i01<SetData.length;i01++) {
+									String GetClCd					= B100_TextControl.Trim((String)SetData[i01][T100_OkuriHdRt.ColClCd]);	
+									String GetInvoiceWhCd			= B100_TextControl.Trim((String)SetData[i01][T100_OkuriHdRt.ColInvoiceWhCd]);	
+									String GetOkuriNo				= B100_TextControl.Trim((String)SetData[i01][T100_OkuriHdRt.ColOkuriNo]);	
+									String GetCourseGpCd			= B100_TextControl.Trim((String)SetData[i01][ColSourceSetCourseGpCd]);	
+									String GetCourseGpName			= B100_TextControl.Trim((String)SetData[i01][ColSourceSetCourseGpName]);
+									String GetCourseCD				= B100_TextControl.Trim((String)SetData[i01][ColSourceSetCourseCD]);
+									String GetCourseName			= B100_TextControl.Trim((String)SetData[i01][ColSourceSetCourseName]);
+									int GetCourseCDEda				= B100_TextControl.TextToInt(""+SetData[i01][ColSourceSetCourseCDEda]);
+									int GetTgtSeq					= B100_TextControl.TextToInt(""+SetData[i01][ColSourceSetKey]);
+									
+									if(CheckOkurino.equals(GetOkuriNo) && CheckInvoiceWhCd.equals(GetInvoiceWhCd) && CheckClCd.equals(GetClCd)) {
+										if(SetCourseCd.equals(GetCourseCD)) {
+											
+										}else {
+											SetCourseCd			= CheckCourseCd;
+											SetCourseGpCd		= SelectCoueseGlp[1][TB_UseCoueseGlp.getSelectedIndex()];
+											SettCourseGpName	= SelectCoueseGlp[2][TB_UseCoueseGlp.getSelectedIndex()];
+											SetCourseName		= CheckCourseCd;
+											SetCourseEda		= CheckCourseEda;
+										}
+									}
+								}
+								
 								for(int i01=0;i01<SelectCourse_CourseCd.size();i01++) {
 									if(SelectCourse_CourseCd.get(i01).equals(CheckCourseCd)) {
 										SetCourseGpCd		= SelectCourse_CourseGlpCd.get(i01);
@@ -1437,14 +1483,17 @@ public class WT100_AssortSet_00_Main{
 								}
 							}else {
 								for(int i01=0;i01<SetData.length;i01++) {
-									String GetCourseGpCd			= (String)SetData[i01][T100_OkuriHdRt.ColCourseGpCd];	
-									String GetCourseGpName			= (String)SetData[i01][T100_OkuriHdRt.ColCourseGpName];
-									String GetCourseCD				= (String)SetData[i01][T100_OkuriHdRt.ColCourseCD];
-									String GetCourseName			= (String)SetData[i01][T100_OkuriHdRt.ColCourseName];
-									String GetCourseCDEda			= ""+(int)SetData[i01][T100_OkuriHdRt.ColCourseCDEda];
-									String GetTgtSeq				= ""+(int)SetData[i01][ColSourceSetKey];
-									if(CheckTgtSeq.equals(GetTgtSeq)) {
-										if(CheckCourseGpCd.equals(GetCourseGpCd)&&CheckCourseCd.equals(GetCourseCD)&&CheckCourseEda.equals(GetCourseCDEda)) {
+									String GetClCd					= B100_TextControl.Trim((String)SetData[i01][T100_OkuriHdRt.ColClCd]);	
+									String GetInvoiceWhCd			= B100_TextControl.Trim((String)SetData[i01][T100_OkuriHdRt.ColInvoiceWhCd]);	
+									String GetOkuriNo				= B100_TextControl.Trim((String)SetData[i01][T100_OkuriHdRt.ColOkuriNo]);	
+									String GetCourseGpCd			= B100_TextControl.Trim((String)SetData[i01][T100_OkuriHdRt.ColCourseGpCd]);		
+									String GetCourseGpName			= B100_TextControl.Trim((String)SetData[i01][T100_OkuriHdRt.ColCourseGpName]);	
+									String GetCourseCD				= B100_TextControl.Trim((String)SetData[i01][T100_OkuriHdRt.ColCourseCD]);	
+									String GetCourseName			= B100_TextControl.Trim((String)SetData[i01][T100_OkuriHdRt.ColCourseName]);	
+									int GetCourseCDEda				= B100_TextControl.TextToInt(""+SetData[i01][T100_OkuriHdRt.ColCourseCDEda]);	
+									int GetTgtSeq					= B100_TextControl.TextToInt(""+SetData[i01][ColSourceSetKey]);	
+									if(CheckOkurino.equals(GetOkuriNo) && CheckInvoiceWhCd.equals(GetInvoiceWhCd) && CheckClCd.equals(GetClCd)) {
+										if(CheckCourseGpCd.equals(GetCourseGpCd)&&CheckCourseCd.equals(GetCourseCD)&&CheckCourseEda==GetCourseCDEda) {
 											
 										}else {
 											JOptionPane.showMessageDialog(null, "配車済みなのでコース変更は無理やから元戻すで");
@@ -1457,6 +1506,14 @@ public class WT100_AssortSet_00_Main{
 									}
 								}
 							}
+							if("".equals(SetCourseCd)) {
+								SetCourseCd			= "";
+								SetCourseGpCd		= "";
+								SettCourseGpName	= "";
+								SetCourseName		= "";
+								SetCourseEda		= 0;
+							}
+							
 							TgtDataMsFmTableModel.setValueAt(SetCourseGpCd		, i, ColTgtMsCourseGpCd);
 							TgtDataMsFmTableModel.setValueAt(SetCourseCd		, i, ColTgtMsCourseCD);
 							TgtDataMsFmTableModel.setValueAt(SetCourseEda		, i, ColTgtMsCourseCDEda);
@@ -1524,6 +1581,68 @@ public class WT100_AssortSet_00_Main{
 			}
 		});
 	}
+	
+	//表示リフレッシュ
+	private static void ViewRefresh(Object[][] SetData
+			,DefaultTableModel MainFmTableModel
+			,DefaultTableModel CourseListFmTableModel
+			,DefaultTableModel TgtDataMsFmTableModel
+			,JTable tb01
+			,JTable tbCourseList
+			,JTable tbTgtDataMs
+			,JCheckBox AllSelect,JCheckBox MsAllSelect,JTextField TB_MsCourse,JTextField TB_MsEa
+			,JFrame OkuriMsSearchSubFm) {
+		Object[][] TgtData		= TgtDataCreate(SetData);
+		Object[][] CourseData	= CourseDataCreate(SetData);
+		
+		int RowCount	= MainFmTableModel.getRowCount(); 
+		for(int i=0;i<RowCount;i++) {
+			MainFmTableModel.removeRow(0);
+		}
+				
+		RowCount	= CourseListFmTableModel.getRowCount(); 
+		for(int i=0;i<RowCount;i++) {
+			CourseListFmTableModel.removeRow(0);
+		}
+		
+		for(int i=0;i<TgtData.length;i++) {
+			MainFmTableModel.addRow(TgtData[i]);
+		}
+		if(0<TgtData.length) {
+			B100_TableControl.AddSortON(tb01,MainFmTableModel);
+		}else {
+			B100_TableControl.AddSortOFF(tb01,MainFmTableModel);
+		}
+		
+		for(int i=0;i<CourseData.length;i++) {
+			CourseListFmTableModel.addRow(CourseData[i]);
+		}
+		if(0<CourseData.length) {
+			B100_TableControl.AddSortON(tbCourseList,CourseListFmTableModel);
+		}else {
+			B100_TableControl.AddSortOFF(tbCourseList,CourseListFmTableModel);
+		}
+		RowCount	= TgtDataMsFmTableModel.getRowCount();
+		for(int i=0;i<RowCount;i++) {
+			TgtDataMsFmTableModel.removeRow(0);
+		}
+		B100_TableControl.AddSortOFF(tbTgtDataMs,TgtDataMsFmTableModel);
+		
+		AllSelect.setSelected(false);
+		MsAllSelect.setSelected(false);
+		TB_MsCourse.setText("");
+		TB_MsEa.setText("0");
+		
+		OkuriMsSearchSubFm.setVisible(false);
+		
+	}
+	
+	
+	
+	
+	
+	
+	
 	
 	private static Object[][] CourseDataCreate(Object[][] SetData){	
 		ArrayList<String> CourseListCourseGpCd		= new ArrayList<String>();
@@ -1798,6 +1917,10 @@ public class WT100_AssortSet_00_Main{
 				Rt[i][ColTgtDeliveryTypeCd05]	= TgtDeliveryTypeCd05.get(i);
 				Rt[i][ColTgtDeliTypeName05]		= TgtDeliTypeName05.get(i);
 				Rt[i][ColTgtStatus]				= TgtStatus.get(i);
+				
+				if("".equals(Rt[i][ColTgtSetCourseName])) {
+					Rt[i][ColTgtSetCourseName]	= Rt[i][ColTgtSetCourseCd];
+				}
 			}
 		}
 		return Rt;
