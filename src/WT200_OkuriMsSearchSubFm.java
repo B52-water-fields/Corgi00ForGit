@@ -1742,6 +1742,7 @@ public class WT200_OkuriMsSearchSubFm{
 	}
 	//このクラスから渡した当該サブ画面表示内容更新
 	public static void OkuriMsSearchSubFmControl(String TgtClCd,String TgtOkuriNo,Object[] OkuriMsSearchSubFm){
+		RenewFg = false;
 		Object[][] OkuriMsRt = OkuriMsRt(TgtClCd,TgtOkuriNo);
 		
 		int RowCount = ((DefaultTableModel)OkuriMsSearchSubFm[WT200_OkuriMsSearchSubFm.RtDefaultTableModel]).getRowCount();
@@ -1804,6 +1805,7 @@ public class WT200_OkuriMsSearchSubFm{
 			
 			((DefaultTableModel)OkuriMsSearchSubFm[WT200_OkuriMsSearchSubFm.RtDefaultTableModel]).addRow(SetOb);
 		}
+		RenewFg = true;
 	}
 	
 	private static Object[][] OkuriMsRt(String TgtClCd,String TgtOkuriNo){
