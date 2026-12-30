@@ -1,5 +1,8 @@
+import java.awt.Desktop;
 import java.awt.Font;
 import java.awt.event.ActionEvent;
+import java.io.File;
+import java.io.IOException;
 import java.util.ArrayList;
 
 import javax.swing.AbstractAction;
@@ -584,12 +587,16 @@ public class WT100_AssortSet_00_Main{
 		PN_Search02.add(SelectCourseBtn);
 		
 		//自動配車ボタン
-		JButton AutomaticDispatchBtn = B100_FrameParts.BtnSet(	950,25,100,20,"自動仕訳"	,10);
+		JButton AutomaticDispatchBtn = B100_FrameParts.BtnSet(	950,25,130,20,"自動仕訳"	,10);
 		PN_Search00.add(AutomaticDispatchBtn);
 		
 		//JISCD仕訳ボタン
-		JButton JISDispatchBtn = B100_FrameParts.BtnSet(1070,25,100,20,"市区町村仕訳"	,10);
+		JButton JISDispatchBtn = B100_FrameParts.BtnSet(1100,25,130,20,"市区町村仕訳"	,10);
 		PN_Search00.add(JISDispatchBtn);
+		
+		//未設定コース表示
+		JButton NonSetCourseAddBtn = B100_FrameParts.BtnSet(1100, 2,130,20,"未割付コース表示"	,9);
+		PN_Search00.add(NonSetCourseAddBtn);
 		
 		final JCheckBox AutomaticDispatchAll	= B100_FrameParts.JCheckBoxSet(680,25,250,20,"コース設定済みも自動配車で上書き",11);
 		PN_Search00.add(AutomaticDispatchAll);
@@ -601,7 +608,7 @@ public class WT100_AssortSet_00_Main{
 		final JCheckBox AllSelect		= B100_FrameParts.JCheckBoxSet(160,25,150,20,"全件選択",11);
 		PN_Search00.add(AllSelect);
 		
-		Object[][] OkuriHdRt 	= OkuriHdRt(TgtPlandate,TgtWhCd);
+		Object[][] OkuriHdRt 	= OkuriHdRt(TgtPlandate,TgtWhCd,null);
 		Object[][] RtOkuriHdRt	= T100_OkuriHdRt.RtOkuriHdRt();
 		
 		final Object[][] SetData = new Object[OkuriHdRt.length][RtOkuriHdRt.length+7];
@@ -958,6 +965,52 @@ public class WT100_AssortSet_00_Main{
 		RenewFg = true;
 		main_fm.setVisible(true);
 		
+		//未設定コース表示押下時の挙動
+		NonSetCourseAddBtn.addActionListener(new AbstractAction(){
+			public void actionPerformed(ActionEvent e){
+				if(RenewFg) {
+					RenewFg = false;
+					int RowCount = CourseListFmTableModel.getRowCount();
+					final ArrayList<String>	ViewCourseGlpCd		= new ArrayList<String>();
+					final ArrayList<String>	ViewCourseCd		= new ArrayList<String>();
+					for(int i=0;i<RowCount;i++) {
+						ViewCourseGlpCd.add(B100_TextControl.Trim(""+CourseListFmTableModel.getValueAt(i, ColCourseListCourseGpCd)));
+						ViewCourseCd.add(B100_TextControl.Trim(""+CourseListFmTableModel.getValueAt(i, ColCourseListCourseCd)));
+					}
+					
+					for(int i=0;i<SelectCourse_CourseGlpCd.size();i++) {
+						boolean UnHitFg = true;
+						for(int i01=0;i01<ViewCourseGlpCd.size();i01++) {
+							if(SelectCourse_CourseGlpCd.get(i).equals(ViewCourseGlpCd.get(i01))
+									&& SelectCourse_CourseCd.get(i).equals(ViewCourseCd.get(i01))
+									) {
+								UnHitFg = false;
+							}
+						}
+						
+						if(UnHitFg) {
+							Object[] SetOb = new Object[RtCourseList().length];
+							SetOb[ColCourseListFg]				= false;
+							SetOb[ColCourseListCourseName]		= ""+SelectCourse_CourseName.get(i);
+							SetOb[ColCourseListCourseCDEda]		= "0";
+							SetOb[ColCourseListDelicount]		= "0";
+							SetOb[ColCourseListOrdercount]		= "0";
+							SetOb[ColCourseListWeight]			= "0.00";
+							SetOb[ColCourseListSize]				= "0.00";
+							SetOb[ColCourseListQty]				= "0";
+							SetOb[ColCourseListCourseGpCd]		= ""+SelectCourse_CourseGlpCd.get(i);
+							SetOb[ColCourseListCourseGpName]	= ""+SelectCourse_CourseGlpName.get(i);
+							SetOb[ColCourseListCourseCd]			= ""+SelectCourse_CourseCd.get(i);
+							
+							CourseListFmTableModel.addRow(SetOb);
+						}
+					}
+					
+					RenewFg = true;
+				}
+			}
+		});
+		
 
 		//登録ボタン押下時の挙動
 		entry_btn.addActionListener(new AbstractAction(){
@@ -965,6 +1018,17 @@ public class WT100_AssortSet_00_Main{
 				if(RenewFg) {
 					RenewFg = false;
 					int EntryCount = 0;
+					//現時点の送り状情報取得用
+					ArrayList<String> SearchOkuriNo	= new ArrayList<String>();
+					String SearchPlandate	= TB_SearchPlandate.getText();
+					String SearchWhCd		= B100_DefaultVariable.WhList[1][TB_SearchWhCd.getSelectedIndex()];
+					String SearchClGpCD		= B100_DefaultVariable.SearchClGpList[1][TB_SearchClGpCD.getSelectedIndex()];
+					String TgtPrefecuturesSelect01	= PrefecuturesSelectList[1][TB_PrefecuturesSelect01.getSelectedIndex()];
+					String TgtPrefecuturesSelect02	= PrefecuturesSelectList[1][TB_PrefecuturesSelect02.getSelectedIndex()];
+					String TgtPrefecuturesSelect03	= PrefecuturesSelectList[1][TB_PrefecuturesSelect03.getSelectedIndex()];
+					String TgtPrefecuturesSelect04	= PrefecuturesSelectList[1][TB_PrefecuturesSelect04.getSelectedIndex()];
+					String TgtPrefecuturesSelect05	= PrefecuturesSelectList[1][TB_PrefecuturesSelect05.getSelectedIndex()];
+					
 					for(int i=0;i<SetData.length;i++) {
 						String TgtClCd					= B100_TextControl.Trim((String)SetData[i][T100_OkuriHdRt.ColClCd]);					//荷主コード
 						String TgtInvoiceWhCd			= B100_TextControl.Trim((String)SetData[i][T100_OkuriHdRt.ColInvoiceWhCd]);			//倉庫コード
@@ -990,110 +1054,250 @@ public class WT100_AssortSet_00_Main{
 								) {
 							
 						}else {
+							SearchOkuriNo.add(TgtOkuriNo);
+							
 							EntryCount	= EntryCount+1;
 						}
 					}
 					
-					/*
-					登録前に現在の登録情報と比較してエラー処理ここに記述する予定
-					*/
-					//JOptionPane.showMessageDialog(null, "更新対象は"+EntryCount+"やね");
-					if(0<EntryCount) {
-						String[] CheckCourseGpCd		= new String[EntryCount];
-						String[] CheckCourseCD			= new String[EntryCount];
-						String[] CheckCourseCDEda		= new String[EntryCount];
+					Object[][] OkuriHdRt 	= OkuriHdRt(SearchPlandate,SearchWhCd,null);
+					
+					
+					//現在の値と比較エラーがあればエラーテキスト出力の上で現在の値で再度表示
+					ArrayList<String>	ErrMsg	= new ArrayList<String>();
+					
+					for(int i=0;i<SetData.length;i++) {
+						String TgtClCd					= B100_TextControl.Trim((String)SetData[i][T100_OkuriHdRt.ColClCd]);					//荷主コード
+						String TgtInvoiceWhCd			= B100_TextControl.Trim((String)SetData[i][T100_OkuriHdRt.ColInvoiceWhCd]);			//倉庫コード
+						String TgtOkuriNo				= B100_TextControl.Trim((String)SetData[i][T100_OkuriHdRt.ColOkuriNo]);				//送り状番号
+						int TgtStatus					= (int)SetData[i][T100_OkuriHdRt.ColStatus];											//状況
+						String TgtDeliName01			= B100_TextControl.Trim((String)SetData[i][T100_OkuriHdRt.ColDeliName01]);			//荷届先名01
 						
-						String[] Setcl_cd			= new String[EntryCount];
-						String[] SetInvoiceWHCD		= new String[EntryCount];
-						String[] SetOkuriNo			= new String[EntryCount];
-						String[] SetCourseGpCd		= new String[EntryCount];
-						String[] SetCourseCD		= new String[EntryCount];
-						String[] SetCourseCDEda		= new String[EntryCount];
-						String[] SetUpdateDate		= new String[EntryCount];
-						String[] SetUpdateUser		= new String[EntryCount];
-						String[] SetUpdatePG		= new String[EntryCount];
+						String BeforeCourseGpCd			= B100_TextControl.Trim((String)SetData[i][T100_OkuriHdRt.ColCourseGpCd]);			//コースグループコード
+						String BeforeCourseCD			= B100_TextControl.Trim((String)SetData[i][T100_OkuriHdRt.ColCourseCD]);				//一次配車コースコード
+						int BeforeCourseCDEda			= B100_TextControl.TextToInt(""+SetData[i][T100_OkuriHdRt.ColCourseCDEda]);			//一次配車コースコード枝番
+						String BeforeCourseGpName		= B100_TextControl.Trim((String)SetData[i][T100_OkuriHdRt.ColCourseGpName]);			//コースグループ名
+						String BeforeCourseName			= B100_TextControl.Trim((String)SetData[i][T100_OkuriHdRt.ColCourseName]);			//一次配車コース名
 						
-						String now_dtm = B100_DateTimeControl.dtmString2(B100_DateTimeControl.dtm()[1])[1];
-						EntryCount	= 0;
-						for(int i=0;i<SetData.length;i++) {
-							String TgtClCd					= B100_TextControl.Trim((String)SetData[i][T100_OkuriHdRt.ColClCd]);					//荷主コード
-							String TgtInvoiceWhCd			= B100_TextControl.Trim((String)SetData[i][T100_OkuriHdRt.ColInvoiceWhCd]);			//倉庫コード
-							String TgtOkuriNo				= B100_TextControl.Trim((String)SetData[i][T100_OkuriHdRt.ColOkuriNo]);				//送り状番号
+						
+						String AfterCourseGpCd			= B100_TextControl.Trim((String)SetData[i][ColSourceSetCourseGpCd]);
+						String AfterCourseCD			= B100_TextControl.Trim((String)SetData[i][ColSourceSetCourseCD]);
+						int AfterCourseCDEda			= B100_TextControl.TextToInt(""+SetData[i][ColSourceSetCourseCDEda]);
+						String AfterCourseGpName		= B100_TextControl.Trim((String)SetData[i][ColSourceSetCourseGpName]);
+						String AfterCourseName			= B100_TextControl.Trim((String)SetData[i][ColSourceSetCourseName]);
+						boolean AfterCourseTgt			= (boolean)SetData[i][ColSourceSetCourseTgt];
+
+						if(BeforeCourseGpCd.equals(AfterCourseGpCd)
+								&&BeforeCourseCD.equals(AfterCourseCD)
+								&&BeforeCourseCDEda==AfterCourseCDEda
+								) {
 							
-							String BeforeCourseGpCd			= B100_TextControl.Trim((String)SetData[i][T100_OkuriHdRt.ColCourseGpCd]);			//コースグループコード
-							String BeforeCourseCD			= B100_TextControl.Trim((String)SetData[i][T100_OkuriHdRt.ColCourseCD]);				//一次配車コースコード
-							int BeforeCourseCDEda			= B100_TextControl.TextToInt(""+SetData[i][T100_OkuriHdRt.ColCourseCDEda]);			//一次配車コースコード枝番
-							String BeforeCourseGpName		= B100_TextControl.Trim((String)SetData[i][T100_OkuriHdRt.ColCourseGpName]);			//コースグループ名
-							String BeforeCourseName			= B100_TextControl.Trim((String)SetData[i][T100_OkuriHdRt.ColCourseName	]);			//一次配車コース名
-							
-							
-							String AfterCourseGpCd			= B100_TextControl.Trim((String)SetData[i][ColSourceSetCourseGpCd]);
-							String AfterCourseCD			= B100_TextControl.Trim((String)SetData[i][ColSourceSetCourseCD]);
-							int AfterCourseCDEda			= B100_TextControl.TextToInt(""+SetData[i][ColSourceSetCourseCDEda]);
-							String AfterCourseGpName		= B100_TextControl.Trim((String)SetData[i][ColSourceSetCourseGpName]);
-							String AfterCourseName			= B100_TextControl.Trim((String)SetData[i][ColSourceSetCourseName]);
-							boolean AfterCourseTgt			= (boolean)SetData[i][ColSourceSetCourseTgt];
-							
-							if(BeforeCourseGpCd.equals(AfterCourseGpCd)
-									&&BeforeCourseCD.equals(AfterCourseCD)
-									&&BeforeCourseCDEda==AfterCourseCDEda
-									) {
+						}else {
+							boolean UnHitFg	= true;
+							for(int i01=0;i01<OkuriHdRt.length;i++) {
+								String NowClCd					= B100_TextControl.Trim((String)OkuriHdRt[i][T100_OkuriHdRt.ColClCd]);					//荷主コード
+								String NowInvoiceWhCd			= B100_TextControl.Trim((String)OkuriHdRt[i][T100_OkuriHdRt.ColInvoiceWhCd]);		//倉庫コード
+								String NowOkuriNo				= B100_TextControl.Trim((String)OkuriHdRt[i][T100_OkuriHdRt.ColOkuriNo]);				//送り状番号
 								
-							}else {
-								CheckCourseGpCd[EntryCount]		= BeforeCourseGpCd;
-								CheckCourseCD[EntryCount]		= BeforeCourseCD;
-								CheckCourseCDEda[EntryCount]	= ""+BeforeCourseCDEda;
+								int NowStatus					= (int)OkuriHdRt[i][T100_OkuriHdRt.ColStatus];											//状況
+								String NowDeliName01			= B100_TextControl.Trim((String)OkuriHdRt[i][T100_OkuriHdRt.ColDeliName01]);			//荷届先名01
 								
-								Setcl_cd[EntryCount]		= TgtClCd;
-								SetInvoiceWHCD[EntryCount]	= TgtInvoiceWhCd;
-								SetOkuriNo[EntryCount]		= TgtOkuriNo;
-								SetCourseGpCd[EntryCount]	= AfterCourseGpCd;
-								SetCourseCD[EntryCount]		= AfterCourseCD;
-								SetCourseCDEda[EntryCount]	= ""+AfterCourseCDEda;
-								SetUpdateDate[EntryCount]	= now_dtm;
-								SetUpdateUser[EntryCount]	= "(" + A00000_Main.LoginUserId + ")" + A00000_Main.LoginUserName;
-								SetUpdatePG[EntryCount]		= "WT100_AssortSet_00_Main";
+								String NowCourseGpCd			= B100_TextControl.Trim((String)OkuriHdRt[i][T100_OkuriHdRt.ColCourseGpCd]);			//コースグループコード
+								String NowCourseCD				= B100_TextControl.Trim((String)OkuriHdRt[i][T100_OkuriHdRt.ColCourseCD]);			//一次配車コースコード
+								int NowCourseCDEda				= B100_TextControl.TextToInt(""+OkuriHdRt[i][T100_OkuriHdRt.ColCourseCDEda]);		//一次配車コースコード枝番
+								String NowCourseGpName			= B100_TextControl.Trim((String)OkuriHdRt[i][T100_OkuriHdRt.ColCourseGpName]);		//コースグループ名
+								String NowCourseName			= B100_TextControl.Trim((String)OkuriHdRt[i][T100_OkuriHdRt.ColCourseName]);			//一次配車コース名
 								
-								EntryCount	= EntryCount+1;
+								String NowUpdateUser			= B100_TextControl.Trim((String)OkuriHdRt[i][T100_OkuriHdRt.ColUpdateUser]);			//更新者
+								
+								if(TgtClCd.equals(NowClCd)
+										&& TgtInvoiceWhCd.equals(NowInvoiceWhCd)
+										&& TgtOkuriNo.equals(NowOkuriNo)
+										) {
+									
+									if(0!=NowStatus) {
+										//検討開始時点から運送状況ステータスが進んでいれば更新禁止
+										ErrMsg.add("送り状NO("+TgtOkuriNo+")"+TgtDeliName01+"はコース割りつけ対象じゃなくなってるね。コース割付禁止にするので確認してね。");
+										SetData[i][T100_OkuriHdRt.ColStatus]			= 1;
+										
+										SetData[i][T100_OkuriHdRt.ColCourseGpCd]		= NowCourseGpCd;
+										SetData[i][T100_OkuriHdRt.ColCourseCD]			= NowCourseCD;
+										SetData[i][T100_OkuriHdRt.ColCourseCDEda]		= NowCourseCDEda;
+										SetData[i][T100_OkuriHdRt.ColCourseGpName]	= NowCourseGpName;
+										SetData[i][T100_OkuriHdRt.ColCourseName]		= NowCourseName;
+										
+										SetData[i][ColSourceSetCourseGpCd]			= NowCourseGpCd;
+										SetData[i][ColSourceSetCourseCD]				= NowCourseCD;
+										SetData[i][ColSourceSetCourseCDEda]			= NowCourseCDEda;
+										SetData[i][ColSourceSetCourseGpName]		= NowCourseGpName;
+										SetData[i][ColSourceSetCourseName]			= NowCourseName;
+									}else {
+										boolean ErrFg = true;
+										
+										if(BeforeCourseGpCd.equals(NowCourseGpCd) && BeforeCourseCD.equals(NowCourseCD) && BeforeCourseCDEda==NowCourseCDEda) {
+											//検討開始時点とコース割り当て設定が変わっていなければ更新してよい
+											ErrFg	= false;
+										}else if(AfterCourseGpCd.equals(NowCourseGpCd) && AfterCourseCD.equals(NowCourseCD) && AfterCourseCDEda==NowCourseCDEda) {
+											//検討開始時点とコース割り当て設定が変わっているが同じ割り当てに設定するなら更新してよい（更新しなくても結果は同じだが上書きする）
+											ErrFg	= false;
+										}
+										if(ErrFg) {
+											ErrMsg.add("送り状NO("+TgtOkuriNo+")"+TgtDeliName01+"は誰か("+NowUpdateUser+"かな？)が"+NowCourseName+"の"+NowCourseCDEda+"便にコース割り付けしてます。誰かが設定した値にするので確認してね。");
+											SetData[i][T100_OkuriHdRt.ColCourseGpCd]		= NowCourseGpCd;
+											SetData[i][T100_OkuriHdRt.ColCourseCD]			= NowCourseCD;
+											SetData[i][T100_OkuriHdRt.ColCourseCDEda]		= NowCourseCDEda;
+											SetData[i][T100_OkuriHdRt.ColCourseGpName]	= NowCourseGpName;
+											SetData[i][T100_OkuriHdRt.ColCourseName]		= NowCourseName;
+											
+											SetData[i][ColSourceSetCourseGpCd]			= NowCourseGpCd;
+											SetData[i][ColSourceSetCourseCD]				= NowCourseCD;
+											SetData[i][ColSourceSetCourseCDEda]			= NowCourseCDEda;
+											SetData[i][ColSourceSetCourseGpName]		= NowCourseGpName;
+											SetData[i][ColSourceSetCourseName]			= NowCourseName;
+										}
+									}
+									
+									UnHitFg	= false;
+									i01=OkuriHdRt.length+1;
+								}
+								
+							}
+							if(UnHitFg) {
+								ErrMsg.add("送り状NO("+TgtOkuriNo+")"+TgtDeliName01+"の現在の送り状情報が取得できませんでした。削除したかもう出発したかしてませんか。コース割付禁止にするので確認してね。");
+								SetData[i][T100_OkuriHdRt.ColStatus]			= 1;
+								
+								SetData[i][T100_OkuriHdRt.ColCourseGpCd]		= "";
+								SetData[i][T100_OkuriHdRt.ColCourseCD]			= "";
+								SetData[i][T100_OkuriHdRt.ColCourseCDEda]		= 0;
+								SetData[i][T100_OkuriHdRt.ColCourseGpName]	= "";
+								SetData[i][T100_OkuriHdRt.ColCourseName]		= "";
+								
+								SetData[i][ColSourceSetCourseGpCd]			= "";
+								SetData[i][ColSourceSetCourseCD]				= "";
+								SetData[i][ColSourceSetCourseCDEda]			= 0;
+								SetData[i][ColSourceSetCourseGpName]		= "";
+								SetData[i][ColSourceSetCourseName]			= "";
 							}
 						}
-						
-						String tgt_table = "KT0010_OKURI_HD";
-						String TgtDB = "NYANKO";
-						int non_msg_fg = 0;
-						Object[][] EntryData	= {
-									 {"cl_cd"		,"0"	,"1"	,"Key"	,Setcl_cd			}
-									,{"InvoiceWHCD"	,"0"	,"1"	,"Key"	,SetInvoiceWHCD		}
-									,{"OkuriNo"		,"0"	,"1"	,"Key"	,SetOkuriNo			}
-									,{"CourseGpCd"	,"0"	,"0"	,"Key"	,CheckCourseGpCd	}
-									,{"CourseCD"	,"0"	,"0"	,"Key"	,CheckCourseCD		}
-									,{"CourseCDEda"	,"0"	,"0"	,"Key"	,CheckCourseCDEda	}
-									,{"CourseGpCd"	,"0"	,"1"	,""		,SetCourseGpCd		}
-									,{"CourseCD"	,"0"	,"1"	,""		,SetCourseCD		}
-									,{"CourseCDEda"	,"0"	,"1"	,""		,SetCourseCDEda		}
-									,{"UpdateDate"	,"0"	,"1"	,""		,SetUpdateDate		}
-									,{"UpdateUser"	,"0"	,"1"	,""		,SetUpdateUser		}
-									,{"UpdatePG"	,"0"	,"1"	,""		,SetUpdatePG		}
-									};
-						
-						A100_InsertUpdateSQL.InsertUpdateSomeRecord(EntryData, tgt_table, TgtDB, non_msg_fg);
-						
-						((JFrame)OkuriMsSearchSubFm[WT200_OkuriMsSearchSubFm.RtJFrame]).setVisible(false);
-		            	((JFrame)OkuriMsSearchSubFm[WT200_OkuriMsSearchSubFm.RtJFrame]).dispose();
-		            	
-		            	CourseMsView_fm.setVisible(false);
-		            	CourseMsView_fm.dispose();
-						
-						SetX=main_fm.getX();
-						SetY=main_fm.getY();
-						
-						main_fm.setVisible(false);
-						main_fm.dispose();
-						AssortSet(0,0);
-					}else {
-						JOptionPane.showMessageDialog(null, "特に何も登録しとらんね");
 					}
 					
+					if(null==ErrMsg||0==ErrMsg.size()) {
+						if(0<EntryCount) {
+							String[] CheckCourseGpCd	= new String[EntryCount];
+							String[] CheckCourseCD		= new String[EntryCount];
+							String[] CheckCourseCDEda	= new String[EntryCount];
+							String[] CheckStatus		= new String[EntryCount];
+							
+							String[] Setcl_cd			= new String[EntryCount];
+							String[] SetInvoiceWHCD		= new String[EntryCount];
+							String[] SetOkuriNo			= new String[EntryCount];
+							String[] SetCourseGpCd		= new String[EntryCount];
+							String[] SetCourseCD		= new String[EntryCount];
+							String[] SetCourseCDEda		= new String[EntryCount];
+							String[] SetUpdateDate		= new String[EntryCount];
+							String[] SetUpdateUser		= new String[EntryCount];
+							String[] SetUpdatePG		= new String[EntryCount];
+							
+							String now_dtm = B100_DateTimeControl.dtmString2(B100_DateTimeControl.dtm()[1])[1];
+							EntryCount	= 0;
+							for(int i=0;i<SetData.length;i++) {
+								String TgtClCd					= B100_TextControl.Trim((String)SetData[i][T100_OkuriHdRt.ColClCd]);					//荷主コード
+								String TgtInvoiceWhCd			= B100_TextControl.Trim((String)SetData[i][T100_OkuriHdRt.ColInvoiceWhCd]);			//倉庫コード
+								String TgtOkuriNo				= B100_TextControl.Trim((String)SetData[i][T100_OkuriHdRt.ColOkuriNo]);				//送り状番号
+								int TgtStatus					= (int)SetData[i][T100_OkuriHdRt.ColStatus];											//状況
+								
+								String BeforeCourseGpCd			= B100_TextControl.Trim((String)SetData[i][T100_OkuriHdRt.ColCourseGpCd]);			//コースグループコード
+								String BeforeCourseCD			= B100_TextControl.Trim((String)SetData[i][T100_OkuriHdRt.ColCourseCD]);				//一次配車コースコード
+								int BeforeCourseCDEda			= B100_TextControl.TextToInt(""+SetData[i][T100_OkuriHdRt.ColCourseCDEda]);			//一次配車コースコード枝番
+								String BeforeCourseGpName		= B100_TextControl.Trim((String)SetData[i][T100_OkuriHdRt.ColCourseGpName]);			//コースグループ名
+								String BeforeCourseName			= B100_TextControl.Trim((String)SetData[i][T100_OkuriHdRt.ColCourseName	]);			//一次配車コース名
+								
+								
+								String AfterCourseGpCd			= B100_TextControl.Trim((String)SetData[i][ColSourceSetCourseGpCd]);
+								String AfterCourseCD			= B100_TextControl.Trim((String)SetData[i][ColSourceSetCourseCD]);
+								int AfterCourseCDEda			= B100_TextControl.TextToInt(""+SetData[i][ColSourceSetCourseCDEda]);
+								String AfterCourseGpName		= B100_TextControl.Trim((String)SetData[i][ColSourceSetCourseGpName]);
+								String AfterCourseName			= B100_TextControl.Trim((String)SetData[i][ColSourceSetCourseName]);
+								boolean AfterCourseTgt			= (boolean)SetData[i][ColSourceSetCourseTgt];
+								
+								if(BeforeCourseGpCd.equals(AfterCourseGpCd)
+										&&BeforeCourseCD.equals(AfterCourseCD)
+										&&BeforeCourseCDEda==AfterCourseCDEda
+										) {
+									
+								}else {
+									CheckCourseGpCd[EntryCount]		= BeforeCourseGpCd;
+									CheckCourseCD[EntryCount]		= BeforeCourseCD;
+									CheckCourseCDEda[EntryCount]	= ""+BeforeCourseCDEda;
+									CheckStatus[EntryCount]			= ""+TgtStatus;
+									
+									Setcl_cd[EntryCount]		= TgtClCd;
+									SetInvoiceWHCD[EntryCount]	= TgtInvoiceWhCd;
+									SetOkuriNo[EntryCount]		= TgtOkuriNo;
+									SetCourseGpCd[EntryCount]	= AfterCourseGpCd;
+									SetCourseCD[EntryCount]		= AfterCourseCD;
+									SetCourseCDEda[EntryCount]	= ""+AfterCourseCDEda;
+									SetUpdateDate[EntryCount]	= now_dtm;
+									SetUpdateUser[EntryCount]	= "(" + A00000_Main.LoginUserId + ")" + A00000_Main.LoginUserName;
+									SetUpdatePG[EntryCount]		= "WT100_AssortSet_00_Main";
+									
+									EntryCount	= EntryCount+1;
+								}
+							}
+							
+							String tgt_table = "KT0010_OKURI_HD";
+							String TgtDB = "NYANKO";
+							int non_msg_fg = 0;
+							Object[][] EntryData	= {
+										 {"cl_cd"		,"0"	,"1"	,"Key"	,Setcl_cd			}
+										,{"InvoiceWHCD"	,"0"	,"1"	,"Key"	,SetInvoiceWHCD		}
+										,{"OkuriNo"		,"0"	,"1"	,"Key"	,SetOkuriNo			}
+										,{"CourseGpCd"	,"0"	,"0"	,"Key"	,CheckCourseGpCd	}
+										,{"CourseCD"	,"0"	,"0"	,"Key"	,CheckCourseCD		}
+										,{"CourseCDEda"	,"0"	,"0"	,"Key"	,CheckCourseCDEda	}
+										,{"Status"		,"0"	,"0"	,"Key"	,CheckStatus		}
+										,{"CourseGpCd"	,"0"	,"1"	,""		,SetCourseGpCd		}
+										,{"CourseCD"	,"0"	,"1"	,""		,SetCourseCD		}
+										,{"CourseCDEda"	,"0"	,"1"	,""		,SetCourseCDEda		}
+										,{"UpdateDate"	,"0"	,"1"	,""		,SetUpdateDate		}
+										,{"UpdateUser"	,"0"	,"1"	,""		,SetUpdateUser		}
+										,{"UpdatePG"	,"0"	,"1"	,""		,SetUpdatePG		}
+										};
+							
+							A100_InsertUpdateSQL.InsertUpdateSomeRecord(EntryData, tgt_table, TgtDB, non_msg_fg);
+							
+							((JFrame)OkuriMsSearchSubFm[WT200_OkuriMsSearchSubFm.RtJFrame]).setVisible(false);
+			            	((JFrame)OkuriMsSearchSubFm[WT200_OkuriMsSearchSubFm.RtJFrame]).dispose();
+			            	
+			            	CourseMsView_fm.setVisible(false);
+			            	CourseMsView_fm.dispose();
+							
+							SetX=main_fm.getX();
+							SetY=main_fm.getY();
+							
+							main_fm.setVisible(false);
+							main_fm.dispose();
+							AssortSet(0,0);
+						}else {
+							JOptionPane.showMessageDialog(null, "特に何も登録しとらんね");
+						}
+					}else {
+						//表示リフレッシュ
+						ViewRefresh(SetData
+								,MainFmTableModel
+								,CourseListFmTableModel
+								,TgtDataMsFmTableModel
+								,tb01
+								,tbCourseList
+								,tbTgtDataMs
+								,AllSelect,MsAllSelect,TB_MsCourse,TB_MsEa
+								,((JFrame)OkuriMsSearchSubFm[WT200_OkuriMsSearchSubFm.RtJFrame])
+								,SearchClGpCD
+								,TgtPrefecuturesSelect01,TgtPrefecuturesSelect02,TgtPrefecuturesSelect03,TgtPrefecuturesSelect04,TgtPrefecuturesSelect05
+								);
+						
+						ErrView(ErrMsg);
+					}
 					RenewFg = true;
 				}
 			}
@@ -2754,11 +2958,11 @@ public class WT100_AssortSet_00_Main{
 		return CourseGlpMSTRt;
 	}
 	
-	private static Object[][] OkuriHdRt(String TgtPlandate,String TgtWhCd){
+	private static Object[][] OkuriHdRt(String TgtPlandate,String TgtWhCd,ArrayList<String> SearchOkuriNo){
 		ArrayList<String> SearchInvoiceWHCD			= new ArrayList<String>();			//倉庫CD
 		ArrayList<String> SearchClGpCD				= new ArrayList<String>();			//荷主グループCD
 		ArrayList<String> SearchClCd				= new ArrayList<String>();			//荷主CD
-		ArrayList<String> SearchOkuriNo				= new ArrayList<String>();			//送り状番号
+		//ArrayList<String> SearchOkuriNo				= new ArrayList<String>();			//送り状番号
 		ArrayList<String> SearchClDeliNo			= new ArrayList<String>();			//荷主管理番号
 		ArrayList<String> SearchPickupWhCd			= new ArrayList<String>();			//集荷倉庫CD
 		ArrayList<String> SearchPurposeFG			= new ArrayList<String>();			//目的フラグ
@@ -2986,4 +3190,38 @@ public class WT100_AssortSet_00_Main{
 		
 		return OkuriHdRt;
 	}
+	
+	private static void ErrView(ArrayList<String>ErrMsg) {
+		//必要フォルダを生成する
+		String FLD_PATH = A00000_Main.MainFLD+"\\Haisya";
+		B100_FolderCheck.FLD_CHECK(FLD_PATH);
+		FLD_PATH = A00000_Main.MainFLD+"\\Haisya\\AssortSet";
+		B100_FolderCheck.FLD_CHECK(FLD_PATH);
+		FLD_PATH = A00000_Main.MainFLD+"\\Haisya\\AssortSet\\Err";
+		B100_FolderCheck.FLD_CHECK(FLD_PATH);
+		FLD_PATH = A00000_Main.MainFLD+"\\Haisya\\AssortSet\\BK";
+		B100_FolderCheck.FLD_CHECK(FLD_PATH);
+		
+		//ファイルに出力
+		String NowDTM=B100_DateTimeControl.dtmString2(B100_DateTimeControl.dtm()[1])[1].replace(" ", "").replace("/", "").replace(":", "");
+		
+		FLD_PATH = A00000_Main.MainFLD+"\\Haisya\\AssortSet\\Err";
+		
+		String ErrFP = FLD_PATH+"\\ERR"+NowDTM+".txt";
+		
+		B100_TextExport.txt_exp2(ErrMsg, ErrFP,"UTF-8");
+		
+		//古いエラーデータ削除
+		B100_FolderCheck.ToolsOldFileDeleteWhereFileName(FLD_PATH ,"ERR",B100_DefaultVariable.ErrTxtDelete);
+		
+		//ファイル開く
+		File file = new File(ErrFP);
+		Desktop desktop = Desktop.getDesktop();
+		try {
+			desktop.open(file);
+		} catch (IOException e1) {
+			e1.printStackTrace();
+		}
+	}
+	
 }
