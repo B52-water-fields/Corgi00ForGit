@@ -1429,28 +1429,28 @@ public class A100_TableCheck{
 	
 	private static Object[][] KT021_HAISHA_MS_Definition(){
 		Object[][] Rt	={
-						  {"DeliWHCD"		,"varchar"	,(int)20	,"KEY"	,(boolean)false	,""		,""}
-						 ,{"HaishaNo"		,"int"		,(int)11	,"KEY"	,(boolean)false	,"0"	,""}
-						 ,{"BinNo"			,"int"		,(int)11	,"KEY"	,(boolean)false	,"0"	,""}
-						 ,{"MsNo"			,"int"		,(int)11	,"KEY"	,(boolean)false	,"0"	,""}
-						 ,{"InvoiceWHCD"	,"varchar"	,(int)20	,""		,(boolean)true	,"NULL"	,""}
-						 ,{"cl_cd"			,"varchar"	,(int)20	,""		,(boolean)true	,"NULL"	,""}
-						 ,{"OkuriNo"		,"int"		,(int)11	,""		,(boolean)false	,"0"	,""}
-						 ,{"Status"			,"int"		,(int)11	,""		,(boolean)false	,"0"	,""}
-						 ,{"FG01"			,"int"		,(int)11	,""		,(boolean)false	,"0"	,""}
-						 ,{"FG02"			,"int"		,(int)11	,""		,(boolean)false	,"0"	,""}
-						 ,{"FG03"			,"int"		,(int)11	,""		,(boolean)false	,"0"	,""}
-						 ,{"FG04"			,"int"		,(int)11	,""		,(boolean)false	,"0"	,""}
-						 ,{"FG05"			,"int"		,(int)11	,""		,(boolean)false	,"0"	,""}
-						 ,{"Com01"			,"varchar"	,(int)300	,""		,(boolean)true	,"NULL"	,""}
-						 ,{"Com02"			,"varchar"	,(int)300	,""		,(boolean)true	,"NULL"	,""}
-						 ,{"Com03"			,"varchar"	,(int)300	,""		,(boolean)true	,"NULL"	,""}
-						 ,{"Com04"			,"varchar"	,(int)300	,""		,(boolean)true	,"NULL"	,""}
-						 ,{"Com05"			,"varchar"	,(int)300	,""		,(boolean)true	,"NULL"	,""}
-						 ,{"EntryDate"		,"datetime"	,(int)0		,""		,(boolean)true	,"NULL"	,""}
-						 ,{"UpdateDate"		,"datetime"	,(int)0		,""		,(boolean)true	,"NULL"	,""}
-						 ,{"EntryUser"		,"varchar"	,(int)50	,""		,(boolean)true	,"NULL"	,""}
-						 ,{"UpdateUser"		,"varchar"	,(int)50	,""		,(boolean)true	,"NULL"	,""}
+						  {"DeliWHCD"		,"varchar"	,(int)20	,"KEY"	,(boolean)false	,""		,"配達倉庫CD"}
+						 ,{"HaishaNo"		,"int"		,(int)11	,"KEY"	,(boolean)false	,"0"	,"配車番号"}
+						 ,{"BinNo"			,"int"		,(int)11	,"KEY"	,(boolean)false	,"0"	,"便番号"}
+						 ,{"MsNo"			,"int"		,(int)11	,"KEY"	,(boolean)false	,"0"	,"明細番号"}
+						 ,{"InvoiceWHCD"	,"varchar"	,(int)20	,""		,(boolean)true	,"NULL"	,"請求倉庫CD"}
+						 ,{"cl_cd"			,"varchar"	,(int)20	,""		,(boolean)true	,"NULL"	,"荷主CD"}
+						 ,{"OkuriNo"		,"int"		,(int)11	,""		,(boolean)false	,"0"	,"送り状番号"}
+						 ,{"Status"			,"int"		,(int)11	,""		,(boolean)false	,"0"	,"配達状況"}
+						 ,{"FG01"			,"int"		,(int)11	,""		,(boolean)false	,"0"	,"フラグ01"}
+						 ,{"FG02"			,"int"		,(int)11	,""		,(boolean)false	,"0"	,"フラグ02"}
+						 ,{"FG03"			,"int"		,(int)11	,""		,(boolean)false	,"0"	,"フラグ03"}
+						 ,{"FG04"			,"int"		,(int)11	,""		,(boolean)false	,"0"	,"フラグ04"}
+						 ,{"FG05"			,"int"		,(int)11	,""		,(boolean)false	,"0"	,"フラグ05"}
+						 ,{"Com01"			,"varchar"	,(int)300	,""		,(boolean)true	,"NULL"	,"コメント01"}
+						 ,{"Com02"			,"varchar"	,(int)300	,""		,(boolean)true	,"NULL"	,"コメント02"}
+						 ,{"Com03"			,"varchar"	,(int)300	,""		,(boolean)true	,"NULL"	,"コメント03"}
+						 ,{"Com04"			,"varchar"	,(int)300	,""		,(boolean)true	,"NULL"	,"コメント04"}
+						 ,{"Com05"			,"varchar"	,(int)300	,""		,(boolean)true	,"NULL"	,"コメント05"}
+						 ,{"EntryDate"		,"datetime"	,(int)0		,""		,(boolean)true	,"NULL"	,"登録日時"}
+						 ,{"UpdateDate"		,"datetime"	,(int)0		,""		,(boolean)true	,"NULL"	,"更新日時"}
+						 ,{"EntryUser"		,"varchar"	,(int)50	,""		,(boolean)true	,"NULL"	,"登録者"}
+						 ,{"UpdateUser"		,"varchar"	,(int)50	,""		,(boolean)true	,"NULL"	,"更新者"}
 						};
 		return Rt;
 	}
