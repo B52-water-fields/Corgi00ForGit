@@ -218,108 +218,108 @@ public class T100_HaishaMsRt{
 	public static Object[][] RtHaishaMsRt(){
 		Object[][] Rt = {
 				/*
-				 {""		,ColDeliWHCD ,\n"			//配達倉庫CD
-				,{""		,ColDeliWHName ,\n"			//配達倉庫名
-				,{""		,ColHaishaNo ,\n"			//配車番号
-				,{""		,ColPlanDate ,\n"			//出荷予定日
-				,{""		,ColShipDate ,\n"			//出荷実績日
-				,{""		,ColSPPlanDate ,\n"			//着日指定
-				,{""		,ColSPDate ,\n"				//着日実績
-				,{""		,ColTotalWeight ,\n"			//荷物重量
-				,{""		,ColTotalSize ,\n"			//荷物サイズ
-				,{""		,ColTotalQty ,\n"			//個口数
-				,{""		,ColDeliveryTypeCd ,\n"		//運送タイプ01
-				,{""		,ColDeliTypeName ,\n"		//運送タイプ名01
-				,{""		,ColDeliveryTypeCd02 ,\n"	//運送タイプ02
-				,{""		,ColDeliTypeName02 ,\n"		//運送タイプ名02
-				,{""		,ColDeliveryTypeCd03 ,\n"	//運送タイプ03
-				,{""		,ColDeliTypeName03 ,\n"		//運送タイプ名03
-				,{""		,ColDeliveryTypeCd04 ,\n"	//運送タイプ04
-				,{""		,ColDeliTypeName04 ,\n"		//運送タイプ名04
-				,{""		,ColDeliveryTypeCd05 ,\n"	//運送タイプ05
-				,{""		,ColDeliTypeName05 ,\n"		//運送タイプ名05
-				,{""		,ColDeliCompCd ,\n"			//配送_会社CD
-				,{""		,ColDeliCompName ,\n"		//配送_会社名
-				,{""		,ColShippingCompanyName01,\n"	//運送会社表記名
-				,{""		,ColShippingCompanyName02,\n"	//運送会社正式名
-				,{""		,ColShippingCompanyName03,\n"	//運送会社略名
-				,{""		,ColCarCd ,\n"				//車輛CD
-				,{""		,ColCarName ,\n"				//車輛名
-				,{""		,ColCarName01,\n"		//車輛表記名
-				,{""		,ColCarName02,\n"		//車輛正式名
-				,{""		,ColCarName03,\n"		//車輛略名
-				,{""		,ColDriverCd ,\n"			//乗務員CD
-				,{""		,ColDriverName ,\n"			//乗務員名
-				,{""		,ColUserName01,\n"		//乗務員名1
-				,{""		,ColUserName02,\n"		//乗務員名2
-				,{""		,ColUserName03,\n"		//乗務員名3
-				,{""		,ColStatus ,\n"				//状況
-				,{""		,ColTaxFg ,\n"				//税区分
-				,{""		,ColTaxRate ,\n"				//税率
-				,{""		,ColDeliPay ,\n"				//運賃
-				,{""		,ColAddDeliPay01 ,\n"		//付帯費用1
-				,{""		,ColAddDeliPay02 ,\n"		//付帯費用2
-				,{""		,ColAddDeliPay03 ,\n"		//付帯費用3
-				,{""		,ColHaighWayPay01 ,\n"		//実費精算分1（内税）
-				,{""		,ColHaighWayPay02 ,\n"		//実費精算分2（内税）
-				,{""		,ColConsumptionTax ,\n"		//消費税
-				,{""		,ColWithOutTaxTotal ,\n"		//税別合計金額
-				,{""		,ColTotalPay ,\n"			//税込請求額合計
-				,{""		,ColPayFixFG ,\n"			//金額確定フラグ
-				,{""		,ColPayFixDate,\n"			//金額確定日時
-				,{""		,ColInvoiceStatus ,\n"		//支払通知ステータス
-				,{""		,ColChildrenFG ,\n"			//赤黒区分
-				,{""		,ColParentHaishaNo ,\n"		//親伝票番号
-				,{""		,ColMs_DeliWHCD ,\n"			//配達倉庫CD
-				,{""		,ColMs_HaishaNo ,\n"			//配車番号
-				,{""		,ColMs_BinNo ,\n"			//便番号
-				,{""		,ColMs_MsNo ,\n"				//明細番号
-				,{""		,ColMs_InvoiceWHCD ,\n"		//請求倉庫CD
-				,{""		,ColDeliWHName ,\n"			//請求倉庫名
-				,{""		,ColMs_cl_cd ,\n"			//荷主CD
-				,{""		,ColMs_OkuriNo ,\n"			//送り状番号
-				,{""		,ColNiokuriCd,\n"			//荷送人コード
-				,{""		,ColNiokuriDepartmentCd,\n"	//荷送人部署CD
-				,{""		,ColNiokuriName01,\n"		//荷送人名01
-				,{""		,ColNiokuriName02,\n"		//荷送人名02
-				,{""		,ColNiokuriName03,\n"		//荷送人名03
-				,{""		,ColNiokuriPost,\n"			//荷送人郵便番号
-				,{""		,ColNiokuriAdd01,\n"			//荷送人住所01
-				,{""		,ColNiokuriAdd02,\n"			//荷送人住所02
-				,{""		,ColNiokuriAdd03,\n"			//荷送人住所03
-				,{""		,ColNioKuriTel,\n"			//荷送人TEL
-				,{""		,ColNioKuriFax,\n"			//荷送人FAX
-				,{""		,ColNioKuriMail,\n"			//荷送人MAIL
-				,{""		,ColNiokuriMunicCd,\n"		//荷送人市区町村CD
-				,{""		,ColDeliCd,\n"				//荷届先コード
-				,{""		,ColClDeliCd,\n"				//荷主荷届先コード
-				,{""		,ColDeliDepartmentCd,\n"		//部署CD
-				,{""		,ColDeliName01,\n"			//荷届先名01
-				,{""		,ColDeliName02,\n"			//荷届先名02
-				,{""		,ColDeliName03,\n"			//荷届先名03
-				,{""		,ColDeliPost,\n"				//荷届先郵便番号
-				,{""		,ColDeliAdd01,\n"			//荷届先住所01
-				,{""		,ColDeliAdd02,\n"			//荷届先住所02
-				,{""		,ColDeliAdd03,\n"			//荷届先住所03
-				,{""		,ColDeliTel,\n"				//荷届先TEL
-				,{""		,ColDeliFax,\n"				//荷届先FAX
-				,{""		,ColDeliMail,\n"				//荷届先MAIL
-				,{""		,ColDeliMunicCd,\n"			//荷届先市区町村CD
-				,{""		,ColMs_Status ,\n"			//配達状況
-				,{""		,ColMs_FG01 ,\n"				//フラグ01
-				,{""		,ColMs_FG02 ,\n"				//フラグ02
-				,{""		,ColMs_FG03 ,\n"				//フラグ03
-				,{""		,ColMs_FG04 ,\n"				//フラグ04
-				,{""		,ColMs_FG05 ,\n"				//フラグ05
-				,{""		,ColMs_Com01 ,\n"			//コメント01
-				,{""		,ColMs_Com02 ,\n"			//コメント02
-				,{""		,ColMs_Com03 ,\n"			//コメント03
-				,{""		,ColMs_Com04 ,\n"			//コメント04
-				,{""		,ColMs_Com05 ,\n"			//コメント05
-				,{""		,ColMs_EntryDate ,\n"		//登録日時
-				,{""		,ColMs_UpdateDate ,\n"		//更新日時
-				,{""		,ColMs_EntryUser ,\n"		//登録者
-				,{""		,ColMs_UpdateUser  \n"		//更新者
+				 {"ColDeliWHCD"				,ColDeliWHCD				,"String"		"配達倉庫CD"			,""	}
+				,{"DeliWHName"				,ColDeliWHName				,"String"		"配達倉庫名"			,""	}
+				,{"HaishaNo"				,ColHaishaNo				,"String"		"配車番号"				,""	}
+				,{"PlanDate"				,ColPlanDate				,"Date"			"出荷予定日"			,""	}
+				,{"ShipDate"				,ColShipDate				,"DateTime"		"出荷実績日"			,""	}
+				,{"SPPlanDate"				,ColSPPlanDate				,"Date"			"着日指定"				,""	}
+				,{"SPDate"					,ColSPDate					,"DateTime"		"着日実績"				,""	}
+				,{"TotalWeight"				,ColTotalWeight				,"float"		"荷物重量"				,""	}
+				,{"TotalSize"				,ColTotalSize				,"float"		"荷物サイズ"			,""	}
+				,{"TotalQty"				,ColTotalQty				,"int"			"個口数"				,""	}
+				,{"DeliveryTypeCd"			,ColDeliveryTypeCd			,"String"		"運送タイプ01"			,""	}
+				,{"DeliTypeName"			,ColDeliTypeName			,"String"		"運送タイプ名01"		,""	}
+				,{"DeliveryTypeCd02"		,ColDeliveryTypeCd02		,"String"		"運送タイプ02"			,""	}
+				,{"DeliTypeName02"			,ColDeliTypeName02			,"String"		"運送タイプ名02"		,""	}
+				,{"DeliveryTypeCd03"		,ColDeliveryTypeCd03		,"String"		"運送タイプ03"			,""	}
+				,{"DeliTypeName03"			,ColDeliTypeName03			,"String"		"運送タイプ名03"		,""	}
+				,{"DeliveryTypeCd04"		,ColDeliveryTypeCd04		,"String"		"運送タイプ04"			,""	}
+				,{"DeliTypeName04"			,ColDeliTypeName04			,"String"		"運送タイプ名04"		,""	}
+				,{"DeliveryTypeCd05"		,ColDeliveryTypeCd05		,"String"		"運送タイプ05"			,""	}
+				,{"DeliTypeName05"			,ColDeliTypeName05			,"String"		"運送タイプ名05"		,""	}
+				,{"DeliCompCd"				,ColDeliCompCd				,"String"		"配送_会社CD"			,""	}
+				,{"DeliCompName"			,ColDeliCompName			,"String"		"配送_会社名"			,""	}
+				,{"ShippingCompanyName01"	,ColShippingCompanyName01	,"String"		"運送会社表記名"		,""	}
+				,{"ShippingCompanyName02"	,ColShippingCompanyName02	,"String"		"運送会社正式名"		,""	}
+				,{"ShippingCompanyName03"	,ColShippingCompanyName03	,"String"		"運送会社略名"			,""	}
+				,{"CarCd"					,ColCarCd					,"String"		"車輛CD"				,""	}
+				,{"CarName"					,ColCarName					,"String"		"車輛名"				,""	}
+				,{"CarName01"				,ColCarName01				,"String"		"車輛表記名"			,""	}
+				,{"CarName02"				,ColCarName02				,"String"		"車輛正式名"			,""	}
+				,{"CarName03"				,ColCarName03				,"String"		"車輛略名"				,""	}
+				,{"DriverCd"				,ColDriverCd				,"String"		"乗務員CD"				,""	}
+				,{"DriverName"				,ColDriverName				,"String"		"乗務員名"				,""	}
+				,{"UserName01"				,ColUserName01				,"String"		"乗務員名1"				,""	}
+				,{"UserName02"				,ColUserName02				,"String"		"乗務員名2"				,""	}
+				,{"UserName03"				,ColUserName03				,"String"		"乗務員名3"				,""	}
+				,{"Status"					,ColStatus					,"int"			"状況"					,""	}
+				,{"TaxFg"					,ColTaxFg					,"int"			"税区分"				,""	}
+				,{"TaxRate"					,ColTaxRate					,"int"			"税率"					,""	}
+				,{"DeliPay"					,ColDeliPay					,"int"			"運賃"					,""	}
+				,{"AddDeliPay01"			,ColAddDeliPay01			,"int"			"付帯費用1"				,""	}
+				,{"AddDeliPay02"			,ColAddDeliPay02			,"int"			"付帯費用2"				,""	}
+				,{"AddDeliPay03"			,ColAddDeliPay03			,"int"			"付帯費用3"				,""	}
+				,{"HaighWayPay01"			,ColHaighWayPay01			,"int"			"実費精算分1（内税）"	,""	}
+				,{"HaighWayPay02"			,ColHaighWayPay02			,"int"			"実費精算分2（内税）"	,""	}
+				,{"ConsumptionTax"			,ColConsumptionTax			,"int"			"消費税"				,""	}
+				,{"WithOutTaxTotal"			,ColWithOutTaxTotal			,"int"			"税別合計金額"			,""	}
+				,{"TotalPay"				,ColTotalPay				,"int"			"税込請求額合計"		,""	}
+				,{"PayFixFG"				,ColPayFixFG				,"int"			"金額確定フラグ"		,""	}
+				,{"PayFixDate"				,ColPayFixDate				,"DateTime"		"金額確定日時"			,""	}
+				,{"InvoiceStatus"			,ColInvoiceStatus			,"int"			"支払通知ステータス"	,""	}
+				,{"ChildrenFG"				,ColChildrenFG				,"int"			"赤黒区分"				,""	}
+				,{"ParentHaishaNo"			,ColParentHaishaNo			,"String"		"親伝票番号"			,""	}
+				,{"Ms_DeliWHCD"				,ColMs_DeliWHCD				,"String"		"配達倉庫CD"			,"Key"	}
+				,{"Ms_HaishaNo"				,ColMs_HaishaNo				,"String"		"配車番号"				,"Key"	}
+				,{"Ms_BinNo"				,ColMs_BinNo				,"int"			"便番号"				,"Key"	}
+				,{"Ms_MsNo"					,ColMs_MsNo					,"int"			"明細番号"				,"Key"	}
+				,{"Ms_InvoiceWHCD"			,ColMs_InvoiceWHCD			,"String"		"請求倉庫CD"			,""		}
+				,{"DeliWHName"				,ColDeliWHName				,"String"		"請求倉庫名"	,""	}
+				,{"Ms_cl_cd"				,ColMs_cl_cd				,"String"		"荷主CD
+				,{"Ms_OkuriNo"				,ColMs_OkuriNo				,"String"		"送り状番号
+				,{"NiokuriCd"				,ColNiokuriCd				,"String"		"荷送人コード
+				,{"NiokuriDepartmentCd"		,ColNiokuriDepartmentCd		,"String"		"荷送人部署CD
+				,{"NiokuriName01"			,ColNiokuriName01			,"String"		"荷送人名01
+				,{"NiokuriName02"			,ColNiokuriName02			,"String"		"荷送人名02
+				,{"NiokuriName03"			,ColNiokuriName03			,"String"		"荷送人名03
+				,{"NiokuriPost"				,ColNiokuriPost				,"String"		"荷送人郵便番号
+				,{"NiokuriAdd01"			,ColNiokuriAdd01			,"String"		"荷送人住所01
+				,{"NiokuriAdd02"			,ColNiokuriAdd02			,"String"		"荷送人住所02
+				,{"NiokuriAdd03"			,ColNiokuriAdd03			,"String"		"荷送人住所03
+				,{"NioKuriTel"				,ColNioKuriTel				,"String"		"荷送人TEL
+				,{"NioKuriFax"				,ColNioKuriFax				,"String"		"荷送人FAX
+				,{"NioKuriMail"				,ColNioKuriMail				,"String"		"荷送人MAIL
+				,{"NiokuriMunicCd"			,ColNiokuriMunicCd			,"String"		"荷送人市区町村CD
+				,{"DeliCd"					,ColDeliCd					,"String"		"荷届先コード
+				,{"ClDeliCd"				,ColClDeliCd				,"String"		"荷主荷届先コード
+				,{"DeliDepartmentCd"		,ColDeliDepartmentCd		,"String"		"部署CD
+				,{"DeliName01"				,ColDeliName01				,"String"		"荷届先名01
+				,{"DeliName02"				,ColDeliName02				,"String"		"荷届先名02
+				,{"DeliName03"				,ColDeliName03				,"String"		"荷届先名03
+				,{"DeliPost"				,ColDeliPost				,"String"		"荷届先郵便番号
+				,{"DeliAdd01"				,ColDeliAdd01				,"String"		"荷届先住所01
+				,{"DeliAdd02"				,ColDeliAdd02				,"String"		"荷届先住所02
+				,{"DeliAdd03"				,ColDeliAdd03				,"String"		"荷届先住所03
+				,{"DeliTel"					,ColDeliTel					,"String"		"荷届先TEL
+				,{"DeliFax"					,ColDeliFax					,"String"		"荷届先FAX
+				,{"DeliMail"				,ColDeliMail				,"String"		"荷届先MAIL
+				,{"DeliMunicCd"				,ColDeliMunicCd				,"String"		"荷届先市区町村CD
+				,{"Ms_Status"				,ColMs_Status				,"String"		"配達状況
+				,{"Ms_FG01"					,ColMs_FG01					,"int"			"フラグ01
+				,{"Ms_FG02"					,ColMs_FG02					,"int"			"フラグ02
+				,{"Ms_FG03"					,ColMs_FG03					,"int"			"フラグ03
+				,{"Ms_FG04"					,ColMs_FG04					,"int"			"フラグ04
+				,{"Ms_FG05"					,ColMs_FG05					,"int"			"フラグ05
+				,{"Ms_Com01"				,ColMs_Com01				,"String"		"コメント01
+				,{"Ms_Com02"				,ColMs_Com02				,"String"		"コメント02
+				,{"Ms_Com03"				,ColMs_Com03				,"String"		"コメント03
+				,{"Ms_Com04"				,ColMs_Com04				,"String"		"コメント04
+				,{"Ms_Com05"				,ColMs_Com05				,"String"		"コメント05
+				,{"Ms_EntryDate"			,ColMs_EntryDate			,"DateTime"		"登録日時
+				,{"Ms_UpdateDate"			,ColMs_UpdateDate			,"DateTime"		"更新日時
+				,{"Ms_EntryUser"			,ColMs_EntryUser			,"String"		"登録者
+				,{"Ms_UpdateUser"			,ColMs_UpdateUser			,"String"		"更新者
 				*/
 				};
 		Rt = B100_LanguageControl.RtControl(Rt);
