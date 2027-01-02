@@ -2224,27 +2224,184 @@ public class T100_HaishaMsRt{
 			}
 			sql = sql + ")\n";
 		}
+		if(null!=SearchNiokuriCd && 0<SearchNiokuriCd.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<SearchNiokuriCd.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + " KT0010_OKURI_HD.NiokuriCd = ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!=SearchNiokuriDepartmentCd && 0<SearchNiokuriDepartmentCd.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<SearchNiokuriDepartmentCd.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + " KT0010_OKURI_HD.NiokuriDepartmentCd = ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!=SearchNiokuriName && 0<SearchNiokuriName.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<SearchNiokuriName.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + " KT0010_OKURI_HD.NiokuriName01 like ?";
+				sql = sql + " or KT0010_OKURI_HD.NiokuriName02 like ?";
+				sql = sql + " or KT0010_OKURI_HD.NiokuriName03 like ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!=SearchNiokuriPost && 0<SearchNiokuriPost.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<SearchNiokuriPost.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + " KT0010_OKURI_HD.NiokuriPost like ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!=SearchNiokuriAdd && 0<SearchNiokuriAdd.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<SearchNiokuriAdd.size();i++){
+				sql = sql + "CONCAT (KT0010_OKURI_HD.NiokuriAdd01,KT0010_OKURI_HD.NiokuriAdd02,KT0010_OKURI_HD.NiokuriAdd03) like ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!=SearchNioKuriTel && 0<SearchNioKuriTel.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<SearchNioKuriTel.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + " KT0010_OKURI_HD.NioKuriTel like ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!=SearchNioKuriFax && 0<SearchNioKuriFax.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<SearchNioKuriFax.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + " KT0010_OKURI_HD.NioKuriFax like ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!=SearchNioKuriMail && 0<SearchNioKuriMail.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<SearchNioKuriMail.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + " KT0010_OKURI_HD.NioKuriMail like ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!=SearchNiokuriMunicCd && 0<SearchNiokuriMunicCd.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<SearchNiokuriMunicCd.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + " KT0010_OKURI_HD.NiokuriMunicCd like ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!=SearchDeliCd && 0<SearchDeliCd.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<SearchDeliCd.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + " KT0010_OKURI_HD.DeliCd = ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!=SearchClDeliCd && 0<SearchClDeliCd.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<SearchClDeliCd.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + " KT0010_OKURI_HD.ClDeliCd = ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!=SearchDeliDepartmentCd && 0<SearchDeliDepartmentCd.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<SearchDeliDepartmentCd.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + " KT0010_OKURI_HD.DeliDepartmentCd = ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!=SearchDeliName && 0<SearchDeliName.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<SearchDeliName.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + " KT0010_OKURI_HD.DeliName01 like ?";
+				sql = sql + " or KT0010_OKURI_HD.DeliName02 like ?";
+				sql = sql + " or KT0010_OKURI_HD.DeliName03 like ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!=SearchDeliPost && 0<SearchDeliPost.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<SearchDeliPost.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + " KT0010_OKURI_HD.DeliPost like ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!=SearchDeliAdd && 0<SearchDeliAdd.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<SearchDeliAdd.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + "  CONCAT (KT0010_OKURI_HD.DeliAdd01,KT0010_OKURI_HD.DeliAdd02,KT0010_OKURI_HD.DeliAdd03) like ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!=SearchDeliTel && 0<SearchDeliTel.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<SearchDeliTel.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + " KT0010_OKURI_HD.DeliTel like ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!=SearchDeliFax && 0<SearchDeliFax.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<SearchDeliFax.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + " KT0010_OKURI_HD.DeliFax like ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!=SearchDeliMail && 0<SearchDeliMail.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<SearchDeliMail.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + " KT0010_OKURI_HD.DeliMail like ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!=SearchDeliMunicCd && 0<SearchDeliMunicCd.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<SearchDeliMunicCd.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + " KT0010_OKURI_HD.DeliMunicCd like ?";
+			}
+			sql = sql + ")\n";
+		}
+		
+		
 		
 		/*	
-		ArrayList<String> SearchNiokuriCd,
-		ArrayList<String> SearchNiokuriDepartmentCd,
- 		ArrayList<String> SearchNiokuriName,
-		ArrayList<String> SearchNiokuriPost,
-		ArrayList<String> SearchNiokuriAdd,
-		ArrayList<String> SearchNioKuriTel,
-		ArrayList<String> SearchNioKuriFax,
-		ArrayList<String> SearchNioKuriMail,
-		ArrayList<String> SearchNiokuriMunicCd,
-		ArrayList<String> SearchDeliCd,
-		ArrayList<String> SearchClDeliCd,
-		ArrayList<String> SearchDeliDepartmentCd,
-		ArrayList<String> SearchDeliName,
-		ArrayList<String> SearchDeliPost,
-		ArrayList<String> SearchDeliAdd,
-		ArrayList<String> SearchDeliTel,
-		ArrayList<String> SearchDeliFax,
-		ArrayList<String> SearchDeliMail,
-		ArrayList<String> SearchDeliMunicCd,
 		ArrayList<Integer> SearchMs_Status,
 		ArrayList<Integer> SearchMs_FG01,
 		ArrayList<Integer> SearchMs_FG02,
@@ -2265,179 +2422,6 @@ public class T100_HaishaMsRt{
 		ArrayList<String> SearchMs_UpdateUser,
 		
 		
-		
-		
-		if(null!= && 0<.size()){
-			SearchKick = true;
-			sql = sql + " and(";
-			for(int i=0;i<.size();i++){
-				if(0<i){sql = sql + " or ";}
-				sql = sql + "  = ?";
-			}
-			sql = sql + ")\n";
-		}
-		if(null!= && 0<.size()){
-			SearchKick = true;
-			sql = sql + " and(";
-			for(int i=0;i<.size();i++){
-				if(0<i){sql = sql + " or ";}
-				sql = sql + "  = ?";
-			}
-			sql = sql + ")\n";
-		}
-		if(null!= && 0<.size()){
-			SearchKick = true;
-			sql = sql + " and(";
-			for(int i=0;i<.size();i++){
-				if(0<i){sql = sql + " or ";}
-				sql = sql + "  = ?";
-			}
-			sql = sql + ")\n";
-		}
-		if(null!= && 0<.size()){
-			SearchKick = true;
-			sql = sql + " and(";
-			for(int i=0;i<.size();i++){
-				if(0<i){sql = sql + " or ";}
-				sql = sql + "  = ?";
-			}
-			sql = sql + ")\n";
-		}
-		if(null!= && 0<.size()){
-			SearchKick = true;
-			sql = sql + " and(";
-			for(int i=0;i<.size();i++){
-				if(0<i){sql = sql + " or ";}
-				sql = sql + "  = ?";
-			}
-			sql = sql + ")\n";
-		}
-		if(null!= && 0<.size()){
-			SearchKick = true;
-			sql = sql + " and(";
-			for(int i=0;i<.size();i++){
-				if(0<i){sql = sql + " or ";}
-				sql = sql + "  = ?";
-			}
-			sql = sql + ")\n";
-		}
-		if(null!= && 0<.size()){
-			SearchKick = true;
-			sql = sql + " and(";
-			for(int i=0;i<.size();i++){
-				if(0<i){sql = sql + " or ";}
-				sql = sql + "  = ?";
-			}
-			sql = sql + ")\n";
-		}
-		if(null!= && 0<.size()){
-			SearchKick = true;
-			sql = sql + " and(";
-			for(int i=0;i<.size();i++){
-				if(0<i){sql = sql + " or ";}
-				sql = sql + "  = ?";
-			}
-			sql = sql + ")\n";
-		}
-		if(null!= && 0<.size()){
-			SearchKick = true;
-			sql = sql + " and(";
-			for(int i=0;i<.size();i++){
-				if(0<i){sql = sql + " or ";}
-				sql = sql + "  = ?";
-			}
-			sql = sql + ")\n";
-		}
-		if(null!= && 0<.size()){
-			SearchKick = true;
-			sql = sql + " and(";
-			for(int i=0;i<.size();i++){
-				if(0<i){sql = sql + " or ";}
-				sql = sql + "  = ?";
-			}
-			sql = sql + ")\n";
-		}
-		if(null!= && 0<.size()){
-			SearchKick = true;
-			sql = sql + " and(";
-			for(int i=0;i<.size();i++){
-				if(0<i){sql = sql + " or ";}
-				sql = sql + "  = ?";
-			}
-			sql = sql + ")\n";
-		}
-		if(null!= && 0<.size()){
-			SearchKick = true;
-			sql = sql + " and(";
-			for(int i=0;i<.size();i++){
-				if(0<i){sql = sql + " or ";}
-				sql = sql + "  = ?";
-			}
-			sql = sql + ")\n";
-		}
-		if(null!= && 0<.size()){
-			SearchKick = true;
-			sql = sql + " and(";
-			for(int i=0;i<.size();i++){
-				if(0<i){sql = sql + " or ";}
-				sql = sql + "  = ?";
-			}
-			sql = sql + ")\n";
-		}
-		if(null!= && 0<.size()){
-			SearchKick = true;
-			sql = sql + " and(";
-			for(int i=0;i<.size();i++){
-				if(0<i){sql = sql + " or ";}
-				sql = sql + "  = ?";
-			}
-			sql = sql + ")\n";
-		}
-		if(null!= && 0<.size()){
-			SearchKick = true;
-			sql = sql + " and(";
-			for(int i=0;i<.size();i++){
-				if(0<i){sql = sql + " or ";}
-				sql = sql + "  = ?";
-			}
-			sql = sql + ")\n";
-		}
-		if(null!= && 0<.size()){
-			SearchKick = true;
-			sql = sql + " and(";
-			for(int i=0;i<.size();i++){
-				if(0<i){sql = sql + " or ";}
-				sql = sql + "  = ?";
-			}
-			sql = sql + ")\n";
-		}
-		if(null!= && 0<.size()){
-			SearchKick = true;
-			sql = sql + " and(";
-			for(int i=0;i<.size();i++){
-				if(0<i){sql = sql + " or ";}
-				sql = sql + "  = ?";
-			}
-			sql = sql + ")\n";
-		}
-		if(null!= && 0<.size()){
-			SearchKick = true;
-			sql = sql + " and(";
-			for(int i=0;i<.size();i++){
-				if(0<i){sql = sql + " or ";}
-				sql = sql + "  = ?";
-			}
-			sql = sql + ")\n";
-		}
-		if(null!= && 0<.size()){
-			SearchKick = true;
-			sql = sql + " and(";
-			for(int i=0;i<.size();i++){
-				if(0<i){sql = sql + " or ";}
-				sql = sql + "  = ?";
-			}
-			sql = sql + ")\n";
-		}
 		if(null!= && 0<.size()){
 			SearchKick = true;
 			sql = sql + " and(";
