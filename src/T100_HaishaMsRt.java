@@ -139,7 +139,7 @@ public class T100_HaishaMsRt{
 	static final int ColSearchDriverName 				= 32;
 	static final int ColSearchStatus 					= 33;
 	static final int ColSearchTaxFg 					= 34;
-	static final int ColSearchTaxRate 					= 25;
+	static final int ColSearchTaxRate 					= 35;
 	static final int ColSearchDeliPayMin 				= 36;
 	static final int ColSearchDeliPayMax 				= 37;
 	static final int ColSearchAddDeliPay01Min 		= 38;
@@ -548,6 +548,669 @@ public class T100_HaishaMsRt{
 			ArrayList<String> SearchMs_UpdateUser,
 			boolean AllSearch){
 		
+		Object[][] Definition = T100_OkuriHdRt.DefinitionRt();
+		for(int i=0;i<Definition.length;i++) {
+			switch((int)Definition[i][3]){
+				case ColSearchDeliWHCD:	
+					Definition[i][1]	= SearchDeliWHCD;
+					break;
+				case ColSearchDeliWHName:	
+					Definition[i][1]	= SearchDeliWHName;
+					break;
+				case ColSearchHaishaNo:	
+					Definition[i][1]	= SearchHaishaNo;
+					break;
+				case ColSearchPlanDateStr:	
+					Definition[i][1]	= SearchPlanDateStr;
+					break;
+				case ColSearchPlanDateEnd:	
+					Definition[i][1]	= SearchPlanDateStr;
+					break;
+				case ColSearchShipDateStr:	
+					Definition[i][1]	= SearchShipDateStr;
+					break;
+				case ColSearchShipDateEnd:	
+					Definition[i][1]	= SearchShipDateEnd;
+					break;
+				case ColSearchSPPlanDateStr:	
+					Definition[i][1]	= SearchSPPlanDateStr;
+					break;
+				case ColSearchSPPlanDateEnd:	
+					Definition[i][1]	= SearchSPPlanDateEnd;
+					break;
+				case ColSearchSPDateStr:	
+					Definition[i][1]	= SearchSPDateStr;
+					break;
+				case ColSearchSPDateEnd:	
+					Definition[i][1]	= SearchSPDateEnd;
+					break;
+				case ColSearchotalWeightMin:	
+					Definition[i][1]	= SearchotalWeightMin;
+					break;
+				case ColSearchotalWeightMax:	
+					Definition[i][1]	= SearchotalWeightMax;
+					break;
+				case ColSearchTotalSizeMin:	
+					Definition[i][1]	= SearchTotalSizeMin;
+					break;
+				case ColSearchTotalSizeMax:	
+					Definition[i][1]	= SearchTotalSizeMax;
+					break;
+				case ColSearchTotalQtyMin:	
+					Definition[i][1]	= SearchTotalQtyMin;
+					break;
+				case ColSearchTotalQtyMax:	
+					Definition[i][1]	= SearchTotalQtyMax;
+					break;
+				case ColSearchDeliveryTypeCd:	
+					Definition[i][1]	= SearchDeliveryTypeCd;
+					break;
+				case ColSearchDeliTypeName:	
+					Definition[i][1]	= SearchDeliTypeName;
+					break;
+				case ColSearchDeliveryTypeCd02:	
+					Definition[i][1]	= SearchDeliveryTypeCd02;
+					break;
+				case ColSearchDeliTypeName02:	
+					Definition[i][1]	= SearchDeliTypeName02;
+					break;
+				case ColSearchDeliveryTypeCd03:	
+					Definition[i][1]	= SearchDeliveryTypeCd03;
+					break;
+				case ColSearchDeliTypeName03:	
+					Definition[i][1]	= SearchDeliTypeName03;
+					break;
+				case ColSearchDeliveryTypeCd04:	
+					Definition[i][1]	= SearchDeliveryTypeCd04;
+					break;
+				case ColSearchDeliTypeName04:	
+					Definition[i][1]	= SearchDeliTypeName04;
+					break;
+				case ColSearchDeliveryTypeCd05:	
+					Definition[i][1]	= SearchDeliveryTypeCd05;
+					break;
+				case ColSearchDeliTypeName05:	
+					Definition[i][1]	= SearchDeliTypeName05;
+					break;
+				case ColSearchDeliCompCd:	
+					Definition[i][1]	= SearchDeliCompCd;
+					break;
+				case ColSearchDeliCompName:	
+					Definition[i][1]	= SearchDeliCompName;
+					break;
+				case ColSearchCarCd:	
+					Definition[i][1]	= SearchCarCd;
+					break;
+				case ColSearchCarName:	
+					Definition[i][1]	= SearchCarName;
+					break;
+				case ColSearchDriverCd:	
+					Definition[i][1]	= SearchDriverCd;
+					break;
+				case ColSearchDriverName:	
+					Definition[i][1]	= SearchDriverName;
+					break;
+				case ColSearchStatus:	
+					Definition[i][1]	= SearchStatus;
+					break;
+				case ColSearchTaxFg:	
+					Definition[i][1]	= SearchTaxFg;
+					break;
+				case ColSearchTaxRate:	
+					Definition[i][1]	= SearchTaxRate;
+					break;
+				case ColSearchDeliPayMin:	
+					Definition[i][1]	= SearchDeliPayMin;
+					break;
+				case ColSearchDeliPayMax:	
+					Definition[i][1]	= SearchDeliPayMax;
+					break;
+				case ColSearchAddDeliPay01Min:	
+					Definition[i][1]	= SearchAddDeliPay01Min;
+					break;
+				case ColSearchAddDeliPay01Max:	
+					Definition[i][1]	= SearchAddDeliPay01Max;
+					break;
+				case ColSearchAddDeliPay02Min:	
+					Definition[i][1]	= SearchAddDeliPay02Min;
+					break;
+				case ColSearchAddDeliPay02Max:	
+					Definition[i][1]	= SearchAddDeliPay02Max;
+					break;
+				case ColSearchAddDeliPay03Min:	
+					Definition[i][1]	= SearchAddDeliPay03Min;
+					break;
+				case ColSearchAddDeliPay03Max:	
+					Definition[i][1]	= SearchAddDeliPay03Max;
+					break;
+				case ColSearchHaighWayPay01Min:	
+					Definition[i][1]	= SearchHaighWayPay01Min;
+					break;
+				case ColSearchHaighWayPay01Max:	
+					Definition[i][1]	= SearchHaighWayPay01Max;
+					break;
+				case ColSearchHaighWayPay02Min:	
+					Definition[i][1]	= SearchHaighWayPay02Min;
+					break;
+				case ColSearchHaighWayPay02Max:	
+					Definition[i][1]	= SearchHaighWayPay02Max;
+					break;
+				case ColSearchConsumptionTaxMin:	
+					Definition[i][1]	= SearchConsumptionTaxMin;
+					break;
+				case ColSearchConsumptionTaxMax:	
+					Definition[i][1]	= SearchConsumptionTaxMax;
+					break;
+				case ColSearchWithOutTaxTotalMin:	
+					Definition[i][1]	= SearchWithOutTaxTotalMin;
+					break;
+				case ColSearchWithOutTaxTotalMax:	
+					Definition[i][1]	= SearchWithOutTaxTotalMax;
+					break;
+				case ColSearchTotalPayMin:	
+					Definition[i][1]	= SearchTotalPayMin;
+					break;
+				case ColSearchTotalPayMax:	
+					Definition[i][1]	= SearchTotalPayMax;
+					break;
+				case ColSearchPayFixFG:	
+					Definition[i][1]	= SearchPayFixFG;
+					break;
+				case ColSearchPayFixDateStr:	
+					Definition[i][1]	= SearchPayFixDateStr;
+					break;
+				case ColSearchPayFixDateEnd:	
+					Definition[i][1]	= SearchPayFixDateEnd;
+					break;
+				case ColSearchInvoiceStatus:	
+					Definition[i][1]	= SearchInvoiceStatus;
+					break;
+				case ColSearchChildrenFG:	
+					Definition[i][1]	= SearchChildrenFG;
+					break;
+				case ColSearchParentHaishaNo:	
+					Definition[i][1]	= SearchParentHaishaNo;
+					break;
+				case ColSearchMs_DeliWHCD:	
+					Definition[i][1]	= SearchMs_DeliWHCD;
+					break;
+				case ColSearchMs_HaishaNo:	
+					Definition[i][1]	= SearchMs_HaishaNo;
+					break;
+				case ColSearchMs_BinNoMin:	
+					Definition[i][1]	= SearchMs_BinNoMin;
+					break;
+				case ColSearchMs_BinNoMax:	
+					Definition[i][1]	= SearchMs_BinNoMax;
+					break;
+				case ColSearchMs_MsNoMin:	
+					Definition[i][1]	= SearchMs_MsNoMin;
+					break;
+				case ColSearchMs_MsNoMax:	
+					Definition[i][1]	= SearchMs_MsNoMax;
+					break;
+				case ColSearchMs_InvoiceWHCD:	
+					Definition[i][1]	= SearchMs_InvoiceWHCD;
+					break;
+				case ColSearchMs_InvoiceWHName:	
+					Definition[i][1]	= SearchMs_InvoiceWHName;
+					break;
+				case ColSearchMs_cl_cd:	
+					Definition[i][1]	= SearchMs_cl_cd;
+					break;
+				case ColSearchMs_OkuriNo:	
+					Definition[i][1]	= SearchMs_OkuriNo;
+					break;
+				case ColSearchNiokuriCd:	
+					Definition[i][1]	= SearchNiokuriCd;
+					break;
+				case ColSearchNiokuriDepartmentCd:	
+					Definition[i][1]	= SearchNiokuriDepartmentCd;
+					break;
+				case ColSearchNiokuriName:	
+					Definition[i][1]	= SearchNiokuriName;
+					break;
+				case ColSearchNiokuriPost:	
+					Definition[i][1]	= SearchNiokuriPost;
+					break;
+				case ColSearchNiokuriAdd:	
+					Definition[i][1]	= SearchNiokuriAdd;
+					break;
+				case ColSearchNioKuriTel:	
+					Definition[i][1]	= SearchNioKuriTel;
+					break;
+				case ColSearchNioKuriFax:	
+					Definition[i][1]	= SearchNioKuriFax;
+					break;
+				case ColSearchNioKuriMail:	
+					Definition[i][1]	= SearchNioKuriMail;
+					break;
+				case ColSearchNiokuriMunicCd:	
+					Definition[i][1]	= SearchNiokuriMunicCd;
+					break;
+				case ColSearchDeliCd:	
+					Definition[i][1]	= SearchDeliCd;
+					break;
+				case ColSearchClDeliCd:	
+					Definition[i][1]	= SearchClDeliCd;
+					break;
+				case ColSearchDeliDepartmentCd:	
+					Definition[i][1]	= SearchDeliDepartmentCd;
+					break;
+				case ColSearchDeliName:	
+					Definition[i][1]	= SearchDeliName;
+					break;
+				case ColSearchDeliPost:	
+					Definition[i][1]	= SearchDeliPost;
+					break;
+				case ColSearchDeliAdd:	
+					Definition[i][1]	= SearchDeliAdd;
+					break;
+				case ColSearchDeliTel:	
+					Definition[i][1]	= SearchDeliTel;
+					break;
+				case ColSearchDeliFax:	
+					Definition[i][1]	= SearchDeliFax;
+					break;
+				case ColSearchDeliMail:	
+					Definition[i][1]	= SearchDeliMail;
+					break;
+				case ColSearchDeliMunicCd:	
+					Definition[i][1]	= SearchDeliMunicCd;
+					break;
+				case ColSearchMs_Status:	
+					Definition[i][1]	= SearchMs_Status;
+					break;
+				case ColSearchMs_FG01:	
+					Definition[i][1]	= SearchMs_FG01;
+					break;
+				case ColSearchMs_FG02:	
+					Definition[i][1]	= SearchMs_FG02;
+					break;
+				case ColSearchMs_FG03:	
+					Definition[i][1]	= SearchMs_FG03;
+					break;
+				case ColSearchMs_FG04:	
+					Definition[i][1]	= SearchMs_FG04;
+					break;
+				case ColSearchMs_FG05:	
+					Definition[i][1]	= SearchMs_FG05;
+					break;
+				case ColSearchMs_Com:	
+					Definition[i][1]	= SearchMs_Com;
+					break;
+				case ColSearchMs_Com01:	
+					Definition[i][1]	= SearchMs_Com01;
+					break;
+				case ColSearchMs_Com02:	
+					Definition[i][1]	= SearchMs_Com02;
+					break;
+				case ColSearchMs_Com03:	
+					Definition[i][1]	= SearchMs_Com03;
+					break;
+				case ColSearchMs_Com04:	
+					Definition[i][1]	= SearchMs_Com04;
+					break;
+				case ColSearchMs_Com05:	
+					Definition[i][1]	= SearchMs_Com05;
+					break;
+				case ColSearchMs_EntryDateStr:	
+					Definition[i][1]	= SearchMs_EntryDateStr;
+					break;
+				case ColSearchMs_EntryDateEnd:	
+					Definition[i][1]	= SearchMs_EntryDateEnd;
+					break;
+				case ColSearchMs_UpdateDateStr:	
+					Definition[i][1]	= SearchMs_UpdateDateStr;
+					break;
+				case ColSearchMs_UpdateDateEnd:	
+					Definition[i][1]	= SearchMs_UpdateDateEnd;
+					break;
+				case ColSearchMs_EntryUser:	
+					Definition[i][1]	= SearchMs_EntryUser;
+					break;
+				case ColSearchMs_UpdateUser:	
+					Definition[i][1]	= SearchMs_UpdateUser;
+					break;
+				default:
+						break;			
+			};
+		}
+		/*
+		日付系検索最小は念のため00:00:00扱い
+		日付系検索項目最大は一日進めて00:00:00扱い
+		検索条件の重複除去
+		*/
+		Definition	= B100_ArraySearchControl.SearchDefinitionControl(Definition);
+		
+		for(int i=0;i<Definition.length;i++) {
+			switch((int)Definition[i][3]){
+				case ColSearchDeliWHCD:	
+					SearchDeliWHCD = (ArrayList<String>)Definition[i][1];
+					break;
+				case ColSearchDeliWHName:	
+					SearchDeliWHName = (ArrayList<String>)Definition[i][1];
+					break;
+				case ColSearchHaishaNo:	
+					SearchHaishaNo = (ArrayList<String>)Definition[i][1];
+					break;
+				case ColSearchPlanDateStr:	
+					SearchPlanDateStr = (ArrayList<String>)Definition[i][1];
+					break;
+				case ColSearchPlanDateEnd:	
+					SearchPlanDateStr = (ArrayList<String>)Definition[i][1];
+					break;
+				case ColSearchShipDateStr:	
+					SearchShipDateStr = (ArrayList<String>)Definition[i][1];
+					break;
+				case ColSearchShipDateEnd:	
+					SearchShipDateEnd = (ArrayList<String>)Definition[i][1];
+					break;
+				case ColSearchSPPlanDateStr:	
+					SearchSPPlanDateStr = (ArrayList<String>)Definition[i][1];
+					break;
+				case ColSearchSPPlanDateEnd:	
+					SearchSPPlanDateEnd = (ArrayList<String>)Definition[i][1];
+					break;
+				case ColSearchSPDateStr:	
+					SearchSPDateStr = (ArrayList<String>)Definition[i][1];
+					break;
+				case ColSearchSPDateEnd:	
+					SearchSPDateEnd = (ArrayList<String>)Definition[i][1];
+					break;
+				case ColSearchotalWeightMin:	
+					SearchotalWeightMin = (ArrayList<Float>)Definition[i][1];
+					break;
+				case ColSearchotalWeightMax:	
+					SearchotalWeightMax = (ArrayList<Float>)Definition[i][1];
+					break;
+				case ColSearchTotalSizeMin:	
+					SearchTotalSizeMin = (ArrayList<Float>)Definition[i][1];
+					break;
+				case ColSearchTotalSizeMax:	
+					SearchTotalSizeMax = (ArrayList<Float>)Definition[i][1];
+					break;
+				case ColSearchTotalQtyMin:	
+					SearchTotalQtyMin = (ArrayList<Integer>)Definition[i][1];
+					break;
+				case ColSearchTotalQtyMax:	
+					SearchTotalQtyMax = (ArrayList<Integer>)Definition[i][1];
+					break;
+				case ColSearchDeliveryTypeCd:	
+					SearchDeliveryTypeCd = (ArrayList<String>)Definition[i][1];
+					break;
+				case ColSearchDeliTypeName:	
+					SearchDeliTypeName = (ArrayList<String>)Definition[i][1];
+					break;
+				case ColSearchDeliveryTypeCd02:	
+					SearchDeliveryTypeCd02 = (ArrayList<String>)Definition[i][1];
+					break;
+				case ColSearchDeliTypeName02:	
+					SearchDeliTypeName02 = (ArrayList<String>)Definition[i][1];
+					break;
+				case ColSearchDeliveryTypeCd03:	
+					SearchDeliveryTypeCd03 = (ArrayList<String>)Definition[i][1];
+					break;
+				case ColSearchDeliTypeName03:	
+					SearchDeliTypeName03 = (ArrayList<String>)Definition[i][1];
+					break;
+				case ColSearchDeliveryTypeCd04:	
+					SearchDeliveryTypeCd04 = (ArrayList<String>)Definition[i][1];
+					break;
+				case ColSearchDeliTypeName04:	
+					SearchDeliTypeName04 = (ArrayList<String>)Definition[i][1];
+					break;
+				case ColSearchDeliveryTypeCd05:	
+					SearchDeliveryTypeCd05 = (ArrayList<String>)Definition[i][1];
+					break;
+				case ColSearchDeliTypeName05:	
+					SearchDeliTypeName05 = (ArrayList<String>)Definition[i][1];
+					break;
+				case ColSearchDeliCompCd:	
+					SearchDeliCompCd = (ArrayList<String>)Definition[i][1];
+					break;
+				case ColSearchDeliCompName:	
+					SearchDeliCompName = (ArrayList<String>)Definition[i][1];
+					break;
+				case ColSearchCarCd:	
+					SearchCarCd = (ArrayList<String>)Definition[i][1];
+					break;
+				case ColSearchCarName:	
+					SearchCarName = (ArrayList<String>)Definition[i][1];
+					break;
+				case ColSearchDriverCd:	
+					SearchDriverCd = (ArrayList<String>)Definition[i][1];
+					break;
+				case ColSearchDriverName:	
+					SearchDriverName = (ArrayList<String>)Definition[i][1];
+					break;
+				case ColSearchStatus:	
+					SearchStatus = (ArrayList<Integer>)Definition[i][1];
+					break;
+				case ColSearchTaxFg:	
+					SearchTaxFg = (ArrayList<Integer>)Definition[i][1];
+					break;
+				case ColSearchTaxRate:	
+					SearchTaxRate = (ArrayList<Integer>)Definition[i][1];
+					break;
+				case ColSearchDeliPayMin:	
+					SearchDeliPayMin = (ArrayList<Integer>)Definition[i][1];
+					break;
+				case ColSearchDeliPayMax:	
+					SearchDeliPayMax = (ArrayList<Integer>)Definition[i][1];
+					break;
+				case ColSearchAddDeliPay01Min:	
+					SearchAddDeliPay01Min = (ArrayList<Integer>)Definition[i][1];
+					break;
+				case ColSearchAddDeliPay01Max:	
+					SearchAddDeliPay01Max = (ArrayList<Integer>)Definition[i][1];
+					break;
+				case ColSearchAddDeliPay02Min:	
+					SearchAddDeliPay02Min = (ArrayList<Integer>)Definition[i][1];
+					break;
+				case ColSearchAddDeliPay02Max:	
+					SearchAddDeliPay02Max = (ArrayList<Integer>)Definition[i][1];
+					break;
+				case ColSearchAddDeliPay03Min:	
+					SearchAddDeliPay03Min = (ArrayList<Integer>)Definition[i][1];
+					break;
+				case ColSearchAddDeliPay03Max:	
+					SearchAddDeliPay03Max = (ArrayList<Integer>)Definition[i][1];
+					break;
+				case ColSearchHaighWayPay01Min:	
+					SearchHaighWayPay01Min = (ArrayList<Integer>)Definition[i][1];
+					break;
+				case ColSearchHaighWayPay01Max:	
+					SearchHaighWayPay01Max = (ArrayList<Integer>)Definition[i][1];
+					break;
+				case ColSearchHaighWayPay02Min:	
+					SearchHaighWayPay02Min = (ArrayList<Integer>)Definition[i][1];
+					break;
+				case ColSearchHaighWayPay02Max:	
+					SearchHaighWayPay02Max = (ArrayList<Integer>)Definition[i][1];
+					break;
+				case ColSearchConsumptionTaxMin:	
+					SearchConsumptionTaxMin = (ArrayList<Integer>)Definition[i][1];
+					break;
+				case ColSearchConsumptionTaxMax:	
+					SearchConsumptionTaxMax = (ArrayList<Integer>)Definition[i][1];
+					break;
+				case ColSearchWithOutTaxTotalMin:	
+					SearchWithOutTaxTotalMin = (ArrayList<Integer>)Definition[i][1];
+					break;
+				case ColSearchWithOutTaxTotalMax:	
+					SearchWithOutTaxTotalMax = (ArrayList<Integer>)Definition[i][1];
+					break;
+				case ColSearchTotalPayMin:	
+					SearchTotalPayMin = (ArrayList<Integer>)Definition[i][1];
+					break;
+				case ColSearchTotalPayMax:	
+					SearchTotalPayMax = (ArrayList<Integer>)Definition[i][1];
+					break;
+				case ColSearchPayFixFG:	
+					SearchPayFixFG = (ArrayList<Integer>)Definition[i][1];
+					break;
+				case ColSearchPayFixDateStr:	
+					SearchPayFixDateStr = (ArrayList<String>)Definition[i][1];
+					break;
+				case ColSearchPayFixDateEnd:	
+					SearchPayFixDateEnd = (ArrayList<String>)Definition[i][1];
+					break;
+				case ColSearchInvoiceStatus:	
+					SearchInvoiceStatus = (ArrayList<Integer>)Definition[i][1];
+					break;
+				case ColSearchChildrenFG:	
+					SearchChildrenFG = (ArrayList<Integer>)Definition[i][1];
+					break;
+				case ColSearchParentHaishaNo:	
+					SearchParentHaishaNo = (ArrayList<String>)Definition[i][1];
+					break;
+				case ColSearchMs_DeliWHCD:	
+					SearchMs_DeliWHCD = (ArrayList<String>)Definition[i][1];
+					break;
+				case ColSearchMs_HaishaNo:	
+					SearchMs_HaishaNo = (ArrayList<String>)Definition[i][1];
+					break;
+				case ColSearchMs_BinNoMin:	
+					SearchMs_BinNoMin = (ArrayList<Integer>)Definition[i][1];
+					break;
+				case ColSearchMs_BinNoMax:	
+					SearchMs_BinNoMax = (ArrayList<Integer>)Definition[i][1];
+					break;
+				case ColSearchMs_MsNoMin:	
+					SearchMs_MsNoMin = (ArrayList<Integer>)Definition[i][1];
+					break;
+				case ColSearchMs_MsNoMax:	
+					SearchMs_MsNoMax = (ArrayList<Integer>)Definition[i][1];
+					break;
+				case ColSearchMs_InvoiceWHCD:	
+					SearchMs_InvoiceWHCD = (ArrayList<String>)Definition[i][1];
+					break;
+				case ColSearchMs_InvoiceWHName:	
+					SearchMs_InvoiceWHName = (ArrayList<String>)Definition[i][1];
+					break;
+				case ColSearchMs_cl_cd:	
+					SearchMs_cl_cd = (ArrayList<String>)Definition[i][1];
+					break;
+				case ColSearchMs_OkuriNo:	
+					SearchMs_OkuriNo = (ArrayList<String>)Definition[i][1];
+					break;
+				case ColSearchNiokuriCd:	
+					SearchNiokuriCd = (ArrayList<String>)Definition[i][1];
+					break;
+				case ColSearchNiokuriDepartmentCd:	
+					SearchNiokuriDepartmentCd = (ArrayList<String>)Definition[i][1];
+					break;
+				case ColSearchNiokuriName:	
+					SearchNiokuriName = (ArrayList<String>)Definition[i][1];
+					break;
+				case ColSearchNiokuriPost:	
+					SearchNiokuriPost = (ArrayList<String>)Definition[i][1];
+					break;
+				case ColSearchNiokuriAdd:	
+					SearchNiokuriAdd = (ArrayList<String>)Definition[i][1];
+					break;
+				case ColSearchNioKuriTel:	
+					SearchNioKuriTel = (ArrayList<String>)Definition[i][1];
+					break;
+				case ColSearchNioKuriFax:	
+					SearchNioKuriFax = (ArrayList<String>)Definition[i][1];
+					break;
+				case ColSearchNioKuriMail:	
+					SearchNioKuriMail = (ArrayList<String>)Definition[i][1];
+					break;
+				case ColSearchNiokuriMunicCd:	
+					SearchNiokuriMunicCd = (ArrayList<String>)Definition[i][1];
+					break;
+				case ColSearchDeliCd:	
+					SearchDeliCd = (ArrayList<String>)Definition[i][1];
+					break;
+				case ColSearchClDeliCd:	
+					SearchClDeliCd = (ArrayList<String>)Definition[i][1];
+					break;
+				case ColSearchDeliDepartmentCd:	
+					SearchDeliDepartmentCd = (ArrayList<String>)Definition[i][1];
+					break;
+				case ColSearchDeliName:	
+					SearchDeliName = (ArrayList<String>)Definition[i][1];
+					break;
+				case ColSearchDeliPost:	
+					SearchDeliPost = (ArrayList<String>)Definition[i][1];
+					break;
+				case ColSearchDeliAdd:	
+					SearchDeliAdd = (ArrayList<String>)Definition[i][1];
+					break;
+				case ColSearchDeliTel:	
+					SearchDeliTel = (ArrayList<String>)Definition[i][1];
+					break;
+				case ColSearchDeliFax:	
+					SearchDeliFax = (ArrayList<String>)Definition[i][1];
+					break;
+				case ColSearchDeliMail:	
+					SearchDeliMail = (ArrayList<String>)Definition[i][1];
+					break;
+				case ColSearchDeliMunicCd:	
+					SearchDeliMunicCd = (ArrayList<String>)Definition[i][1];
+					break;
+				case ColSearchMs_Status:	
+					SearchMs_Status = (ArrayList<Integer>)Definition[i][1];
+					break;
+				case ColSearchMs_FG01:	
+					SearchMs_FG01 = (ArrayList<Integer>)Definition[i][1];
+					break;
+				case ColSearchMs_FG02:	
+					SearchMs_FG02 = (ArrayList<Integer>)Definition[i][1];
+					break;
+				case ColSearchMs_FG03:	
+					SearchMs_FG03 = (ArrayList<Integer>)Definition[i][1];
+					break;
+				case ColSearchMs_FG04:	
+					SearchMs_FG04 = (ArrayList<Integer>)Definition[i][1];
+					break;
+				case ColSearchMs_FG05:	
+					SearchMs_FG05 = (ArrayList<Integer>)Definition[i][1];
+					break;
+				case ColSearchMs_Com:	
+					SearchMs_Com = (ArrayList<String>)Definition[i][1];
+					break;
+				case ColSearchMs_Com01:	
+					SearchMs_Com01 = (ArrayList<String>)Definition[i][1];
+					break;
+				case ColSearchMs_Com02:	
+					SearchMs_Com02 = (ArrayList<String>)Definition[i][1];
+					break;
+				case ColSearchMs_Com03:	
+					SearchMs_Com03 = (ArrayList<String>)Definition[i][1];
+					break;
+				case ColSearchMs_Com04:	
+					SearchMs_Com04 = (ArrayList<String>)Definition[i][1];
+					break;
+				case ColSearchMs_Com05:	
+					SearchMs_Com05 = (ArrayList<String>)Definition[i][1];
+					break;
+				case ColSearchMs_EntryDateStr:	
+					SearchMs_EntryDateStr = (ArrayList<String>)Definition[i][1];
+					break;
+				case ColSearchMs_EntryDateEnd:	
+					SearchMs_EntryDateEnd = (ArrayList<String>)Definition[i][1];
+					break;
+				case ColSearchMs_UpdateDateStr:	
+					SearchMs_UpdateDateStr = (ArrayList<String>)Definition[i][1];
+					break;
+				case ColSearchMs_UpdateDateEnd:	
+					SearchMs_UpdateDateEnd = (ArrayList<String>)Definition[i][1];
+					break;
+				case ColSearchMs_EntryUser:	
+					SearchMs_EntryUser = (ArrayList<String>)Definition[i][1];
+					break;
+				case ColSearchMs_UpdateUser:	
+					SearchMs_UpdateUser = (ArrayList<String>)Definition[i][1];
+					break;
+				default:
+						break;
+			};
+		}
+		
 		Object[][] Rt = HaishaMsRtMain(SearchDeliWHCD,
 				SearchDeliWHName,
 				SearchHaishaNo,
@@ -770,6 +1433,9 @@ public class T100_HaishaMsRt{
 			boolean AllSearch){
 		Object[][] Rt = new Object[0][RtHaishaMsRt().length];
 		
+		boolean SearchKick = false;
+		if(AllSearch) {SearchKick = true;}
+		
 		String sql = "select "
 				//ヘッダ由来
 				+" KT020_HAISHA_HD.DeliWHCD) 			as DeliWHCD ,\n"			//配達倉庫CD
@@ -907,8 +1573,6 @@ public class T100_HaishaMsRt{
 				+" and KT020_HAISHA_HD.DriverCd   = KM0020_USERMST.UserCd"
 				+")\n"
 				
-				
-				
 				//配車明細とleft outer Join
 				+ " left outer join "+A00000_Main.MySqlDefaultSchemaNYANKO+".KM0010_WHMST as IWH"
 				+ " on(KT021_HAISHA_MS.InvoiceWHCD = "+"IWH.WHCD)\n"
@@ -921,8 +1585,934 @@ public class T100_HaishaMsRt{
 				
 				+ " where 1=1 \n";
 		
+		if(null!=SearchDeliWHCD && 0<SearchDeliWHCD.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<SearchDeliWHCD.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + " KT020_HAISHA_HD.DeliWHCD = ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!=SearchDeliWHName && 0<SearchDeliWHName.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<SearchDeliWHName.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + " DWH.WHName like ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!=SearchHaishaNo && 0<SearchHaishaNo.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<SearchHaishaNo.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + " KT020_HAISHA_HD.HaishaNo = ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!=SearchPlanDateStr && 0<SearchPlanDateStr.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<SearchPlanDateStr.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + " KT020_HAISHA_HD.PlanDate >= ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!=SearchPlanDateEnd && 0<SearchPlanDateEnd.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<SearchPlanDateEnd.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + " KT020_HAISHA_HD.PlanDate < ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!=SearchShipDateStr && 0<SearchShipDateStr.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<SearchShipDateStr.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + " KT020_HAISHA_HD.ShipDate >= ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!=SearchShipDateEnd && 0<SearchShipDateEnd.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<SearchShipDateEnd.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + " KT020_HAISHA_HD.ShipDate < ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!=SearchSPPlanDateStr && 0<SearchSPPlanDateStr.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<SearchSPPlanDateStr.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + " KT020_HAISHA_HD.SPPlanDate >= ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!=SearchSPPlanDateEnd && 0<SearchSPPlanDateEnd.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<SearchSPPlanDateEnd.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + " KT020_HAISHA_HD.SPPlanDate < ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!=SearchSPDateStr && 0<SearchSPDateStr.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<SearchSPDateStr.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + " KT020_HAISHA_HD.SPDate >= ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!=SearchSPDateEnd && 0<SearchSPDateEnd.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<SearchSPDateEnd.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + " KT020_HAISHA_HD.SPDate < ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!=SearchotalWeightMin && 0<SearchotalWeightMin.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<SearchotalWeightMin.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + " KT020_HAISHA_HD.TotalWeight >= ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!=SearchotalWeightMax && 0<SearchotalWeightMax.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<SearchotalWeightMax.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + " KT020_HAISHA_HD.TotalWeight <= ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!=SearchTotalSizeMin && 0<SearchTotalSizeMin.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<SearchTotalSizeMin.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + " KT020_HAISHA_HD.TotalSize >= ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!=SearchTotalSizeMax && 0<SearchTotalSizeMax.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<SearchTotalSizeMax.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + " KT020_HAISHA_HD.TotalSize <= ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!=SearchTotalQtyMin && 0<SearchTotalQtyMin.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<SearchTotalQtyMin.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + " KT020_HAISHA_HD.TotalQty) >= ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!=SearchTotalQtyMax && 0<SearchTotalQtyMax.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<SearchTotalQtyMax.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + " KT020_HAISHA_HD.TotalQty) <= ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!=SearchDeliveryTypeCd && 0<SearchDeliveryTypeCd.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<SearchDeliveryTypeCd.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + " KT020_HAISHA_HD.DeliveryTypeCd = ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!=SearchDeliTypeName && 0<SearchDeliTypeName.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<SearchDeliTypeName.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + " KT020_HAISHA_HD.DeliTypeName like ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!=SearchDeliveryTypeCd02 && 0<SearchDeliveryTypeCd02.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<SearchDeliveryTypeCd02.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + " KT020_HAISHA_HD.DeliveryTypeCd02 = ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!=SearchDeliTypeName02 && 0<SearchDeliTypeName02.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<SearchDeliTypeName02.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + " KT020_HAISHA_HD.DeliTypeName02 like ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!=SearchDeliveryTypeCd03 && 0<SearchDeliveryTypeCd03.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<SearchDeliveryTypeCd03.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + " KT020_HAISHA_HD.DeliveryTypeCd03 = ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!=SearchDeliTypeName03 && 0<SearchDeliTypeName03.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<SearchDeliTypeName03.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + " KT020_HAISHA_HD.DeliTypeName03 like ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!=SearchDeliveryTypeCd04 && 0<SearchDeliveryTypeCd04.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<SearchDeliveryTypeCd04.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + " KT020_HAISHA_HD.DeliveryTypeCd04 = ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!=SearchDeliTypeName04 && 0<SearchDeliTypeName04.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<SearchDeliTypeName04.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + " KT020_HAISHA_HD.DeliTypeName04 like ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!=SearchDeliveryTypeCd05 && 0<SearchDeliveryTypeCd05.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<SearchDeliveryTypeCd05.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + " KT020_HAISHA_HD.DeliveryTypeCd05 = ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!=SearchDeliTypeName05 && 0<SearchDeliTypeName05.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<SearchDeliTypeName05.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + " KT020_HAISHA_HD.DeliTypeName05 like ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!=SearchDeliCompCd && 0<SearchDeliCompCd.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<SearchDeliCompCd.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + " KT020_HAISHA_HD.DeliCompCd = ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!=SearchDeliCompName && 0<SearchDeliCompName.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<SearchDeliCompName.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + " KT020_HAISHA_HD.DeliCompName like ?";
+				sql = sql + " or KM0070_SHIPPINGCOMPANYMST.ShippingCompanyName01 like ?";
+				sql = sql + " or KM0070_SHIPPINGCOMPANYMST.ShippingCompanyName02 like ?";
+				sql = sql + " or KM0070_SHIPPINGCOMPANYMST.ShippingCompanyName03 like ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!=SearchCarCd && 0<SearchCarCd.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<SearchCarCd.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + " KT020_HAISHA_HD.CarCd = ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!=SearchCarName && 0<SearchCarName.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<SearchCarName.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + " KT020_HAISHA_HD.CarName like ?";
+				sql = sql + " or KM0071_CARMST.CarName01 like ?";
+				sql = sql + " or KM0071_CARMST.CarName02 like ?";
+				sql = sql + " or KM0071_CARMST.CarName03 like ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!=SearchDriverCd && 0<SearchDriverCd.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<SearchDriverCd.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + " KT020_HAISHA_HD.DriverCd = ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!=SearchDriverName && 0<SearchDriverName.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<SearchDriverName.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + " KT020_HAISHA_HD.DriverName like ?";
+				sql = sql + " or KM0020_USERMST.UserName01 like ?";
+				sql = sql + " or KM0020_USERMST.UserName02 like ?";
+				sql = sql + " or KM0020_USERMST.UserName03 like ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!=SearchStatus && 0<SearchStatus.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<SearchStatus.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + " KT020_HAISHA_HD.Status = ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!=SearchTaxFg && 0<SearchTaxFg.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<SearchTaxFg.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + " KT020_HAISHA_HD.TaxFg = ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!=SearchTaxRate && 0<SearchTaxRate.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<SearchTaxRate.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + " KT020_HAISHA_HD.TaxRate = ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!=SearchDeliPayMin && 0<SearchDeliPayMin.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<SearchDeliPayMin.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + " KT020_HAISHA_HD.DeliPay >= ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!=SearchDeliPayMax && 0<SearchDeliPayMax.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<SearchDeliPayMax.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + " KT020_HAISHA_HD.DeliPay <= ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!=SearchAddDeliPay01Min && 0<SearchAddDeliPay01Min.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<SearchAddDeliPay01Min.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + " KT020_HAISHA_HD.AddDeliPay01 >= ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!=SearchAddDeliPay01Max && 0<SearchAddDeliPay01Max.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<SearchAddDeliPay01Max.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + " KT020_HAISHA_HD.AddDeliPay01 <= ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!=SearchAddDeliPay02Min && 0<SearchAddDeliPay02Min.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<SearchAddDeliPay02Min.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + " KT020_HAISHA_HD.AddDeliPay02 >= ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!=SearchAddDeliPay02Max && 0<SearchAddDeliPay02Max.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<SearchAddDeliPay02Max.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + " KT020_HAISHA_HD.AddDeliPay02 <= ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!=SearchAddDeliPay03Min && 0<SearchAddDeliPay03Min.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<SearchAddDeliPay03Min.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + " KT020_HAISHA_HD.AddDeliPay03 >= ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!=SearchAddDeliPay03Max && 0<SearchAddDeliPay03Max.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<SearchAddDeliPay03Max.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + " KT020_HAISHA_HD.AddDeliPay03 <= ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!=SearchHaighWayPay01Min && 0<SearchHaighWayPay01Min.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<SearchHaighWayPay01Min.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + " KT020_HAISHA_HD.HaighWayPay01 >= ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!=SearchHaighWayPay01Max && 0<SearchHaighWayPay01Max.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<SearchHaighWayPay01Max.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + " KT020_HAISHA_HD.HaighWayPay01 <= ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!=SearchHaighWayPay02Min && 0<SearchHaighWayPay02Min.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<SearchHaighWayPay02Min.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + " KT020_HAISHA_HD.HaighWayPay02 >= ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!=SearchHaighWayPay02Max && 0<SearchHaighWayPay02Max.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<SearchHaighWayPay02Max.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + " KT020_HAISHA_HD.HaighWayPay02 <= ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!=SearchConsumptionTaxMin && 0<SearchConsumptionTaxMin.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<SearchConsumptionTaxMin.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + " KT020_HAISHA_HD.ConsumptionTax >= ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!=SearchConsumptionTaxMax && 0<SearchConsumptionTaxMax.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<SearchConsumptionTaxMax.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + " KT020_HAISHA_HD.ConsumptionTax <= ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!=SearchWithOutTaxTotalMin && 0<SearchWithOutTaxTotalMin.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<SearchWithOutTaxTotalMin.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + " KT020_HAISHA_HD.WithOutTaxTotal >= ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!=SearchWithOutTaxTotalMax && 0<SearchWithOutTaxTotalMax.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<SearchWithOutTaxTotalMax.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + " KT020_HAISHA_HD.WithOutTaxTotal <= ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!=SearchTotalPayMin && 0<SearchTotalPayMin.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<SearchTotalPayMin.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + " KT020_HAISHA_HD.TotalPay >= ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!=SearchTotalPayMax && 0<SearchTotalPayMax.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<SearchTotalPayMax.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + " KT020_HAISHA_HD.TotalPay <= ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!=SearchPayFixFG && 0<SearchPayFixFG.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<SearchPayFixFG.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + " KT020_HAISHA_HD.PayFixFG = ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!=SearchPayFixDateStr && 0<SearchPayFixDateStr.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<SearchPayFixDateStr.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + " KT020_HAISHA_HD.PayFixDate >= ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!=SearchPayFixDateEnd && 0<SearchPayFixDateEnd.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<SearchPayFixDateEnd.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + " KT020_HAISHA_HD.PayFixDate < ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!=SearchInvoiceStatus && 0<SearchInvoiceStatus.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<SearchInvoiceStatus.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + " KT020_HAISHA_HD.InvoiceStatus = ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!=SearchChildrenFG && 0<SearchChildrenFG.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<SearchChildrenFG.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + " KT020_HAISHA_HD.ChildrenFG = ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!=SearchParentHaishaNo && 0<SearchParentHaishaNo.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<SearchParentHaishaNo.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + " KT020_HAISHA_HD.ParentHaishaNo = ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!=SearchMs_DeliWHCD && 0<SearchMs_DeliWHCD.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<SearchMs_DeliWHCD.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + " KT021_HAISHA_MS.DeliWHCD = ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!=SearchMs_HaishaNo && 0<SearchMs_HaishaNo.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<SearchMs_HaishaNo.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + " KT021_HAISHA_MS.HaishaNo = ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!=SearchMs_BinNoMin && 0<SearchMs_BinNoMin.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<SearchMs_BinNoMin.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + " KT021_HAISHA_MS.BinNo >= ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!=SearchMs_BinNoMax && 0<SearchMs_BinNoMax.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<SearchMs_BinNoMax.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + " KT021_HAISHA_MS.BinNo <= ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!=SearchMs_MsNoMin && 0<SearchMs_MsNoMin.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<SearchMs_MsNoMin.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + " KT021_HAISHA_MS.MsNo >= ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!=SearchMs_MsNoMax && 0<SearchMs_MsNoMax.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<SearchMs_MsNoMax.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + " KT021_HAISHA_MS.MsNo <= ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!=SearchMs_InvoiceWHCD && 0<SearchMs_InvoiceWHCD.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<SearchMs_InvoiceWHCD.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + " KT021_HAISHA_MS.InvoiceWHCD = ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!=SearchMs_InvoiceWHName && 0<SearchMs_InvoiceWHName.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<SearchMs_InvoiceWHName.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + " IWH.WHName like ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!=SearchMs_cl_cd && 0<SearchMs_cl_cd.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<SearchMs_cl_cd.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + " KT021_HAISHA_MS.cl_cd = ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!=SearchMs_OkuriNo && 0<SearchMs_OkuriNo.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<SearchMs_OkuriNo.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + " KT021_HAISHA_MS.OkuriNo = ?";
+			}
+			sql = sql + ")\n";
+		}
+		
+		/*	
+		ArrayList<String> SearchNiokuriCd,
+		ArrayList<String> SearchNiokuriDepartmentCd,
+ 		ArrayList<String> SearchNiokuriName,
+		ArrayList<String> SearchNiokuriPost,
+		ArrayList<String> SearchNiokuriAdd,
+		ArrayList<String> SearchNioKuriTel,
+		ArrayList<String> SearchNioKuriFax,
+		ArrayList<String> SearchNioKuriMail,
+		ArrayList<String> SearchNiokuriMunicCd,
+		ArrayList<String> SearchDeliCd,
+		ArrayList<String> SearchClDeliCd,
+		ArrayList<String> SearchDeliDepartmentCd,
+		ArrayList<String> SearchDeliName,
+		ArrayList<String> SearchDeliPost,
+		ArrayList<String> SearchDeliAdd,
+		ArrayList<String> SearchDeliTel,
+		ArrayList<String> SearchDeliFax,
+		ArrayList<String> SearchDeliMail,
+		ArrayList<String> SearchDeliMunicCd,
+		ArrayList<Integer> SearchMs_Status,
+		ArrayList<Integer> SearchMs_FG01,
+		ArrayList<Integer> SearchMs_FG02,
+		ArrayList<Integer> SearchMs_FG03,
+		ArrayList<Integer> SearchMs_FG04,
+		ArrayList<Integer> SearchMs_FG05,
+		ArrayList<String> SearchMs_Com,
+		ArrayList<String> SearchMs_Com01,
+		ArrayList<String> SearchMs_Com02,
+		ArrayList<String> SearchMs_Com03,
+		ArrayList<String> SearchMs_Com04,
+		ArrayList<String> SearchMs_Com05,
+		ArrayList<String> SearchMs_EntryDateStr,
+		ArrayList<String> SearchMs_EntryDateEnd,
+		ArrayList<String> SearchMs_UpdateDateStr,
+		ArrayList<String> SearchMs_UpdateDateEnd,
+		ArrayList<String> SearchMs_EntryUser,
+		ArrayList<String> SearchMs_UpdateUser,
 		
 		
+		
+		
+		if(null!= && 0<.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + "  = ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!= && 0<.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + "  = ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!= && 0<.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + "  = ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!= && 0<.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + "  = ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!= && 0<.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + "  = ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!= && 0<.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + "  = ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!= && 0<.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + "  = ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!= && 0<.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + "  = ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!= && 0<.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + "  = ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!= && 0<.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + "  = ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!= && 0<.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + "  = ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!= && 0<.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + "  = ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!= && 0<.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + "  = ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!= && 0<.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + "  = ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!= && 0<.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + "  = ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!= && 0<.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + "  = ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!= && 0<.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + "  = ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!= && 0<.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + "  = ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!= && 0<.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + "  = ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!= && 0<.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + "  = ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!= && 0<.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + "  = ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!= && 0<.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + "  = ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!= && 0<.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + "  = ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!= && 0<.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + "  = ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!= && 0<.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + "  = ?";
+			}
+			sql = sql + ")\n";
+		}
+		if(null!= && 0<.size()){
+			SearchKick = true;
+			sql = sql + " and(";
+			for(int i=0;i<.size();i++){
+				if(0<i){sql = sql + " or ";}
+				sql = sql + "  = ?";
+			}
+			sql = sql + ")\n";
+		}
+		
+		
+		*/
+		
+		
+		
+		
+		
+		
+		sql = sql + "order by KT020_HAISHA_HD.PlanDate,KT020_HAISHA_HD.DeliWHCD,KT020_HAISHA_HD.DeliCompCd,"
+				+ "KT020_HAISHA_HD.CarCd,KT020_HAISHA_HD.DriverCd,KT020_HAISHA_HD.DriverCd,"
+				+ "KT020_HAISHA_HD.HaishaNo,KT021_HAISHA_MS.BinNo,KT021_HAISHA_MS.MsNo \n";
 		
 		
 		
